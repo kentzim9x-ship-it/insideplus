@@ -84,7 +84,7 @@ function renderOrderItems(items) {
     if (!container) return;
 
     if (!items || items.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-2">Không tìm thấy danh sách sản phẩm chi tiết</p>';
+        container.innerHTML = '<p class="text-sm sm:text-base text-slate-400 text-center py-2">Không tìm thấy danh sách sản phẩm chi tiết</p>';
         return;
     }
 
@@ -100,11 +100,11 @@ function renderOrderItems(items) {
             </div>
             <div class="flex-1 min-w-0">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">INSIDE⁺</span>
-                <h4 class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.name}</h4>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">${item.name}</h4>
                 <p class="text-[11px] text-slate-500 font-normal">Màu: ${item.color || 'Đen'} | Size: ${item.size || 'S'} | SL: x${item.quantity || 1}</p>
             </div>
             <div class="text-right shrink-0">
-                <span class="font-bold text-xs sm:text-sm text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
             </div>
         </div>
     `).join('');

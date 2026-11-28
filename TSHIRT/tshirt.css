@@ -271,6 +271,7 @@ button.color-out-of-stock::after {
     display: inline-flex !important;
     align-items: center !important;
     line-height: 1 !important;
+    font-size: 1rem;
 }
 
 /* TẮT BÓNG MỜ MẶC ĐỊNH CỦA TRÌNH DUYỆT MOBILE TRÊN TOÀN TRANG */
@@ -346,4 +347,13 @@ button,
 
 #search-modal.is-closing .search-content-wrapper {
     animation: searchSlideUp 0.3s ease-in forwards !important;
+}
+
+#main-header,
+#main-header *,
+#mobile-nav-drawer,
+#mobile-nav-drawer *,
+#mobile-bottom-nav,
+#mobile-bottom-nav * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
 }

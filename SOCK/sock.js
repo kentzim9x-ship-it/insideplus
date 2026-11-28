@@ -40,18 +40,18 @@ function loadVisualFilterCategories() {
             if (Array.isArray(data)) {
                 visualFilterCategories = data.map(item => {
                     const rawId = (item.id || item.ID || 'ALL').toString().trim().toUpperCase();
-                    // Lấy cột 'type' trên Google Sheet làm nhãn hiển thị bên dưới ảnh
-                    const rawTypeLabel = (item.type || item.TYPE || item.styleValue || item.stylevalue || '').toString().trim();
+                    const rawTypeLabel = (item.type || item.TYPE || '').toString().trim();
+                    const rawStyleValue = (item.styleValue || item.stylevalue || item.STYLEVALUE || rawTypeLabel || rawId).toString().trim();
 
-                    // Làm sạch URL ảnh
                     let rawImg = (item.image || item.IMAGE || item.img || '').toString().trim();
                     if (rawImg.startsWith('[') && rawImg.endsWith(']')) {
                         rawImg = rawImg.slice(1, -1).trim();
                     }
 
                     return {
-                        id: rawId,                  // Ví dụ: 'ALL', 'BRIEF', 'TRUNK'
-                        typeLabel: rawTypeLabel,    // Ví dụ: 'Tất cả', 'Quần lót Brief', 'Quần lót Trunk'
+                        id: rawId,                  // VD: 'BRIEF', 'CONGAN', 'OVERSIZE'
+                        typeLabel: rawTypeLabel,    // VD: 'Quần lót Brief', 'Tất Cổ Ngắn' (dùng cho thanh ảnh ngang)
+                        styleValue: rawStyleValue,  // VD: 'Brief', 'Cổ Ngắn' (dùng cho bảng Lọc sản phẩm)
                         image: rawImg
                     };
                 });
@@ -65,7 +65,7 @@ function loadVisualFilterCategories() {
         .catch(error => {
             console.warn(error.message);
 
-            return fetch(`${APPS_SCRIPT_URL}?sheet=${sheetName}`)
+            return fetch(APPS_SCRIPT_URL)
                 .then(res => {
                     if (!res.ok) throw new Error('Không thể tải dữ liệu từ Google Sheet API');
                     return res.json();
@@ -74,7 +74,8 @@ function loadVisualFilterCategories() {
                     if (Array.isArray(fallbackData)) {
                         visualFilterCategories = fallbackData.map(item => {
                             const rawId = (item.id || item.ID || 'ALL').toString().trim().toUpperCase();
-                            const rawTypeLabel = (item.type || item.TYPE || item.styleValue || item.stylevalue || '').toString().trim();
+                            const rawTypeLabel = (item.type || item.TYPE || '').toString().trim();
+                            const rawStyleValue = (item.styleValue || item.stylevalue || item.STYLEVALUE || rawTypeLabel || rawId).toString().trim();
 
                             let rawImg = (item.image || item.IMAGE || item.img || '').toString().trim();
                             if (rawImg.startsWith('[') && rawImg.endsWith(']')) {
@@ -82,8 +83,9 @@ function loadVisualFilterCategories() {
                             }
 
                             return {
-                                id: rawId,
-                                typeLabel: rawTypeLabel,
+                                id: rawId,                  // VD: 'BRIEF', 'CONGAN', 'OVERSIZE'
+                                typeLabel: rawTypeLabel,    // VD: 'Quần lót Brief', 'Tất Cổ Ngắn' (dùng cho thanh ảnh ngang)
+                                styleValue: rawStyleValue,  // VD: 'Brief', 'Cổ Ngắn' (dùng cho bảng Lọc sản phẩm)
                                 image: rawImg
                             };
                         });
@@ -389,14 +391,21 @@ function renderDynamicFilterOptions() {
 
     // --- 1. RENDER KIỂU DÁNG ---
     if (uniqueStyles.size > 0) {
-        styleContainer.innerHTML = Array.from(uniqueStyles).map(style => `
-            <label class="flex items-center text-xs font-bold text-slate-700 cursor-pointer">
+        styleContainer.innerHTML = Array.from(uniqueStyles).map(style => {
+            const matchedCat = visualFilterCategories.find(
+                c => c.id === String(style).trim().toUpperCase()
+            );
+            const displayLabel = (matchedCat && matchedCat.styleValue) ? matchedCat.styleValue : style;
+
+            return `
+            <label class="flex items-center text-sm sm:text-base font-bold text-slate-700 cursor-pointer">
                 <input type="checkbox" onchange="onFilterChange()" name="filter-style" value="${style}" class="mr-2">
-                ${style}
+                ${displayLabel}
             </label>
-        `).join('');
+        `;
+        }).join('');
     } else {
-        styleContainer.innerHTML = '<span class="text-xs text-slate-400">Không có kiểu dáng</span>';
+        styleContainer.innerHTML = '<span class="text-sm sm:text-base text-slate-400">Không có kiểu dáng</span>';
     }
 
     // --- 2. RENDER KÍCH CỠ (Sắp xếp theo thứ tự chuẩn: S, M, L, XL, XXL,...) ---
@@ -412,12 +421,12 @@ function renderDynamicFilterOptions() {
     if (sortedSizes.length > 0) {
         sizeContainer.innerHTML = sortedSizes.map(size => `
             <button onclick="toggleSizeSelect(this)" data-val="${size}"
-                class="filter-size-btn border border-slate-300 py-2 text-center text-xs font-bold hover:border-slate-900 transition">
+                class="filter-size-btn border border-slate-300 py-2 text-center text-sm sm:text-base font-bold hover:border-slate-900 transition">
                 ${size}
             </button>
         `).join('');
     } else {
-        sizeContainer.innerHTML = '<span class="text-xs text-slate-400 col-span-4">Không có kích cỡ</span>';
+        sizeContainer.innerHTML = '<span class="text-sm sm:text-base text-slate-400 col-span-4">Không có kích cỡ</span>';
     }
 
     // --- 3. RENDER MÀU SẮC ---
@@ -429,7 +438,7 @@ function renderDynamicFilterOptions() {
             </button>
         `).join('');
     } else {
-        colorContainer.innerHTML = '<span class="text-xs text-slate-400">Không có màu sắc</span>';
+        colorContainer.innerHTML = '<span class="text-sm sm:text-base text-slate-400">Không có màu sắc</span>';
     }
 }
 
@@ -441,7 +450,7 @@ function renderRecentViewedSlider(currentProductId) {
     const viewedFiltered = viewed.filter(p => p.id !== currentProductId);
 
     if (viewedFiltered.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400 font-bold uppercase tracking-wider py-4">Chưa có sản phẩm nào khác đã xem.</p>';
+        container.innerHTML = '<p class="text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-4">Chưa có sản phẩm nào khác đã xem.</p>';
         updateRecentSliderArrows();
         return;
     }
@@ -469,10 +478,10 @@ function renderRecentViewedSlider(currentProductId) {
             
             <div class="flex items-center gap-2 mb-2 flex-wrap">${colorsDots}</div>
             
-            <h4 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
             
             <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
+                <span class="text-sm sm:text-base font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                 ${hasDiscount ? `
                     <span class="text-[11px] text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
                     <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">-${discountPercent}%</span>
@@ -664,9 +673,9 @@ function selectVisualFilter(filterId) {
         const btnClear = document.getElementById('btn-clear-filter');
         if (btnApply && btnClear) {
             btnApply.disabled = true;
-            btnApply.className = "w-full bg-slate-300 text-white py-3 font-bold text-xs uppercase tracking-widest transition cursor-not-allowed";
+            btnApply.className = "w-full bg-slate-300 text-white py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
             btnClear.disabled = true;
-            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 font-bold text-xs uppercase tracking-widest transition cursor-not-allowed";
+            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
         }
         currentFilteredProducts = [...originalProducts];
     } else {
@@ -728,7 +737,7 @@ function renderProductCardHTML(p, cIdxActive = 0) {
         <div class="flex items-center gap-2">
             <span class="text-sm font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
             ${hasDiscount ? `
-                <span class="text-xs text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
+                <span class="text-sm sm:text-base text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
                 <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">
                     -${discountPercent}%
                 </span>
@@ -744,7 +753,7 @@ function renderCatalog(items, isAppend = false) {
     document.querySelectorAll('.catalog-count-text').forEach(el => el.innerText = items.length + ' sản phẩm');
 
     if (items.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 py-12 font-bold uppercase tracking-wider">Không tìm thấy sản phẩm phù hợp.</p>';
+        grid.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 py-12 font-bold uppercase tracking-wider">Không tìm thấy sản phẩm phù hợp.</p>';
         return;
     }
 
@@ -766,7 +775,7 @@ function renderCatalog(items, isAppend = false) {
         sentinel.className = 'col-span-full h-10 flex items-center justify-center my-4';
         grid.after(sentinel);
     }
-    sentinel.innerHTML = items.length > PAGE_SIZE ? '<span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Đang tải thêm...</span>' : '';
+    sentinel.innerHTML = items.length > PAGE_SIZE ? '<span class="text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider">Đang tải thêm...</span>' : '';
 
     setupInfiniteScroll();
 
@@ -785,7 +794,7 @@ function loadMoreProducts() {
     isLoadingProducts = true;
     const grid = document.getElementById('catalog-grid');
     const sentinel = document.getElementById('catalog-sentinel');
-    if (sentinel) sentinel.innerHTML = '<span class="text-xs text-slate-400 font-bold uppercase tracking-wider">Đang tải thêm...</span>';
+    if (sentinel) sentinel.innerHTML = '<span class="text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider">Đang tải thêm...</span>';
 
     setTimeout(() => {
         currentPage++;
@@ -924,7 +933,9 @@ function closeFilterDrawer() {
 }
 
 function toggleFilterAccordion(id) { document.getElementById(id).classList.toggle('hidden'); }
+
 function toggleSizeSelect(btn) { btn.classList.toggle('border-slate-900'); btn.classList.toggle('bg-slate-900'); btn.classList.toggle('text-white'); btn.classList.toggle('selected-size'); onFilterChange(); }
+
 function toggleColorSelect(btn) { btn.classList.toggle('ring-2'); btn.classList.toggle('ring-slate-900'); btn.classList.toggle('selected-color'); onFilterChange(); }
 
 function onFilterChange() {
@@ -1036,7 +1047,7 @@ function handleSearchInput(query) {
 
     const matches = originalProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
     if (matches.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
         return;
     }
 
@@ -1057,7 +1068,7 @@ function renderViewedProducts() {
     if (!container) return;
 
     if (viewed.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
         return;
     }
 

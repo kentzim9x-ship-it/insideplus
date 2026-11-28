@@ -27,12 +27,12 @@ body {
 }
 
 /* Custom Radio Button cho Phương thức thanh toán */
-.custom-radio:checked + label {
+.custom-radio:checked+label {
     border-color: #0f172a;
     background-color: #ffffff;
 }
 
-.custom-radio:checked + label .radio-circle {
+.custom-radio:checked+label .radio-circle {
     border-color: #0f172a;
     background-color: #0f172a;
     box-shadow: inset 0 0 0 3px #ffffff;
@@ -120,10 +120,12 @@ body {
 .ticket-notch-top {
     position: absolute;
     top: -8px;
-    right: 140px; /* Vị trí khớp với vạch phân cách giữa 2 cột */
+    right: 140px;
+    /* Vị trí khớp với vạch phân cách giữa 2 cột */
     width: 16px;
     height: 16px;
-    background-color: #ffffff; /* Trùng với nền trắng ngoài card */
+    background-color: #ffffff;
+    /* Trùng với nền trắng ngoài card */
     border-radius: 9999px;
     border-bottom: 1px solid #f1f5f9;
     z-index: 10;
@@ -142,7 +144,19 @@ body {
 }
 
 @media (max-width: 640px) {
-    .ticket-notch-top, .ticket-notch-bottom {
-        right: 110px; /* Điều chỉnh vị trí khuyết lỗ trên màn hình di động */
+
+    .ticket-notch-top,
+    .ticket-notch-bottom {
+        right: 110px;
+        /* Điều chỉnh vị trí khuyết lỗ trên màn hình di động */
     }
+}
+
+#main-header,
+#main-header *,
+#mobile-nav-drawer,
+#mobile-nav-drawer *,
+#mobile-bottom-nav,
+#mobile-bottom-nav * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
 }

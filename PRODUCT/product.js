@@ -283,31 +283,31 @@ function renderProductContent(p, colorIdx) {
     const activeTiktokUrl = activeColor.tiktokUrl || "https://tiktok.com";
 
     const actionBtnHtml = showOutOfStockBtn ?
-        '<button disabled class="w-full bg-[#e2e8f0] text-[#64748b] py-4 px-6 font-bold text-xs uppercase tracking-widest pointer-events-none cursor-not-allowed text-center">HẾT HÀNG!</button>' :
+        '<button disabled class="w-full bg-[#e2e8f0] text-[#64748b] py-4 px-6 font-bold text-sm sm:text-base uppercase tracking-widest pointer-events-none cursor-not-allowed text-center">HẾT HÀNG!</button>' :
         `<div class="flex items-center gap-3">
             <div class="flex items-center border border-slate-300 bg-white px-3 py-2.5">
                 <button onclick="changeQty(-1)" class="px-2 text-sm font-bold text-slate-700 hover:text-black">-</button>
                 <span id="qty-input-val" class="px-3 text-sm font-bold text-slate-900">${currentQuantity}</span>
                 <button onclick="changeQty(1)" class="px-2 text-sm font-bold text-slate-700 hover:text-black">+</button>
             </div>
-            <button onclick="addToCart(${colorIdx})" class="flex-1 bg-slate-950 text-white py-3.5 px-6 font-bold text-xs uppercase tracking-widest hover:bg-slate-800 transition text-center">Thêm vào giỏ hàng</button>
+            <button onclick="addToCart(${colorIdx})" class="flex-1 bg-slate-950 text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition text-center">Thêm vào giỏ hàng</button>
         </div>
         <div class="space-y-2 pt-1">
-            <a href="${activeShopeeUrl}" target="_blank" class="w-full bg-[#EE4D2D] text-white py-3.5 px-6 font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:opacity-90 transition">MUA TRÊN SHOPEE MALL</a>
-            <a href="${activeTiktokUrl}" target="_blank" class="w-full bg-slate-950 text-white py-3.5 px-6 font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-slate-800 transition">MUA TRÊN TIKTOK SHOP</a>
+            <a href="${activeShopeeUrl}" target="_blank" class="w-full bg-[#EE4D2D] text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest flex items-center justify-center gap-2 hover:opacity-90 transition">MUA TRÊN SHOPEE MALL</a>
+            <a href="${activeTiktokUrl}" target="_blank" class="w-full bg-slate-950 text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-slate-800 transition">MUA TRÊN TIKTOK SHOP</a>
         </div>`;
 
     const policyHtml = `
     <div class="bg-slate-50 border border-slate-100 rounded-none p-4 my-6 space-y-3.5">
-        <div class="flex items-center gap-3 text-xs font-semibold text-slate-800">
+        <div class="flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
             <i data-lucide="truck" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Miễn phí vận chuyển đơn từ 399.000 đ.</span>
         </div>
-        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-xs font-semibold text-slate-800">
+        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
             <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Miễn phí đổi trả trong 60 ngày</span>
         </div>
-        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-xs font-semibold text-slate-800">
+        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
             <i data-lucide="package-check" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Kiểm tra hàng trước khi thanh toán</span>
         </div>
@@ -386,7 +386,7 @@ function renderProductContent(p, colorIdx) {
                 <div class="flex items-center gap-2.5 flex-wrap">
                     <span class="text-2xl font-black text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                     ${hasDiscount ? `
-                        <span class="text-xs sm:text-sm text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
+                        <span class="text-sm sm:text-base text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
                         <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">
                             -${discountPercent}%
                         </span>
@@ -395,19 +395,19 @@ function renderProductContent(p, colorIdx) {
             </div>
             
             <div class="space-y-2" id="size-selection-container">
-                <span class="text-xs font-bold uppercase text-slate-700">MÀU: <span class="font-black">${(activeColor.name || '').toUpperCase()}</span></span>
+                <span class="text-sm sm:text-base font-bold uppercase text-slate-700">MÀU: <span class="font-black">${(activeColor.name || '').toUpperCase()}</span></span>
                 <div class="flex gap-2 items-center">${colorsHtml}</div>
             </div>
             
             <!-- KHU VỰC SIZE + NÚT HƯỚNG DẪN BÊN DƯỚI -->
             <div class="space-y-2.5">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase text-slate-700">KÍCH CỠ: <span class="font-black text-slate-900">${currentSelectedSize || ''}</span></span>
+                    <span class="text-sm sm:text-base font-bold uppercase text-slate-700">KÍCH CỠ: <span class="font-black text-slate-900">${currentSelectedSize || ''}</span></span>
                     ${stockBadgeHtml}
                 </div>
                 <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
                 <div>
-                    <button onclick="openSizeModal()" class="text-xs font-bold text-blue-800 underline hover:text-blue-900 transition">Hướng dẫn chọn size</button>
+                    <button onclick="openSizeModal()" class="text-sm sm:text-base font-bold text-blue-800 underline hover:text-blue-900 transition">Hướng dẫn chọn size</button>
                 </div>
             </div>
 
@@ -510,13 +510,13 @@ function showAddedNotification(item) {
     toast.className = 'fixed top-24 right-6 z-[200] bg-white border border-slate-200 shadow-2xl p-4 w-80 animate-fade-in';
     toast.innerHTML = `
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
-            <span class="text-xs font-black uppercase text-slate-900 tracking-wider">Đã thêm vào giỏ hàng</span>
+            <span class="text-sm sm:text-base font-black uppercase text-slate-900 tracking-wider">Đã thêm vào giỏ hàng</span>
             <button onclick="document.getElementById('added-toast-popup').remove(); if(typeof updateCartBadge==='function') updateCartBadge();" class="text-slate-400 hover:text-slate-900"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <div class="flex gap-3 items-center mb-4">
             <img src="${item.image}" loading="lazy" class="w-14 h-16 object-cover bg-slate-100">
             <div>
-                <h4 class="font-bold text-xs uppercase text-slate-900 line-clamp-1">${item.name}</h4>
+                <h4 class="font-bold text-sm sm:text-base uppercase text-slate-900 line-clamp-1">${item.name}</h4>
                 <p class="text-[11px] text-slate-500 mt-0.5">${item.colorName} | S: ${item.size} | SL: ${item.quantity}</p>
             </div>
         </div>
@@ -681,7 +681,7 @@ function renderRecentViewedSlider(currentProductId) {
     const viewedFiltered = viewed.filter(p => p.id !== currentProductId);
 
     if (viewedFiltered.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400 font-bold uppercase tracking-wider py-4">Chưa có sản phẩm nào khác đã xem.</p>';
+        container.innerHTML = '<p class="text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-4">Chưa có sản phẩm nào khác đã xem.</p>';
         updateRecentSliderArrows();
         return;
     }
@@ -709,10 +709,10 @@ function renderRecentViewedSlider(currentProductId) {
             
             <div class="flex items-center gap-2 mb-2 flex-wrap">${colorsDots}</div>
             
-            <h4 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
             
             <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
+                <span class="text-sm sm:text-base font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                 ${hasDiscount ? `
                     <span class="text-[11px] text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
                     <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">-${discountPercent}%</span>
@@ -876,7 +876,7 @@ function handleSearchInput(query) {
 
     const matches = originalProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
     if (matches.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
         return;
     }
 
@@ -897,7 +897,7 @@ function renderViewedProducts() {
     if (!container) return;
 
     if (viewed.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
         return;
     }
 

@@ -190,7 +190,7 @@ function handleSearchInput(query) {
 
     const matches = originalProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
     if (matches.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
         return;
     }
 
@@ -237,7 +237,7 @@ function renderViewedProducts() {
     if (!container) return;
 
     if (viewed.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
         return;
     }
 

@@ -164,3 +164,12 @@ a,
 button {
     -webkit-tap-highlight-color: transparent !important;
 }
+
+#main-header,
+#main-header *,
+#mobile-nav-drawer,
+#mobile-nav-drawer *,
+#mobile-bottom-nav,
+#mobile-bottom-nav * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}

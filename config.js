@@ -190,14 +190,14 @@ function renderAndShowBadgeModalContent(badgeVoucher) {
                         <span class="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-500 block font-mono">
                             VALID FOR YOUR SESSION
                         </span>
-                        <p class="text-[10px] sm:text-sm text-slate-600 font-medium leading-tight sm:leading-relaxed line-clamp-2">
+                        <p class="text-[10px] text-sm sm:text-base text-slate-600 font-medium leading-tight sm:leading-relaxed line-clamp-2">
                             ${badgeVoucher.desc || 'On this day special offer for our premium members only.'}
                         </p>
                     </div>
 
                     <!-- Phần 2: Tag đen + Giá trị Voucher cỡ lớn (Ép nằm 1 hàng ngang) -->
                     <div class="my-2 sm:my-4 space-y-1">
-                        <div class="inline-block bg-[#111111] text-white text-[10px] sm:text-sm font-black uppercase tracking-widest px-2 py-0.5 sm:px-3 sm:py-1">
+                        <div class="inline-block bg-[#111111] text-white text-[10px] text-sm sm:text-base font-black uppercase tracking-widest px-2 py-0.5 sm:px-3 sm:py-1">
                             EXTRA DISCOUNT
                         </div>
                         
@@ -207,21 +207,21 @@ function renderAndShowBadgeModalContent(badgeVoucher) {
                         </h2>
 
                         <!-- Mã Voucher hiển thị dạng Box Code -->
-                        <div class="pt-1 sm:pt-2 flex items-center justify-end gap-1.5 sm:gap-2 text-xs font-mono font-bold text-slate-700">
-                            <span class="text-[8px] sm:text-xs text-slate-400 uppercase font-sans font-normal">CODE:</span>
-                            <span class="bg-white border border-slate-300 px-2 py-0.5 sm:px-3 sm:py-1 tracking-wider text-[#111111] text-[10px] sm:text-xs shadow-2xs">${badgeVoucher.code}</span>
+                        <div class="pt-1 sm:pt-2 flex items-center justify-end gap-1.5 sm:gap-2 text-sm sm:text-base font-mono font-bold text-slate-700">
+                            <span class="text-[8px] text-sm sm:text-base text-slate-400 uppercase font-sans font-normal">CODE:</span>
+                            <span class="bg-white border border-slate-300 px-2 py-0.5 sm:px-3 sm:py-1 tracking-wider text-[#111111] text-[10px] text-sm sm:text-base shadow-2xs">${badgeVoucher.code}</span>
                         </div>
                     </div>
 
                     <!-- Phần 3: Chân Voucher - Nút Bỏ qua & ÁP DỤNG NGAY cùng trên 1 HÀNG NGANG -->
                     <div class="pt-2 sm:pt-3 border-t border-slate-300/80 flex items-center justify-between gap-1.5">
                         <!-- Nút Bỏ qua dạng text mờ bên trái -->
-                        <button onclick="closeVoucherBadgeModal()" class="text-[9px] sm:text-xs font-medium text-slate-400 hover:text-slate-800 transition cursor-pointer whitespace-nowrap">
+                        <button onclick="closeVoucherBadgeModal()" class="text-[9px] text-sm sm:text-base font-medium text-slate-400 hover:text-slate-800 transition cursor-pointer whitespace-nowrap">
                             Bỏ qua
                         </button>
 
                         <!-- Nút Sao chép & Mua sắm dạng Text Link đậm bên phải -->
-                        <button onclick="copyAndApplyBadgeVoucher('${badgeVoucher.code}')" id="btn-copy-badge-code" class="text-[9px] sm:text-sm font-bold uppercase tracking-wider text-[#111111] hover:underline underline-offset-4 flex items-center gap-1 cursor-pointer transition whitespace-nowrap">
+                        <button onclick="copyAndApplyBadgeVoucher('${badgeVoucher.code}')" id="btn-copy-badge-code" class="text-[9px] text-sm sm:text-base font-bold uppercase tracking-wider text-[#111111] hover:underline underline-offset-4 flex items-center gap-1 cursor-pointer transition whitespace-nowrap">
                             <span>ÁP DỤNG NGAY</span>
                             <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
                         </button>
@@ -271,7 +271,7 @@ function copyAndApplyBadgeVoucher(code) {
         const btn = document.getElementById('btn-copy-badge-code');
         if (btn) {
             btn.innerHTML = '<span>ĐÃ ÁP DỤNG ✓</span>';
-            btn.className = 'text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1 cursor-pointer transition';
+            btn.className = 'text-sm sm:text-base font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1 cursor-pointer transition';
         }
 
         if (typeof selectVoucher === 'function') {
@@ -339,7 +339,7 @@ function showCartToast(message) {
 
     const toast = document.createElement('div');
     toast.id = 'cart-toast-msg';
-    toast.className = 'fixed top-16 left-0 right-0 w-full sm:left-auto sm:right-0 sm:w-auto sm:max-w-md z-[9999] bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-xs sm:text-sm animate-slide-in-right rounded-none sm:rounded-l-sm sm:rounded-r-none';
+    toast.className = 'fixed top-16 left-0 right-0 w-full sm:left-auto sm:right-0 sm:w-auto sm:max-w-md z-[9999] bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-sm sm:text-base animate-slide-in-right rounded-none sm:rounded-l-sm sm:rounded-r-none';
 
     toast.innerHTML = `
         <i data-lucide="info" class="w-4 h-4 shrink-0 text-blue-200"></i>
@@ -432,13 +432,13 @@ function clearAllCartItems() {
             </div>
             
             <h3 class="text-sm font-extrabold uppercase tracking-widest text-slate-900 mb-2">Xác nhận xóa giỏ hàng</h3>
-            <p class="text-xs text-slate-500 font-medium leading-relaxed mb-6">Bạn có chắc chắn muốn xóa tất cả sản phẩm khỏi giỏ hàng không?</p>
+            <p class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed mb-6">Bạn có chắc chắn muốn xóa tất cả sản phẩm khỏi giỏ hàng không?</p>
             
             <div class="grid grid-cols-2 gap-3">
-                <button onclick="closeConfirmClearModal()" class="w-full py-3 bg-white border border-slate-300 text-slate-700 font-bold text-xs uppercase tracking-wider hover:border-slate-900 hover:text-slate-900 transition cursor-pointer">
+                <button onclick="closeConfirmClearModal()" class="w-full py-3 bg-white border border-slate-300 text-slate-700 font-bold text-sm sm:text-base uppercase tracking-wider hover:border-slate-900 hover:text-slate-900 transition cursor-pointer">
                     HỦY BỎ
                 </button>
-                <button onclick="executeClearCart()" class="w-full py-3 bg-slate-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-black transition cursor-pointer">
+                <button onclick="executeClearCart()" class="w-full py-3 bg-slate-950 text-white font-bold text-sm sm:text-base uppercase tracking-wider hover:bg-black transition cursor-pointer">
                     XÓA TẤT CẢ
                 </button>
             </div>
@@ -537,7 +537,7 @@ function renderCartModalContent() {
                     <span class="absolute top-0 right-0 bg-[#222222] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                 </div>
                 <h3 class="text-lg font-bold text-slate-900 mb-1">Giỏ hàng trống</h3>
-                <p class="text-xs sm:text-sm text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
+                <p class="text-sm sm:text-base text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
             </div>
         `;
 
@@ -547,7 +547,7 @@ function renderCartModalContent() {
         if (cartFooter) {
             cartFooter.innerHTML = `
                 <div class="p-4 sm:p-6 border-t border-slate-100 bg-white">
-                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
+                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-sm sm:text-base uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
                         Bắt đầu mua sắm
                     </button>
                     <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
@@ -588,7 +588,7 @@ function renderCartModalContent() {
 
         if (!stockCheck.valid || item.quantity > stockCheck.maxStock) {
             hasStockError = true;
-            stockWarningHtml = `<p class="text-red-600 font-bold text-xs pt-1.5">* Vượt quá số lượng tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
+            stockWarningHtml = `<p class="text-red-600 font-bold text-sm sm:text-base pt-1.5">* Vượt quá số lượng tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
         }
 
         return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-start relative group w-full">
@@ -596,12 +596,12 @@ function renderCartModalContent() {
             
             <div class="flex-1 min-w-0 pr-6 space-y-1.5">
                 <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">INSIDE+</span>
-                <h4 class="font-bold text-xs sm:text-sm uppercase text-slate-900 cursor-pointer hover:underline truncate leading-snug" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">${item.name}</h4>
-                <p class="text-xs sm:text-sm text-slate-500 font-normal">${item.colorName} - ${codePrefix} &nbsp;|&nbsp; Size: ${item.size}</p>
+                <h4 class="font-bold text-sm sm:text-base uppercase text-slate-900 cursor-pointer hover:underline truncate leading-snug" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">${item.name}</h4>
+                <p class="text-sm sm:text-base text-slate-500 font-normal">${item.colorName} - ${codePrefix} &nbsp;|&nbsp; Size: ${item.size}</p>
                 
                 ${hasDiscount ? `
                 <div class="flex items-baseline gap-2 pt-1">
-                    <span class="text-xs sm:text-sm text-slate-400 line-through font-normal">${origPriceFormatted} đ</span>
+                    <span class="text-sm sm:text-base text-slate-400 line-through font-normal">${origPriceFormatted} đ</span>
                     <span class="text-[11px] bg-slate-100 text-slate-600 font-bold px-1.5 py-0.5">-${discountPercent}%</span>
                 </div>
                 ` : ''}
@@ -609,7 +609,7 @@ function renderCartModalContent() {
                 <div class="flex items-center justify-between pt-3">
                     <span class="text-base font-bold text-slate-900">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
                     
-                    <div class="flex items-center border border-slate-200 text-xs sm:text-sm">
+                    <div class="flex items-center border border-slate-200 text-sm sm:text-base">
                         <button onclick="updateCartItemQty(${idx}, -1)" class="px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">-</button>
                         <span class="px-3 py-1 text-slate-900 font-bold border-x border-slate-200 bg-white">${item.quantity}</span>
                         <button onclick="updateCartItemQty(${idx}, 1)" class="px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">+</button>
@@ -623,7 +623,7 @@ function renderCartModalContent() {
                 <button onclick="toggleItemMenu(${idx})" class="p-1 text-slate-400 hover:text-black focus:outline-none cursor-pointer">
                     <i data-lucide="more-vertical" class="w-4 h-4"></i>
                 </button>
-                <div id="item-menu-${idx}" class="absolute right-0 top-6 w-48 bg-white border border-slate-200 shadow-xl hidden z-20 py-1 text-xs sm:text-sm">
+                <div id="item-menu-${idx}" class="absolute right-0 top-6 w-48 bg-white border border-slate-200 shadow-xl hidden z-20 py-1 text-sm sm:text-base">
                     <button onclick="openQuickEdit(${idx})" class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
                         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Sửa màu sắc, size
                     </button>
@@ -665,11 +665,11 @@ function renderCartModalContent() {
         freeShipBanner.classList.remove('hidden');
         if (currentPriceTotal >= SHIPPING_CONFIG.freeShippingThreshold) {
             freeShipBanner.className = "py-3.5 px-4 bg-[#dce3f6] text-[#2c3e6b] text-center w-full transition-all duration-200";
-            freeShipText.innerHTML = `<div class="text-xs sm:text-sm sm:text-base font-normal tracking-wide">${SHIPPING_CONFIG.freeShippingMessage}</div>`;
+            freeShipText.innerHTML = `<div class="text-sm sm:text-base sm:text-base font-normal tracking-wide">${SHIPPING_CONFIG.freeShippingMessage}</div>`;
         } else {
             const needed = SHIPPING_CONFIG.freeShippingThreshold - currentPriceTotal;
             freeShipBanner.className = "py-3.5 px-4 bg-slate-100 text-slate-700 text-center w-full transition-all duration-200";
-            freeShipText.innerHTML = `<div class="text-xs sm:text-sm sm:text-base font-normal">Mua thêm <span class="font-bold text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để được <span class="text-blue-600 font-bold uppercase">MIỄN PHÍ VẬN CHUYỂN</span></div>`;
+            freeShipText.innerHTML = `<div class="text-sm sm:text-base sm:text-base font-normal">Mua thêm <span class="font-bold text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để được <span class="text-blue-600 font-bold uppercase">MIỄN PHÍ VẬN CHUYỂN</span></div>`;
         }
     }
 
@@ -683,7 +683,7 @@ function renderCartModalContent() {
         let expandedHtml = '';
         if (isSubtotalExpanded) {
             expandedHtml = `
-                <div class="space-y-2 pt-2 border-t border-slate-100 text-xs sm:text-sm">
+                <div class="space-y-2 pt-2 border-t border-slate-100 text-sm sm:text-base">
                     <div class="flex justify-between items-center text-slate-600 font-normal">
                         <span>Giá trị đơn hàng</span>
                         <span class="text-slate-900 font-medium">${originalSubtotal.toLocaleString('vi-VN')} đ</span>
@@ -705,10 +705,10 @@ function renderCartModalContent() {
         cartFooter.innerHTML = `
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white space-y-3 font-['Montserrat']">
                 <div>
-                    <div class="flex justify-between items-center text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900 leading-none">
+                    <div class="flex justify-between items-center text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 leading-none">
                         <span>MÃ GIẢM GIÁ</span>
                         
-                        <button onclick="openVoucherDrawer()" class="text-blue-600 hover:underline flex items-center gap-1 font-bold text-xs sm:text-sm cursor-pointer shrink-0">
+                        <button onclick="openVoucherDrawer()" class="text-blue-600 hover:underline flex items-center gap-1 font-bold text-sm sm:text-base cursor-pointer shrink-0">
                             <span>${activeVoucher ? 'Đổi hoặc nhập mã' : 'Chọn hoặc nhập mã'}</span>
                             <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                         </button>
@@ -719,7 +719,7 @@ function renderCartModalContent() {
 
                 ${expandedHtml}
 
-                <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-900 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
+                <div class="flex justify-between items-center text-sm sm:text-base font-bold text-slate-900 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
                     <div class="flex items-center gap-1 uppercase tracking-wider">
                         <span>TẠM TÍNH</span>
                         <i data-lucide="${arrowLucideIcon}" class="w-4 h-4 text-slate-600"></i>
@@ -873,9 +873,9 @@ function renderVoucherList() {
 
         let btnHtml = '';
         if (isSelected) {
-            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-emerald-600 text-white text-xs sm:text-sm font-black uppercase tracking-wider hover:bg-emerald-700 transition shadow">ĐÃ CHỌN ✓</button>`;
+            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-emerald-600 text-white text-sm sm:text-base font-black uppercase tracking-wider hover:bg-emerald-700 transition shadow">ĐÃ CHỌN ✓</button>`;
         } else if (canApply) {
-            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-slate-950 text-white text-xs sm:text-sm font-black uppercase tracking-wider hover:bg-slate-800 transition">CHỌN MÃ</button>`;
+            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-slate-950 text-white text-sm sm:text-base font-black uppercase tracking-wider hover:bg-slate-800 transition">CHỌN MÃ</button>`;
         } else {
             btnHtml = `<button disabled class="px-3 py-2 bg-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider cursor-not-allowed">CHƯA ĐỦ ĐIỀU KIỆN</button>`;
         }
@@ -894,7 +894,7 @@ function renderVoucherList() {
                     <div class="space-y-1">
                         <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm ${tagStyle}">VOUCHER CHÍNH HÃNG</span>
                         <h4 class="font-black text-lg uppercase text-slate-900 pt-1">${v.title}</h4>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium">${v.desc}</p>
+                        <p class="text-sm sm:text-base text-slate-500 font-medium">${v.desc}</p>
                     </div>
                 </div>
                 
@@ -941,10 +941,10 @@ function handleManualVoucherInput() {
 
     if (input.value.trim().length > 0) {
         btn.disabled = false;
-        btn.className = "px-6 py-3.5 bg-slate-950 text-white font-black text-xs sm:text-sm uppercase tracking-widest hover:bg-slate-800 transition cursor-pointer";
+        btn.className = "px-6 py-3.5 bg-slate-950 text-white font-black text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition cursor-pointer";
     } else {
         btn.disabled = true;
-        btn.className = "px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-xs sm:text-sm uppercase tracking-widest cursor-not-allowed transition";
+        btn.className = "px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-sm sm:text-base uppercase tracking-widest cursor-not-allowed transition";
     }
 }
 
@@ -1095,6 +1095,7 @@ function updateQuickAddModalDOM() {
     if (!modal || !quickAddToCartProduct) return;
 
     const p = quickAddToCartProduct;
+    const categoryTag = (p.category || 'INSIDE').toString().trim().toUpperCase();
     const activeColor = p.colors[quickAddToCartColorIdx] || p.colors[0];
     const images = activeColor.images && activeColor.images.length > 0
         ? activeColor.images
@@ -1157,16 +1158,16 @@ function updateQuickAddModalDOM() {
         const maxStock = selectedSizeObj.stock !== undefined ? Number(selectedSizeObj.stock) : (isOutOfStock ? 0 : 50);
 
         if (isOutOfStock || maxStock === 0) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Hết hàng</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Hết hàng</span>`;
             isBtnDisabled = true;
         } else if (quickAddToCartQty > maxStock) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
             isBtnDisabled = true;
         } else if (maxStock < 20) {
-            stockBadgeHtml = `<span class="text-amber-600 font-bold text-xs">Sắp hết hàng (Còn ${maxStock})</span>`;
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng (Còn ${maxStock})</span>`;
             isBtnDisabled = false;
         } else {
-            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-xs"></span>`;
+            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
             isBtnDisabled = false;
         }
     }
@@ -1175,8 +1176,8 @@ function updateQuickAddModalDOM() {
     if (stockBoxes.length > 0) {
         stockBoxes.forEach(box => {
             box.innerHTML = `
-                <span class="text-slate-500 text-xs sm:text-sm">Kích cỡ:</span>
-                ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-xs sm:text-sm">${quickAddToCartSize}</strong>` : ''}
+                <span class="text-slate-500 text-sm sm:text-base">Kích cỡ:</span>
+                ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-sm sm:text-base">${quickAddToCartSize}</strong>` : ''}
                 ${stockBadgeHtml}
             `;
         });
@@ -1197,7 +1198,7 @@ function updateQuickAddModalDOM() {
             style = 'bg-white text-slate-800 border-slate-200 hover:border-slate-400 font-medium';
         }
 
-        btn.className = `w-11 h-11 border text-xs sm:text-sm transition-all flex items-center justify-center cursor-pointer ${style}`;
+        btn.className = `w-11 h-11 border text-sm sm:text-base transition-all flex items-center justify-center cursor-pointer ${style}`;
     });
 
     const btnClass = !isBtnDisabled
@@ -1206,7 +1207,7 @@ function updateQuickAddModalDOM() {
 
     modal.querySelectorAll('button[onclick="submitQuickAddToCart()"]').forEach(btn => {
         btn.disabled = isBtnDisabled;
-        btn.className = `w-full ${btn.classList.contains('py-3.5') ? 'py-3.5' : 'py-3'} text-xs sm:text-sm uppercase tracking-wider transition ${btnClass}`;
+        btn.className = `w-full ${btn.classList.contains('py-3.5') ? 'py-3.5' : 'py-3'} text-sm sm:text-base uppercase tracking-wider transition ${btnClass}`;
     });
 }
 
@@ -1248,6 +1249,7 @@ function renderQuickAddToCartModalContent() {
     if (!modal || !quickAddToCartProduct) return;
 
     const p = quickAddToCartProduct;
+    const categoryTag = (p.category || 'INSIDE').toString().trim().toUpperCase();
     const activeColor = p.colors[quickAddToCartColorIdx] || p.colors[0];
     const images = activeColor.images && activeColor.images.length > 0
         ? activeColor.images
@@ -1293,16 +1295,16 @@ function renderQuickAddToCartModalContent() {
         maxStock = selectedSizeObj.stock !== undefined ? Number(selectedSizeObj.stock) : (isOutOfStock ? 0 : 50);
 
         if (isOutOfStock || maxStock === 0) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Hết hàng</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Hết hàng</span>`;
             isBtnDisabled = true;
         } else if (quickAddToCartQty > maxStock) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
             isBtnDisabled = true;
         } else if (maxStock < 20) {
-            stockBadgeHtml = `<span class="text-amber-600 font-bold text-xs">Sắp hết hàng (Còn ${maxStock})</span>`;
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng (Còn ${maxStock})</span>`;
             isBtnDisabled = false;
         } else {
-            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-xs"></span>`;
+            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
             isBtnDisabled = false;
         }
     }
@@ -1324,7 +1326,7 @@ function renderQuickAddToCartModalContent() {
             style = 'bg-white text-slate-800 border-slate-200 hover:border-slate-400 font-medium';
         }
 
-        return `<button onclick="selectQuickAddSize('${s.name}')" class="w-11 h-11 border text-xs sm:text-sm transition flex items-center justify-center cursor-pointer ${style}">${s.name}</button>`;
+        return `<button onclick="selectQuickAddSize('${s.name}')" class="w-11 h-11 border text-sm sm:text-base transition flex items-center justify-center cursor-pointer ${style}">${s.name}</button>`;
     }).join('');
 
     modal.innerHTML = `
@@ -1347,8 +1349,8 @@ function renderQuickAddToCartModalContent() {
                         </div>
 
                         <div class="space-y-1 flex-1 min-w-0">
-                            <span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-0.5 text-[9px] font-bold inline-block">INSIDE</span>
-                            <h4 class="font-bold text-xs sm:text-sm text-slate-900 uppercase leading-snug line-clamp-2">${p.name}</h4>
+                            <span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-0.5 text-[9px] font-bold inline-block">${categoryTag}</span>
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 uppercase leading-snug line-clamp-2">${p.name}</h4>
                             <p class="text-slate-400 text-[10px]">SKU: ${typeof formatProductCode === 'function' ? formatProductCode(p.id, p.category) : p.id}</p>
 
                             <div class="flex items-baseline gap-2 pt-0.5">
@@ -1360,21 +1362,21 @@ function renderQuickAddToCartModalContent() {
                     </div>
 
                     <div>
-                        <span class="text-slate-500 text-xs sm:text-sm">Màu: <strong id="quick-add-color-name-mobile" class="text-slate-800 font-bold">${activeColor.name}</strong></span>
+                        <span class="text-slate-500 text-sm sm:text-base">Màu: <strong id="quick-add-color-name-mobile" class="text-slate-800 font-bold">${activeColor.name}</strong></span>
                         <div class="flex gap-1 pt-1 overflow-x-auto no-scrollbar items-center">${colorsHtml}</div>
                     </div>
 
                     <div>
                         <div class="quick-add-stock-box flex items-center gap-2 mb-2">
-                            <span class="text-slate-500 text-xs sm:text-sm">Kích cỡ:</span>
-                            ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-xs sm:text-sm">${quickAddToCartSize}</strong>` : ''}
+                            <span class="text-slate-500 text-sm sm:text-base">Kích cỡ:</span>
+                            ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-sm sm:text-base">${quickAddToCartSize}</strong>` : ''}
                             ${stockBadgeHtml}
                         </div>
                         <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
                     </div>
 
                     <div class="pt-2 pb-1">
-                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3 text-xs sm:text-sm uppercase tracking-wider transition ${btnClass}">
+                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3 text-sm sm:text-base uppercase tracking-wider transition ${btnClass}">
                             Thêm vào giỏ hàng
                         </button>
                     </div>
@@ -1389,17 +1391,17 @@ function renderQuickAddToCartModalContent() {
                                 <img src="${currentImg}" class="w-full h-full object-cover transition-all duration-300">
                             </div>
 
-                            <div class="flex items-center justify-center gap-4 mt-5 border border-slate-200 rounded-full px-5 py-1.5 text-xs sm:text-sm text-slate-700 bg-white">
+                            <div class="flex items-center justify-center gap-4 mt-5 border border-slate-200 rounded-full px-5 py-1.5 text-sm sm:text-base text-slate-700 bg-white">
                                 <button onclick="changeQuickAddImage(-1)" class="hover:text-black font-bold px-1 cursor-pointer">&lt;</button>
                                 <span class="font-medium">${quickAddImageIdx + 1}/${images.length}</span>
                                 <button onclick="changeQuickAddImage(1)" class="hover:text-black font-bold px-1 cursor-pointer">&gt;</button>
                             </div>
                         </div>
 
-                        <div class="flex flex-col justify-between h-full space-y-4 text-xs sm:text-sm">
+                        <div class="flex flex-col justify-between h-full space-y-4 text-sm sm:text-base">
                             <div class="space-y-3">
                                 <div>
-                                    <span class="bg-[#f0f0f0] text-slate-600 px-2 py-0.5 text-[10px] font-bold inline-block mb-1.5">INSIDE</span>
+                                    <span class="bg-[#f0f0f0] text-slate-600 px-2 py-0.5 text-[10px] font-bold inline-block mb-1.5">${categoryTag}</span>
                                     <h4 class="font-bold text-base text-slate-900 uppercase leading-snug">${p.name}</h4>
                                     <p class="text-slate-400 text-[11px] mt-0.5">SKU: ${typeof formatProductCode === 'function' ? formatProductCode(p.id, p.category) : p.id}</p>
                                 </div>
@@ -1420,7 +1422,7 @@ function renderQuickAddToCartModalContent() {
                                 <div class="pt-2">
                                     <div class="quick-add-stock-box flex items-center gap-2 mb-2.5">
                                         <span class="text-slate-500 font-normal">Kích cỡ:</span>
-                                        ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-xs sm:text-sm">${quickAddToCartSize}</strong>` : ''}
+                                        ${quickAddToCartSize ? `<strong class="text-slate-800 font-bold text-sm sm:text-base">${quickAddToCartSize}</strong>` : ''}
                                         ${stockBadgeHtml}
                                     </div>
                                     <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
@@ -1428,7 +1430,7 @@ function renderQuickAddToCartModalContent() {
                             </div>
 
                             <div class="pt-6 mt-4">
-                                <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-xs sm:text-sm uppercase tracking-wider transition ${btnClass}">
+                                <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base uppercase tracking-wider transition ${btnClass}">
                                     Thêm vào giỏ hàng
                                 </button>
                             </div>
@@ -1605,16 +1607,16 @@ function renderQuickEditDrawer() {
         const maxStock = selectedSizeObj.stock !== undefined ? selectedSizeObj.stock : (isOutOfStock ? 0 : 50);
 
         if (isOutOfStock || maxStock === 0) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Hết hàng</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Hết hàng</span>`;
             isBtnDisabled = true;
         } else if (item.quantity > maxStock) {
-            stockBadgeHtml = `<span class="text-red-600 font-bold text-xs">Không đủ tồn kho (Còn ${maxStock})</span>`;
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Không đủ tồn kho (Còn ${maxStock})</span>`;
             isBtnDisabled = true;
         } else if (maxStock < 20) {
-            stockBadgeHtml = `<span class="text-amber-600 font-bold text-xs">Sắp hết hàng</span>`;
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng</span>`;
             isBtnDisabled = false;
         } else {
-            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-xs"></span>`;
+            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
             isBtnDisabled = false;
         }
     }
@@ -1636,7 +1638,7 @@ function renderQuickEditDrawer() {
             style = 'bg-white text-slate-800 border-slate-200 hover:border-slate-400 font-medium';
         }
 
-        return `<button onclick="selectQuickEditSize('${s.name}')" class="w-11 h-11 border text-xs sm:text-sm transition flex items-center justify-center cursor-pointer ${style}">${s.name}</button>`;
+        return `<button onclick="selectQuickEditSize('${s.name}')" class="w-11 h-11 border text-sm sm:text-base transition flex items-center justify-center cursor-pointer ${style}">${s.name}</button>`;
     }).join('');
 
     container.innerHTML = `
@@ -1660,12 +1662,12 @@ function renderQuickEditDrawer() {
 
                         <div class="space-y-1 flex-1 min-w-0">
                             <span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-0.5 text-[10px] font-bold inline-block">ONOFF</span>
-                            <h4 class="font-bold text-xs sm:text-sm text-slate-900 uppercase leading-snug line-clamp-2">${product.name}</h4>
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 uppercase leading-snug line-clamp-2">${product.name}</h4>
                             <p class="text-slate-400 text-[11px]">SKU: ${typeof formatProductCode === 'function' ? formatProductCode(product.id, product.category) : product.id}</p>
 
                             ${hasDiscount ? `
                             <div class="flex items-baseline gap-2 pt-1">
-                                <span class="text-slate-400 line-through text-xs">${origPriceFormatted} đ</span>
+                                <span class="text-slate-400 line-through text-sm sm:text-base">${origPriceFormatted} đ</span>
                                 <span class="bg-slate-100 text-slate-600 px-1 py-0.2 font-bold text-[10px]">-${discountPercent}%</span>
                             </div>
                             ` : ''}
@@ -1674,14 +1676,14 @@ function renderQuickEditDrawer() {
                     </div>
 
                     <div class="pt-2">
-                        <span class="text-slate-600 text-xs sm:text-sm">Màu sắc: <strong class="text-slate-900 font-bold">${activeColor.name}</strong></span>
+                        <span class="text-slate-600 text-sm sm:text-base">Màu sắc: <strong class="text-slate-900 font-bold">${activeColor.name}</strong></span>
                         <div class="flex gap-1.5 pt-2 items-center overflow-x-auto no-scrollbar">${colorsHtml}</div>
                     </div>
 
                     <div class="pt-2">
                         <div class="flex items-center gap-2 mb-2">
-                            <span class="text-slate-600 text-xs sm:text-sm">Kích cỡ:</span>
-                            ${activeSize ? `<strong class="text-slate-900 font-bold text-xs sm:text-sm">${activeSize}</strong>` : ''}
+                            <span class="text-slate-600 text-sm sm:text-base">Kích cỡ:</span>
+                            ${activeSize ? `<strong class="text-slate-900 font-bold text-sm sm:text-base">${activeSize}</strong>` : ''}
                             ${stockBadgeHtml}
                         </div>
                         <div class="flex gap-2.5 pt-1 flex-wrap">${sizesHtml}</div>

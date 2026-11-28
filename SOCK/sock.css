@@ -348,3 +348,12 @@ button,
 #search-modal.is-closing .search-content-wrapper {
     animation: searchSlideUp 0.3s ease-in forwards !important;
 }
+
+#main-header,
+#main-header *,
+#mobile-nav-drawer,
+#mobile-nav-drawer *,
+#mobile-bottom-nav,
+#mobile-bottom-nav * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}

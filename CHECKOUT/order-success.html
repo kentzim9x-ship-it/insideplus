@@ -14,6 +14,11 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- QRCode JS Generator CDN (Dùng để tạo QR Code tự động) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="checkout.css">
 </head>
@@ -31,7 +36,7 @@
                     class="text-blue-500 font-normal relative -top-1.5 sm:-top-2 left-1 transition transform inline-block group-hover:rotate-90">+</span>
             </a>
 
-            <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600">
+            <div class="flex items-center gap-1.5 text-xs sm:text-base font-semibold uppercase tracking-wider text-emerald-600">
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
                 <span>Đã đặt hàng thành công</span>
             </div>
@@ -53,24 +58,24 @@
             <!-- TIÊU ĐỀ & TRẠNG THÁI ĐƠN HÀNG -->
             <div class="space-y-1">
                 <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Trạng thái đơn hàng</h1>
-                <p class="text-xs sm:text-sm text-slate-500 font-normal">Đơn hàng của bạn đang được xử lý và chuẩn bị
+                <p class="text-xs sm:text-base text-slate-500 font-normal">Đơn hàng của bạn đang được xử lý và chuẩn bị
                     giao đến bạn</p>
             </div>
 
             <!-- KHỐI DANH SÁCH SẢN PHẨM -->
             <div id="order-items-container" class="bg-[#f8f9fa] p-4 rounded-xl space-y-3 text-left">
-                <div class="flex items-center justify-center py-4 text-xs text-slate-400">Đang tải thông tin đơn hàng...
+                <div class="flex items-center justify-center py-4 text-xs sm:text-base text-slate-400">Đang tải thông tin đơn hàng...
                 </div>
             </div>
 
             <!-- KHỐI BẢNG TỔNG QUAN (ORDER SUMMARY) -->
             <div class="bg-[#f8f9fa] p-5 rounded-xl text-left space-y-3">
                 <h3
-                    class="font-bold text-xs sm:text-sm text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-200/60">
+                    class="font-bold text-xs sm:text-base text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-200/60">
                     Chi tiết đơn hàng
                 </h3>
 
-                <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="space-y-2.5 text-xs sm:text-base">
                     <div class="flex justify-between items-center text-slate-600">
                         <span>Mã đơn hàng</span>
                         <span id="display-order-id" class="font-bold font-mono text-slate-900">...</span>
@@ -108,13 +113,13 @@
 
                 <!-- Cột trái: Văn bản thông điệp theo kiểu mẫu -->
                 <div class="flex-1 text-left pr-2 sm:pr-4 space-y-1">
-                    <p class="font-extrabold text-xs sm:text-sm text-slate-800 uppercase tracking-wider leading-snug">
+                    <p class="font-extrabold text-xs sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
                         QUÉT MÃ QR
                     </p>
-                    <p class="font-medium text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
+                    <p class="font-medium text-[11px] sm:text-xs sm:text-base text-slate-500 uppercase tracking-wider">
                         ĐỂ XEM VÀ TRA CỨU
                     </p>
-                    <p class="font-extrabold text-xs sm:text-sm text-slate-800 uppercase tracking-wider leading-snug">
+                    <p class="font-extrabold text-xs sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
                         CHI TIẾT ĐƠN HÀNG
                     </p>
                 </div>
@@ -136,7 +141,7 @@
                     Theo dõi đơn hàng / Tiếp tục mua sắm
                 </a>
 
-                <p class="text-[11px] sm:text-xs text-emerald-600 font-medium text-center leading-relaxed">
+                <p class="text-[11px] sm:text-xs sm:text-base text-emerald-600 font-medium text-center leading-relaxed">
                     <!-- Đặt chấm ping inline ngay trước chữ để luôn bám theo dòng chữ đầu tiên mà vẫn giữ căn giữa toàn khối -->
                     <span class="inline-flex relative h-2 w-2 mr-1.5 align-middle -mt-0.5">
                         <span
@@ -151,7 +156,7 @@
 
     <!-- FOOTER -->
     <footer
-        class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 font-bold uppercase tracking-wider mt-8">
+        class="bg-white border-t border-slate-200 py-6 text-center text-xs sm:text-base text-slate-400 font-bold uppercase tracking-wider mt-8">
         <p>© 2026 INSIDE⁺. Minimalist Concept Layout.</p>
     </footer>
 

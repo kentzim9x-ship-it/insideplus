@@ -351,7 +351,7 @@ function renderVoucherModalList() {
     const rawSubtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     if (voucherList.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-8">Chưa có mã giảm giá nào.</p>';
+        container.innerHTML = '<p class="text-sm sm:text-base text-slate-400 text-center py-8">Chưa có mã giảm giá nào.</p>';
         return;
     }
 
@@ -366,10 +366,10 @@ function renderVoucherModalList() {
         if (isSelected) {
             borderStyle = 'border-2 border-[#059669] bg-[#f0fdf4] voucher-card-selected';
             badgeStyle = 'bg-[#059669] text-white';
-            btnHtml = `<button type="button" onclick="selectVoucherFromModal('${v.code}')" class="px-3.5 py-1.5 bg-[#059669] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1 shadow-xs cursor-pointer">ĐÃ CHỌN ✓</button>`;
+            btnHtml = `<button type="button" onclick="selectVoucherFromModal('${v.code}')" class="px-3.5 py-1.5 bg-[#059669] text-white text-sm sm:text-base font-bold uppercase tracking-wider flex items-center gap-1 shadow-xs cursor-pointer">ĐÃ CHỌN ✓</button>`;
         } else if (isEligible) {
             badgeStyle = 'bg-[#059669] text-white';
-            btnHtml = `<button type="button" onclick="selectVoucherFromModal('${v.code}')" class="px-3.5 py-1.5 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-wider hover:bg-black transition cursor-pointer">CHỌN MÃ</button>`;
+            btnHtml = `<button type="button" onclick="selectVoucherFromModal('${v.code}')" class="px-3.5 py-1.5 bg-[#0f172a] text-white text-sm sm:text-base font-bold uppercase tracking-wider hover:bg-black transition cursor-pointer">CHỌN MÃ</button>`;
         } else {
             btnHtml = `<button type="button" disabled class="px-3 py-1.5 bg-[#f1f5f9] text-[#94a3b8] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-not-allowed">CHƯA ĐỦ ĐIỀU KIỆN</button>`;
         }
@@ -381,7 +381,7 @@ function renderVoucherModalList() {
                         VOUCHER CHÍNH HÃNG
                     </span>
                     <h4 class="font-bold text-sm sm:text-base text-slate-900 uppercase pt-1">${v.title || v.code}</h4>
-                    <p class="text-xs text-slate-500">${v.desc || ('Đơn hàng tối thiểu ' + v.minOrder.toLocaleString('vi-VN') + 'đ')}</p>
+                    <p class="text-sm sm:text-base text-slate-500">${v.desc || ('Đơn hàng tối thiểu ' + v.minOrder.toLocaleString('vi-VN') + 'đ')}</p>
                 </div>
 
                 <div class="relative border-t border-dashed border-slate-300 my-1">
@@ -490,7 +490,7 @@ function renderCheckoutSummary() {
                 <div class="w-16 h-16 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0 p-0">
                     <img src="${item.image}" class="w-full h-full object-cover">
                 </div>
-                <div class="flex-1 min-w-0 text-xs">
+                <div class="flex-1 min-w-0 text-sm sm:text-base">
                     <span class="bg-[#f0f0f0] text-slate-600 px-1 py-0.2 text-[9px] font-bold inline-block">INSIDE⁺</span>
                     <h4 class="font-bold text-slate-900 truncate">${item.name}</h4>
                     <p class="text-slate-400 text-[11px]">${item.colorName || 'Đen'} - ${item.productId || 'SK001'} | ${item.size || 'S'}</p>
@@ -500,7 +500,7 @@ function renderCheckoutSummary() {
                         <span class="bg-slate-100 text-slate-600 px-1 text-[9px] font-bold">-${discountPercent}%</span>
                     </div>
                 </div>
-                <span class="font-bold text-xs text-slate-800 shrink-0">x ${item.quantity}</span>
+                <span class="font-bold text-sm sm:text-base text-slate-800 shrink-0">x ${item.quantity}</span>
             </div>
         `;
     }).join('');
