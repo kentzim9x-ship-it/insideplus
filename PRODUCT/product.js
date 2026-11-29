@@ -593,7 +593,26 @@ function closeIntroDrawer() {
     setTimeout(() => { document.getElementById('intro-drawer').classList.add('hidden'); }, 300);
 }
 
-function openSizeModal() { document.getElementById('size-modal').classList.remove('hidden'); }
+function openSizeModal(category) {
+    const modal = document.getElementById('size-modal');
+    const imgEl = document.getElementById('size-guide-img');
+    if (!modal) return;
+
+    // Tự động chọn ảnh theo danh mục (hoặc lấy từ product hiện tại nếu có)
+    if (imgEl) {
+        const cat = String(category || (typeof currentProduct !== 'undefined' && currentProduct?.category) || 'inside').trim().toLowerCase();
+
+        if (cat === 'sock') {
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933093/Sock-Size-Guide.png';      // Link ảnh bảng size Tất
+        } else if (cat === 'tshirt' || cat === 't-shirt') {
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';    // Link ảnh bảng size Áo phông
+        } else {
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';    // Link ảnh bảng size Quần lót (ảnh bạn vừa tạo)
+        }
+    }
+
+    modal.classList.remove('hidden');
+}
 
 function closeSizeModal() { document.getElementById('size-modal').classList.add('hidden'); }
 
