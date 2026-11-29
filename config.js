@@ -1766,7 +1766,7 @@ function renderQuickEditDrawer() {
     }).join('');
 
     container.innerHTML = `
-        <div class="bg-white w-full h-[100dvh] min-h-screen flex flex-col justify-between">
+        <div class="bg-white w-full h-[100dvh] flex flex-col justify-between">
            <div class="flex-1 overflow-y-auto custom-scroll">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 relative">
                     <button onclick="closeQuickEditDrawer()" class="text-slate-800 hover:text-black font-bold text-xl cursor-pointer p-1 z-10">
@@ -1774,8 +1774,8 @@ function renderQuickEditDrawer() {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                         </svg>
                     </button>
-                    <h3 class="font-bold text-base text-slate-900 absolute inset-0 flex items-center justify-center pointer-events-none">ĐIỀU CHỈNH SẢN PHẨM</h3>
-                    <button onclick="closeQuickEditDrawer()" class="text-slate-400 hover:text-black font-bold text-xl cursor-pointer p-1 z-10">&times;</button>
+                    <h3 class="font-bold text-xl text-slate-900 absolute inset-0 flex items-center justify-center pointer-events-none">ĐIỀU CHỈNH SẢN PHẨM</h3>
+                    <button onclick="closeQuickEditDrawer()" class="text-slate-600 hover:text-black font-bold text-3xl cursor-pointer p-1 z-10">&times;</button>
                 </div>
 
                 <div class="p-5 space-y-5">
@@ -1815,7 +1815,7 @@ function renderQuickEditDrawer() {
                 </div>
             </div>
 
-            <div class="p-5 border-t border-slate-100 bg-white">
+            <div class="px-5 pt-4 pb-24 sm:pb-5 border-t border-slate-100 bg-white shrink-0">
                 <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md uppercase tracking-widest transition ${btnClass}" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
                     Cập nhật giỏ hàng
                 </button>
