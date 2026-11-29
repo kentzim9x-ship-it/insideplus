@@ -114,29 +114,24 @@
     <div id="mobile-nav-drawer" class="fixed inset-0 z-[110] hidden md:hidden">
         <div id="mobile-nav-panel"
             class="absolute top-0 left-0 w-full h-[100dvh] bg-[#1c1c1c]/95 backdrop-blur-xl text-white shadow-2xl -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 sm:p-8 overflow-y-auto custom-scroll">
-            
+
             <!-- PHẦN TRÊN: HEADER + 3 DANH MỤC CHÍNH -->
             <div>
                 <!-- Header của Drawer: Logo bên trái & Nút X bên phải -->
                 <div class="flex items-center justify-between pb-5 mb-4 border-b border-white/10">
                     <a href="../index.html" onclick="handleDrawerNavItemClick(this)"
-                        class="inline-flex items-center font-black text-xl tracking-tighter uppercase text-white">
+                        class="inline-flex items-center font-black text-2xl tracking-tighter uppercase text-white">
                         <span>INSIDE</span>
                         <span class="text-blue-500 font-black relative -top-1.5 left-0.5">+</span>
                     </a>
                     <button onclick="handleCloseDrawerBtnClick(this)"
                         class="text-slate-300 hover:text-white transition focus:outline-none p-1 -mr-1.5">
-                        <i data-lucide="x" class="w-7 h-7 stroke-[1.5]"></i>
+                        <i data-lucide="x" class="w-8 h-8 stroke-[1.5]"></i>
                     </button>
                 </div>
 
-                <!-- Nhãn phân khu -->
-                <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-400 mb-2">
-                    Danh mục sản phẩm
-                </p>
-
                 <!-- 3 Mục điều hướng chính: INSIDE, SOCK, T-SHIRT -->
-                <nav class="flex flex-col divide-y divide-white/10">
+                <nav class="flex flex-col">
                     <!-- 01. INSIDE -->
                     <a href="../INSIDE/inside.html" onclick="handleDrawerNavItemClick(this)"
                         class="drawer-nav-item group py-4 flex items-center justify-between transition no-underline">
@@ -160,8 +155,8 @@
                             </div>
                         </div>
                         <div
-                            class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
+                            <i data-lucide="move-right" class="w-7 h-7"></i>
                         </div>
                     </a>
 
@@ -188,8 +183,8 @@
                             </div>
                         </div>
                         <div
-                            class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
+                            <i data-lucide="move-right" class="w-7 h-7"></i>
                         </div>
                     </a>
 
@@ -216,8 +211,8 @@
                             </div>
                         </div>
                         <div
-                            class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
+                            <i data-lucide="move-right" class="w-7 h-7"></i>
                         </div>
                     </a>
                 </nav>
@@ -245,32 +240,17 @@
 
             <!-- PHẦN DƯỚI: KÊNH CHÍNH THỨC + CAM KẾT + COPYRIGHT -->
             <div class="pt-6 mt-6 border-t border-white/10 space-y-4">
-                <!-- Nút truy cập nhanh Shopee Mall & TikTok Shop -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <a href="https://shopee.vn" target="_blank"
-                        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-white/[0.06] border border-white/10 text-xs font-bold uppercase tracking-wider text-zinc-200 hover:bg-white hover:text-slate-950 transition">
-                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-orange-400"></i>
-                        <span>Shopee Mall</span>
-                    </a>
-                    <a href="https://tiktok.com" target="_blank"
-                        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-white/[0.06] border border-white/10 text-xs font-bold uppercase tracking-wider text-zinc-200 hover:bg-white hover:text-slate-950 transition">
-                        <i data-lucide="video" class="w-3.5 h-3.5 text-zinc-200"></i>
-                        <span>TikTok Shop</span>
-                    </a>
-                </div>
-
                 <!-- Cam kết ngắn gọn & Copyright -->
                 <div class="flex flex-col space-y-1.5">
-                    <div class="flex items-center gap-2 text-[11px] font-medium text-zinc-400">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400 shrink-0"></i>
+                    <div class="flex items-center gap-2 text-xs font-medium text-zinc-400">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-blue-400 shrink-0"></i>
                         <span>Đổi trả linh hoạt • Giao hàng nhanh toàn quốc</span>
                     </div>
-                    <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-500">
+                    <div class="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
                         © 2026 INSIDE+ CONCEPT
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 
