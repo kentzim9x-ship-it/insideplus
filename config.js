@@ -637,7 +637,7 @@ function renderCartModalContent() {
         if (cartFooter) {
             cartFooter.innerHTML = `
                 <div class="p-4 sm:p-6 border-t border-slate-100 bg-white">
-                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-sm sm:text-base uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
+                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-base uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
                         Bắt đầu mua sắm
                     </button>
                     <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
@@ -822,7 +822,7 @@ function renderCartModalContent() {
                     <span class="text-base font-bold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
                 </div>
 
-                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-md uppercase tracking-widest transition block mt-2 ${checkoutBtnClass}">
+                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-base uppercase tracking-widest transition block mt-2 ${checkoutBtnClass}">
                     Thanh toán
                 </button>
             </div>
