@@ -149,6 +149,80 @@ function checkAndShowVoucherBadgeModal() {
     renderAndShowBadgeModalContent(badgeVoucher);
 }
 
+let cachedAllProductsMap = {}; // Lưu trữ toàn bộ sản phẩm từ các file JSON theo ID
+
+async function ensureAllProductsLoaded() {
+    if (Object.keys(cachedAllProductsMap).length > 0) return cachedAllProductsMap;
+
+    const pathname = window.location.pathname.toLowerCase();
+    const isInSubFolder = pathname.includes('/inside/') || pathname.includes('/sock/') ||
+        pathname.includes('/tshirt/') || pathname.includes('/product/') ||
+        pathname.includes('/checkout/');
+    const prefix = isInSubFolder ? '../data/' : './data/';
+
+    const jsonFiles = ['products_inside.json', 'products_sock.json', 'products_tshirt.json'];
+    const colorsUrl = prefix + 'colors.json';
+
+    try {
+        // 1. Nạp bảng màu chuẩn để đồng bộ tên màu & mã hex
+        let colorsDict = {};
+        const colorRes = await fetch(colorsUrl);
+        if (colorRes.ok) {
+            const colorList = await colorRes.json();
+            if (Array.isArray(colorList)) {
+                colorList.forEach(row => {
+                    const id = String(row.id || row.ID || '').trim().toLowerCase();
+                    if (id) {
+                        colorsDict[id] = {
+                            name: String(row.name || row.NAME || 'Màu sắc').trim(),
+                            hex: String(row.hex || row.HEX || '#cccccc').trim()
+                        };
+                    }
+                });
+            }
+        }
+
+        // 2. Nạp đồng thời 3 file JSON sản phẩm
+        const results = await Promise.all(
+            jsonFiles.map(file => fetch(prefix + file).then(r => r.ok ? r.json() : []).catch(() => []))
+        );
+
+        results.flat().forEach(item => {
+            const pId = String(item.id || item.ID || '').trim();
+            if (!pId) return;
+
+            let rawColors = item.colorsJSON || item.colors || [];
+            if (typeof rawColors === 'string') {
+                try { rawColors = JSON.parse(rawColors); } catch (e) { rawColors = []; }
+            }
+
+            const normalizedColors = rawColors.map(c => {
+                const cId = String(c.id || '').trim().toLowerCase();
+                const mapped = colorsDict[cId] || {};
+                return {
+                    ...c,
+                    id: cId,
+                    name: mapped.name || c.name || 'Màu sắc',
+                    hex: mapped.hex || c.hex || '#cccccc',
+                    images: (c.images || []).map(img => String(img).replace(/^["']|["']$/g, '').trim())
+                };
+            });
+
+            cachedAllProductsMap[pId] = {
+                ...item,
+                id: pId,
+                price: Number(String(item.price || 0).replace(/[^0-9]/g, '')) || 0,
+                originalPrice: Number(String(item.originalPrice || item.originalprice || 0).replace(/[^0-9]/g, '')) || 0,
+                colors: normalizedColors
+            };
+        });
+    } catch (err) {
+        console.error('Lỗi nạp dữ liệu sản phẩm cho Quick Edit:', err);
+    }
+
+    return cachedAllProductsMap;
+}
+
 function renderAndShowBadgeModalContent(badgeVoucher) {
     const bgImage = badgeVoucher.urlImg || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000';
 
@@ -683,7 +757,7 @@ function renderCartModalContent() {
         let expandedHtml = '';
         if (isSubtotalExpanded) {
             expandedHtml = `
-                <div class="space-y-2 pt-2 border-t border-slate-100 text-sm sm:text-base">
+                <div class="space-y-2 pt-2 border-t border-slate-100 text-xs sm:text-sm">
                     <div class="flex justify-between items-center text-slate-600 font-normal">
                         <span>Giá trị đơn hàng</span>
                         <span class="text-slate-900 font-medium">${originalSubtotal.toLocaleString('vi-VN')} đ</span>
@@ -1353,10 +1427,12 @@ function renderQuickAddToCartModalContent() {
                             <h4 class="font-bold text-sm sm:text-base text-slate-900 uppercase leading-snug line-clamp-2">${p.name}</h4>
                             <p class="text-slate-400 text-[10px]">SKU: ${typeof formatProductCode === 'function' ? formatProductCode(p.id, p.category) : p.id}</p>
 
+                            ${hasDiscount ? `
                             <div class="flex items-baseline gap-2 pt-0.5">
                                 <span class="text-slate-400 line-through text-[11px]">${origPriceFormatted} đ</span>
                                 <span class="bg-slate-100 text-slate-600 px-1 py-0.2 font-bold text-[9px]">-${discountPercent}%</span>
                             </div>
+                            ` : ''}
                             <p class="text-lg font-bold text-slate-900">${p.price.toLocaleString('vi-VN')} đ</p>
                         </div>
                     </div>
@@ -1479,17 +1555,24 @@ function submitQuickAddToCart() {
 // --- 7. HÀM HỖ TRỢ QUICK EDIT & ĐIỀU HƯỚNG ---
 
 function findProductAnywhere(productId) {
-    if (typeof originalProducts !== 'undefined') {
-        const found = originalProducts.find(x => x.id === productId);
+    const cleanId = String(productId || '').trim();
+
+    if (typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) {
+        const found = originalProducts.find(x => String(x.id).trim() === cleanId);
         if (found) return found;
     }
 
-    const cartItem = cartItems.find(x => x.productId === productId);
+    if (cachedAllProductsMap[cleanId]) {
+        return cachedAllProductsMap[cleanId];
+    }
+
+    const cartItem = cartItems.find(x => String(x.productId).trim() === cleanId);
     if (cartItem && cartItem.colorsData) {
         return {
             id: cartItem.productId,
             name: cartItem.name,
             price: cartItem.price,
+            originalPrice: cartItem.originalPrice || 0,
             colors: cartItem.colorsData
         };
     }
@@ -1499,19 +1582,13 @@ function findProductAnywhere(productId) {
             id: cartItem.productId,
             name: cartItem.name,
             price: cartItem.price,
-            colors: [
-                {
-                    name: cartItem.colorName,
-                    hex: "#000000",
-                    images: [cartItem.image],
-                    sizes: [
-                        { name: "S", outOfStock: false },
-                        { name: "M", outOfStock: false },
-                        { name: "L", outOfStock: false },
-                        { name: "XL", outOfStock: false }
-                    ]
-                }
-            ]
+            originalPrice: cartItem.originalPrice || 0,
+            colors: [{
+                name: cartItem.colorName,
+                hex: "#000000",
+                images: [cartItem.image],
+                sizes: [{ name: cartItem.size, stock: 50 }]
+            }]
         };
     }
 
@@ -1526,12 +1603,13 @@ function renderQuickEditPanel() {
     }
 }
 
-function openQuickEdit(idx) {
+async function openQuickEdit(idx) {
     toggleItemMenu(idx);
     editingCartItemIndex = idx;
     const item = cartItems[idx];
     if (!item) return;
 
+    await ensureAllProductsLoaded();
     const p = findProductAnywhere(item.productId);
     if (!p) return;
 
@@ -1539,7 +1617,7 @@ function openQuickEdit(idx) {
     if (quickEditColorIdx === -1) quickEditColorIdx = 0;
     quickEditSelectedSize = item.size;
 
-    renderQuickEditPanel(p, quickEditColorIdx);
+    renderQuickEditDrawer();
 
     const drawer = document.getElementById('quick-edit-drawer');
     if (drawer) {
@@ -1759,6 +1837,12 @@ function openProductDrawerFromCart(productId, colorName, category) {
 
 // Lắng nghe sự kiện nạp xong trang
 document.addEventListener('DOMContentLoaded', () => {
+    ensureAllProductsLoaded().then(() => {
+        if (typeof renderCartModalContent === 'function' && cartItems.length > 0) {
+            renderCartModalContent();
+        }
+    });
+
     if (sessionStorage.getItem('auto_open_cart') === 'true') {
         sessionStorage.removeItem('auto_open_cart');
         if (typeof openCartModal === 'function') {
