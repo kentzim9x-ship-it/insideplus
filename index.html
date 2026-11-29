@@ -96,7 +96,7 @@
                         </button>
                         <button onclick="openCartModal()" id="btn-cart-mobile"
                             class="text-slate-900 text-sm font-black uppercase relative p-1">
-                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                            <i data-lucide="handbag" class="w-6 h-6"></i>
                             <span id="cart-badge-mobile"
                                 class="absolute -top-2 -right-2 bg-[#b91c1c] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
                         </button>
@@ -107,147 +107,152 @@
         </div>
     </header>
 
-    <!-- MOBILE FULL-SCREEN NAVIGATION MENU (#363636 NỀN TRONG SUỐT - NÂNG CẤP) -->
+    <!-- MOBILE FULL-SCREEN NAVIGATION MENU (MINIMALIST LIGHT - ĐỒNG BỘ TRANG CHỦ) -->
     <div id="mobile-nav-drawer" class="fixed inset-0 z-[110] hidden md:hidden">
         <div id="mobile-nav-panel"
-            class="absolute top-0 left-0 w-full h-[100dvh] bg-[#1c1c1c]/95 backdrop-blur-xl text-white shadow-2xl -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 sm:p-8 overflow-y-auto custom-scroll">
+            class="absolute top-0 left-0 w-full h-[100dvh] bg-white text-slate-900 -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto custom-scroll">
 
-            <!-- PHẦN TRÊN: HEADER + 3 DANH MỤC CHÍNH -->
+            <!-- PHẦN TRÊN: HEADER + DANH MỤC CHÍNH + LỐI TẮT -->
             <div>
-                <!-- Header của Drawer: Logo bên trái & Nút X bên phải -->
-                <div class="flex items-center justify-between pb-5 mb-4 border-b border-white/10">
+                <!-- Header của Drawer: Đồng bộ chiều cao & vị trí nút X với Main Header -->
+                <div class="px-4 sm:px-8 h-20 flex items-center justify-between border-b border-slate-200/80">
                     <a href="index.html" onclick="handleDrawerNavItemClick(this)"
-                        class="inline-flex items-center font-black text-2xl tracking-tighter uppercase text-white">
+                        class="inline-flex items-center font-black text-2xl tracking-tighter uppercase text-slate-900">
                         <span>INSIDE</span>
-                        <span class="text-blue-500 font-black relative -top-1.5 left-0.5">+</span>
+                        <span class="text-blue-500 font-black relative -top-2 left-1">+</span>
                     </a>
                     <button onclick="handleCloseDrawerBtnClick(this)"
-                        class="text-slate-300 hover:text-white transition focus:outline-none p-1 -mr-1.5">
-                        <i data-lucide="x" class="w-8 h-8 stroke-[1.5]"></i>
+                        class="p-1 -mr-1 text-slate-900 hover:opacity-60 transition focus:outline-none">
+                        <i data-lucide="x" class="w-7 h-7 stroke-[1.5]"></i>
                     </button>
                 </div>
 
-                <!-- 3 Mục điều hướng chính: INSIDE, SOCK, T-SHIRT -->
-                <nav class="flex flex-col">
-                    <!-- 01. INSIDE -->
+                <!-- 3 Mục điều hướng chính: Vuông vức, tinh tế, phân tách bằng đường kẻ mảnh -->
+                <nav class="px-4 sm:px-8 divide-y divide-slate-100">
+                    <!-- INSIDE -->
                     <a href="INSIDE/inside.html" onclick="handleDrawerNavItemClick(this)"
-                        class="drawer-nav-item group py-4 flex items-center justify-between transition no-underline">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-14 rounded bg-zinc-800 overflow-hidden shrink-0 border border-white/10">
+                        class="drawer-nav-item group py-5 flex items-center justify-between transition no-underline">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-[74px] bg-slate-100 overflow-hidden shrink-0">
                                 <img src="https://res.cloudinary.com/puyb3jyd/image/upload/v1795884239/Inside-Banner.png"
                                     alt="INSIDE"
                                     class="w-full h-full object-cover group-active:scale-105 transition-transform duration-300">
                             </div>
                             <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-bold text-blue-400 tracking-widest">01</span>
-                                    <span
-                                        class="text-lg font-black uppercase tracking-[0.16em] text-white group-hover:text-zinc-200">
-                                        INSIDE
-                                    </span>
-                                </div>
-                                <p class="text-xs font-medium text-zinc-400 mt-0.5">
-                                    Seamless & Bamboo Boxers
+                                <span class="block text-base font-black uppercase tracking-[0.18em] text-slate-900">
+                                    INSIDE
+                                </span>
+                                <p class="text-xs font-medium text-slate-500 mt-1">
+                                    Đồ lót nam Seamless & sợi tre Bamboo
                                 </p>
                             </div>
                         </div>
-                        <div
-                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="move-right" class="w-7 h-7"></i>
-                        </div>
+                        <i data-lucide="move-right"
+                            class="w-5 h-5 text-slate-700 group-hover:text-slate-900 group-hover:translate-x-1 transition-all stroke-[1.5]"></i>
                     </a>
 
-                    <!-- 02. SOCK -->
+                    <!-- SOCK -->
                     <a href="SOCK/sock.html" onclick="handleDrawerNavItemClick(this)"
-                        class="drawer-nav-item group py-4 flex items-center justify-between transition no-underline">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-14 rounded bg-zinc-800 overflow-hidden shrink-0 border border-white/10">
+                        class="drawer-nav-item group py-5 flex items-center justify-between transition no-underline">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-[74px] bg-slate-100 overflow-hidden shrink-0">
                                 <img src="https://res.cloudinary.com/puyb3jyd/image/upload/v1795883064/Sock-Banner.png"
                                     alt="SOCK"
                                     class="w-full h-full object-cover group-active:scale-105 transition-transform duration-300">
                             </div>
                             <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-bold text-blue-400 tracking-widest">02</span>
-                                    <span
-                                        class="text-lg font-black uppercase tracking-[0.16em] text-white group-hover:text-zinc-200">
-                                        SOCK
-                                    </span>
-                                </div>
-                                <p class="text-xs font-medium text-zinc-400 mt-0.5">
-                                    No-show, Crew & Sport Socks
+                                <span class="block text-base font-black uppercase tracking-[0.18em] text-slate-900">
+                                    SOCK
+                                </span>
+                                <p class="text-xs font-medium text-slate-500 mt-1">
+                                    Tất cổ ngắn, cổ trung & vớ thể thao
                                 </p>
                             </div>
                         </div>
-                        <div
-                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="move-right" class="w-7 h-7"></i>
-                        </div>
+                        <i data-lucide="move-right"
+                            class="w-5 h-5 text-slate-700 group-hover:text-slate-900 group-hover:translate-x-1 transition-all stroke-[1.5]"></i>
                     </a>
 
-                    <!-- 03. T-SHIRT -->
+                    <!-- T-SHIRT -->
                     <a href="TSHIRT/404.html" onclick="handleDrawerNavItemClick(this)"
-                        class="drawer-nav-item group py-4 flex items-center justify-between transition no-underline">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-14 rounded bg-zinc-800 overflow-hidden shrink-0 border border-white/10">
+                        class="drawer-nav-item group py-5 flex items-center justify-between transition no-underline">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-[74px] bg-slate-100 overflow-hidden shrink-0">
                                 <img src="https://res.cloudinary.com/puyb3jyd/image/upload/v1795882268/Tshirt-Banner.png"
                                     alt="T-SHIRT"
                                     class="w-full h-full object-cover group-active:scale-105 transition-transform duration-300">
                             </div>
                             <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[10px] font-bold text-blue-400 tracking-widest">03</span>
-                                    <span
-                                        class="text-lg font-black uppercase tracking-[0.16em] text-white group-hover:text-zinc-200">
-                                        T-SHIRT
-                                    </span>
-                                </div>
-                                <p class="text-xs font-medium text-zinc-400 mt-0.5">
-                                    Compact Cotton Relaxed Fit
+                                <span class="block text-base font-black uppercase tracking-[0.18em] text-slate-900">
+                                    T-SHIRT
+                                </span>
+                                <p class="text-xs font-medium text-slate-500 mt-1">
+                                    Áo phông Cotton Compact Relaxed Fit
                                 </p>
                             </div>
                         </div>
-                        <div
-                            class="flex items-center justify-center text-zinc-300 group-hover:bg-white group-hover:text-slate-950 transition">
-                            <i data-lucide="move-right" class="w-7 h-7"></i>
-                        </div>
+                        <i data-lucide="move-right"
+                            class="w-5 h-5 text-slate-700 group-hover:text-slate-900 group-hover:translate-x-1 transition-all stroke-[1.5]"></i>
                     </a>
                 </nav>
 
-                <!-- THẺ GỢI Ý NỔI BẬT (FEATURED CARD) -->
-                <!-- <a href="../INSIDE/inside.html" onclick="handleDrawerNavItemClick(this)"
-                    class="drawer-nav-item mt-5 block p-4 rounded-lg bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] transition no-underline">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span
-                                class="inline-block text-[9px] font-extrabold uppercase tracking-[0.2em] text-blue-400 mb-1">
-                                Essential Collection
-                            </span>
-                            <h4 class="text-sm font-black uppercase tracking-wider text-white">
-                                Minimalist Everyday Pack
-                            </h4>
-                            <p class="text-xs text-zinc-400 mt-0.5">
-                                Trải nghiệm chất liệu thoáng khí tối đa
-                            </p>
-                        </div>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-zinc-400 shrink-0"></i>
+                <!-- KHU VỰC TIỆN ÍCH & KÊNH CHÍNH THỨC (LẤP ĐẦY KHOẢNG TRỐNG TINH TẾ) -->
+                <div class="px-4 sm:px-8 pt-6 pb-4 border-t border-slate-200/80 space-y-5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="toggleMobileNavDrawer(); openSearchModal();"
+                            class="flex items-center justify-center gap-2 py-3 px-3 border border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-900 active:bg-slate-100 transition">
+                            <i data-lucide="search" class="w-4 h-4 stroke-[2]"></i>
+                            <span>Tìm kiếm</span>
+                        </button>
+                        <button type="button" onclick="toggleMobileNavDrawer(); openCartModal();"
+                            class="flex items-center justify-center gap-2 py-3 px-3 border border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-900 active:bg-slate-100 transition">
+                            <i data-lucide="handbag" class="w-4 h-4 stroke-[2]"></i>
+                            <span>Giỏ hàng</span>
+                        </button>
                     </div>
-                </a> -->
-            </div>
 
-            <!-- PHẦN DƯỚI: KÊNH CHÍNH THỨC + CAM KẾT + COPYRIGHT -->
-            <div class="pt-6 mt-6 border-t border-white/10 space-y-4">
-                <!-- Cam kết ngắn gọn & Copyright -->
-                <div class="flex flex-col space-y-1.5">
-                    <div class="flex items-center gap-2 text-xs font-medium text-zinc-400">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-blue-400 shrink-0"></i>
-                        <span>Đổi trả linh hoạt • Giao hàng nhanh toàn quốc</span>
-                    </div>
-                    <div class="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-                        © 2026 INSIDE+ CONCEPT
+                    <div class="space-y-3 pt-1">
+                        <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                            Gian hàng chính hãng
+                        </p>
+                        <div
+                            class="flex flex-col space-y-2.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <a href="https://shopee.vn" target="_blank"
+                                class="flex items-center justify-between py-1 hover:text-slate-950">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="handbag" class="w-4 h-4 text-slate-900 stroke-[1.75]"></i>
+                                    Shopee Mall
+                                </span>
+                                <i data-lucide="move-up-right" class="w-4 h-4 text-slate-700"></i>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank"
+                                class="flex items-center justify-between py-1 hover:text-slate-950">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="eighth-note" class="w-4 h-4 text-slate-900 stroke-[1.75]"></i>
+                                    TikTok Shop
+                                </span>
+                                <i data-lucide="move-up-right" class="w-4 h-4 text-slate-700"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- PHẦN ĐÁY: NỀN XÁM NHẠT #F9F9F9 ĐỒNG BỘ VỚI MODAL TÌM KIẾM -->
+            <div class="px-4 sm:px-8 py-5 bg-[#f9f9f9] border-t border-slate-200/80 space-y-1.5">
+                <div class="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-slate-900 shrink-0 stroke-[1.75]"></i>
+                    <span>Đổi trả linh hoạt</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                    <i data-lucide="truck-electric" class="w-5 h-5 text-slate-900 shrink-0 stroke-[1.75]"></i>
+                    <span>Giao hàng nhanh toàn quốc</span>
+                </div>
+                <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
+                    © 2026 INSIDE+ MINIMALIST APPAREL
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -375,9 +380,9 @@
                 <ul class="space-y-2 text-sm font-bold text-slate-600">
                     <li><a href="https://shopee.vn" target="_blank"
                             class="hover:text-slate-950 flex items-center gap-2 transition"><i
-                                data-lucide="shopping-bag" class="w-4 h-4 text-orange-500"></i> SHOPEE MALL</a></li>
+                                data-lucide="handbag" class="w-4 h-4 text-orange-500"></i> SHOPEE MALL</a></li>
                     <li><a href="https://tiktok.com" target="_blank"
-                            class="hover:text-slate-950 flex items-center gap-2 transition"><i data-lucide="video"
+                            class="hover:text-slate-950 flex items-center gap-2 transition"><i data-lucide="eighth-note"
                                 class="w-4 h-4 text-slate-900"></i> TIKTOK SHOP</a></li>
                 </ul>
             </div>
