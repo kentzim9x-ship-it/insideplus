@@ -1815,7 +1815,7 @@ function renderQuickEditDrawer() {
                 </div>
             </div>
 
-            <div class="px-5 pt-4 pb-24 sm:pb-5 border-t border-slate-100 bg-white shrink-0">
+            <div class="px-5 pt-4 pb-12 sm:pb-5 border-t border-slate-100 bg-white shrink-0">
                 <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md uppercase tracking-widest transition ${btnClass}" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
                     Cập nhật giỏ hàng
                 </button>
