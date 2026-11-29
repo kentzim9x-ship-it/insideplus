@@ -7,6 +7,7 @@ let currentGalleryIndex = 0;
 let currentQuantity = 1;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPromoMarquee();
     lucide.createIcons();
     loadHighlightVoucher();
     loadProductsData();
@@ -425,7 +426,6 @@ function renderProductContent(p, colorIdx) {
         if (window.lucide) lucide.createIcons({ root: container });
     }
 }
-
 
 function changeProductColor(colorIdx) {
     renderProductContent(currentProduct, colorIdx);
@@ -964,6 +964,66 @@ function clearViewedProducts() {
     localStorage.removeItem('viewed_products');
     renderViewedProducts();
     renderRecentViewedSlider(currentProduct ? currentProduct.id : null);
+}
+
+/* LẤY DỮ LIỆU ƯU ĐÃI TỪ FILE data/offers.json VÀ HIỂN THỊ MARQUEE */
+async function initPromoMarquee() {
+    const bar = document.getElementById('promo-marquee-bar');
+    const track = document.getElementById('promo-marquee-track');
+    if (!bar || !track) return;
+
+    // Xác định đường dẫn tương đối tới data/offers.json dù đang ở trang chủ hay thư mục con (INSIDE/, SOCK/, PRODUCT/,...)
+    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
+    const jsonUrl = isSubFolder ? '../data/offers.json' : 'data/offers.json';
+
+    try {
+        const res = await fetch(`${jsonUrl}?v=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const rawData = await res.json();
+        // Hỗ trợ cả cấu trúc mảng trực tiếp [...] hoặc object bọc ngoài { offers: [...] } / { data: [...] }
+        const list = Array.isArray(rawData)
+            ? rawData
+            : (rawData.offers || rawData.data || []);
+
+        const activeOffers = list
+            .filter(item => {
+                if (!item || !item.name) return false;
+                const val = item.show_yn;
+                return val === true || String(val).trim().toUpperCase() === 'TRUE';
+            })
+            .map(item => String(item.name).trim());
+
+        // Nếu không có Offer nào show_yn = true -> Ẩn thanh đen & đưa Header về sát mép trên
+        if (activeOffers.length === 0) {
+            bar.classList.add('hidden');
+            document.body.classList.remove('has-promo-bar');
+            return;
+        }
+
+        // Render các offer ngăn cách bởi dấu chấm tròn •
+        const singleGroupHtml = activeOffers
+            .map(offer => `<span class="marquee-item"><span>${offer}</span><span class="marquee-dot text-base">•</span></span>`)
+            .join('');
+
+        // Nhân đôi cụm nội dung để chạy vòng lặp vô tận mượt mà
+        const repeatCount = Math.max(4, Math.ceil(12 / activeOffers.length));
+        const halfContent = singleGroupHtml.repeat(repeatCount);
+        track.innerHTML = halfContent + halfContent;
+
+        // Tự động căn tốc độ chạy theo tổng độ dài chữ
+        const totalChars = activeOffers.join('').length * repeatCount;
+        const duration = Math.max(20, Math.round(totalChars * 0.18));
+        track.style.animationDuration = `${duration}s`;
+
+        bar.classList.remove('hidden');
+        document.body.classList.add('has-promo-bar');
+
+    } catch (err) {
+        console.warn('Không tải được data/offers.json:', err.message);
+        bar.classList.add('hidden');
+        document.body.classList.remove('has-promo-bar');
+    }
 }
 
 // KHÔI PHỤC KEYDOWN (ESC ĐỂ THOÁT) VÀ TOUCH (VUỐT ĐỂ ĐÓNG)

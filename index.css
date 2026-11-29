@@ -20,6 +20,61 @@ textarea {
     font-family: 'Montserrat', sans-serif !important;
 }
 
+/* --- PROMO MARQUEE BAR --- */
+#promo-marquee-bar {
+    height: 32px;
+    background-color: #1c1c1c;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+    #promo-marquee-bar {
+        font-size: 12px;
+    }
+}
+
+/* Đẩy Header xuống 32px khi thanh ưu đãi hiển thị */
+body.has-promo-bar #main-header {
+    top: 32px !important;
+}
+
+/* Hiệu ứng chạy ngang vô tận */
+@keyframes promoMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    display: inline-flex;
+    width: max-content;
+    will-change: transform;
+    animation: promoMarquee 28s linear infinite;
+}
+
+#promo-marquee-bar:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.marquee-dot {
+    margin: 0 28px;
+    opacity: 0.7;
+    font-size: 10px;
+}
+
 /* Khóa cuộn tuyệt đối cho cả HTML và BODY */
 html.drawer-open,
 body.drawer-open {
@@ -302,9 +357,9 @@ body.drawer-open {
 }
 
 /* TẮT BÓNG MỜ MẶC ĐỊNH CỦA TRÌNH DUYỆT MOBILE TRÊN TOÀN TRANG */
-*, 
-a, 
-button, 
+*,
+a,
+button,
 [onclick] {
     -webkit-tap-highlight-color: transparent !important;
 }
@@ -313,23 +368,23 @@ button,
 @media (max-width: 767px) {
     /* 1. Nút Logo */
     #header-logo-link:active,
-    
+
     /* 2. Nút Hamburger Menu bên trái */
     #btn-mobile-menu:active,
-    
+
     /* 3. Nút Tìm kiếm trên header */
     #btn-search-mobile:active,
-    
+
     /* 4. Nút Giỏ hàng trên header */
     #btn-cart-mobile:active,
-    
+
     /* 5. Nút 'X' đóng các Modal / Drawer */
     button[onclick*="close"]:active,
     button[onclick*="Close"]:active,
     button[onclick*="toggleMobileNavDrawer"]:active,
     #search-modal button[onclick*="closeSearchModal"]:active,
     #cart-modal button[onclick*="closeCartModal"]:active,
-    
+
     /* 6. 3 nút điều hướng bên trong Menu Mobile trượt */
     .drawer-nav-item:active,
 
@@ -346,6 +401,7 @@ button,
         transform: translateY(-100%);
         opacity: 0;
     }
+
     to {
         transform: translateY(0);
         opacity: 1;
@@ -357,6 +413,7 @@ button,
         transform: translateY(0);
         opacity: 1;
     }
+
     to {
         transform: translateY(-100%);
         opacity: 0;
