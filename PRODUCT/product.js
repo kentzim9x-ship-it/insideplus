@@ -381,7 +381,7 @@ function renderProductContent(p, colorIdx) {
         <div class="lg:col-span-8 flex flex-col space-y-6">${imagesHtml}</div>
         <div class="lg:col-span-4 flex flex-col space-y-6 sticky top-28 h-fit">
             <div>
-                <span class="text-[10px] font-black uppercase text-slate-400">${p.category || 'INSIDE+'}</span>
+                <span class="text-sm font-black uppercase text-slate-400">${p.category || 'INSIDE+'}</span>
                 <h2 class="text-2xl font-black uppercase text-slate-900 mt-1 mb-3">${p.name}</h2>
                 <div class="flex items-center gap-2.5 flex-wrap">
                     <span class="text-2xl font-black text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
@@ -418,8 +418,8 @@ function renderProductContent(p, colorIdx) {
             ${policyHtml}
             
             <div class="border-t border-slate-200 mt-6 pt-2">
-                <button onclick="openInfoDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-sm font-bold text-slate-900 hover:text-slate-600"><span>Thông tin sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
-                <button onclick="openIntroDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-sm font-bold text-slate-900 hover:text-slate-600"><span>Giới thiệu sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
+                <button onclick="openInfoDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600"><span>Thông tin sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
+                <button onclick="openIntroDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600"><span>Giới thiệu sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
             </div>
         </div>`;
         if (window.lucide) lucide.createIcons({ root: container });
@@ -564,8 +564,8 @@ function openInfoDrawer() {
     if (contentEl) {
         contentEl.innerHTML = `
         <div class="grid grid-cols-[70px_1fr] gap-x-4 gap-y-3 pb-4 border-b border-slate-100"><span class="font-bold">Mã SP</span><span>${p.id.toUpperCase()}</span><span class="font-bold">Chất liệu</span><span>${p.materialText || 'Premium Cotton'}</span></div>
-        <div class="pt-4 space-y-3"><h4 class="font-bold text-sm">Mô tả sản phẩm</h4><p class="text-slate-600">${p.descriptionText || 'Sản phẩm INSIDE+ Concept.'}</p></div>
-        <div class="pt-4 space-y-3"><h4 class="font-bold text-sm">Hướng dẫn sử dụng</h4><ul class="space-y-2 text-slate-600 list-disc pl-4">${guides.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+        <div class="pt-4 space-y-3"><h4 class="font-bold text-base">Mô tả sản phẩm</h4><p class="text-slate-600">${p.descriptionText || 'Sản phẩm INSIDE+ Concept.'}</p></div>
+        <div class="pt-4 space-y-3"><h4 class="font-bold text-base">Hướng dẫn sử dụng</h4><ul class="space-y-2 text-slate-600 list-disc pl-4">${guides.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
     }
     document.getElementById('info-drawer').classList.remove('hidden');
     setTimeout(() => { document.getElementById('info-overlay').classList.remove('opacity-0'); document.getElementById('info-panel').classList.remove('translate-x-full'); }, 10);

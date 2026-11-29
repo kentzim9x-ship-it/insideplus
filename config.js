@@ -406,6 +406,22 @@ function getCategoryPageUrl(category) {
     return prefix + 'INSIDE/inside.html';
 }
 
+function formatCategoryTag(category, productId) {
+    let cat = String(category || '').trim().toUpperCase();
+
+    // Fallback nhận diện qua tiền tố mã sản phẩm nếu thiếu trường category
+    if (!cat && productId) {
+        const prefix = String(productId).trim().toUpperCase();
+        if (prefix.startsWith('SSK') || prefix.startsWith('SCK')) cat = 'SOCK';
+        else if (prefix.startsWith('TSH') || prefix.startsWith('TS')) cat = 'T-SHIRT';
+        else cat = 'INSIDE';
+    }
+
+    if (cat === 'TSHIRT' || cat === 'T-SHIRT') return 'T-SHIRT';
+    if (cat === 'SOCK') return 'SOCK';
+    return cat || 'INSIDE';
+}
+
 // --- 4. HÀM HIỂN THỊ THÔNG BÁO (TOAST NOTIFICATION) ---
 function showCartToast(message) {
     const existingToast = document.getElementById('cart-toast-msg');
@@ -657,6 +673,11 @@ function renderCartModalContent() {
         const origPriceFormatted = (itemOrigPrice * item.quantity).toLocaleString('vi-VN');
         const discountPercent = hasDiscount ? Math.round((1 - actualPrice / actualOrigPrice) * 100) : 0;
 
+        const categoryTag = formatCategoryTag(
+            (liveProduct && liveProduct.category) || item.category,
+            item.productId
+        );
+
         const stockCheck = checkProductStock(item.productId, item.colorName, item.size, item.quantity);
         let stockWarningHtml = '';
 
@@ -669,7 +690,7 @@ function renderCartModalContent() {
             <img src="${item.image}" class="w-24 h-32 sm:w-32 sm:h-36 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
             
             <div class="flex-1 min-w-0 pr-6 space-y-1.5">
-                <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">INSIDE+</span>
+                <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">${categoryTag}</span>
                 <h4 class="font-bold text-sm sm:text-base uppercase text-slate-900 cursor-pointer hover:underline truncate leading-snug" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">${item.name}</h4>
                 <p class="text-sm sm:text-base text-slate-500 font-normal">${item.colorName} - ${codePrefix} &nbsp;|&nbsp; Size: ${item.size}</p>
                 
@@ -1685,6 +1706,10 @@ function renderQuickEditDrawer() {
     const hasDiscount = product.originalPrice && product.originalPrice > product.price;
     const origPriceFormatted = hasDiscount ? product.originalPrice.toLocaleString('vi-VN') : '';
     const discountPercent = hasDiscount ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+    const categoryTag = formatCategoryTag(
+        product.category || item.category,
+        product.id
+    );
 
     const colorsHtml = product.colors.map((c, idx) => {
         const isSelected = idx === currentColorIdx;
@@ -1760,7 +1785,7 @@ function renderQuickEditDrawer() {
                         </div>
 
                         <div class="space-y-1 flex-1 min-w-0">
-                            <span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-0.5 text-[10px] font-bold inline-block">ONOFF</span>
+                            <span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-0.5 text-[10px] font-bold inline-block">${categoryTag}</span>
                             <h4 class="font-bold text-sm sm:text-base text-slate-900 uppercase leading-snug line-clamp-2">${product.name}</h4>
                             <p class="text-slate-400 text-[11px]">SKU: ${typeof formatProductCode === 'function' ? formatProductCode(product.id, product.category) : product.id}</p>
 
