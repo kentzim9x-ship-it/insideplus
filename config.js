@@ -427,9 +427,32 @@ function showCartToast(message) {
     const existingToast = document.getElementById('cart-toast-msg');
     if (existingToast) existingToast.remove();
 
+    const cartModal = document.getElementById('cart-modal');
+    const isCartOpen = cartModal && !cartModal.classList.contains('hidden');
+
+    let topOffset = 0;
+    let zIndexClass = 'z-[55]'; // Mặc định nằm dưới Main Header (z-[60])
+
+    if (isCartOpen) {
+        // Trường hợp 1: Đang mở Giỏ hàng (hoặc Voucher Drawer bên trong Giỏ hàng)
+        // Không có promo bar, lấy đúng chiều cao thanh header của Cart Panel
+        const cartHeader = document.querySelector('#cart-panel > div:first-child');
+        topOffset = cartHeader ? cartHeader.offsetHeight : 68;
+        zIndexClass = 'z-[200]'; // Cao hơn #cart-modal (z-[150]) và #voucher-drawer (z-[170])
+    } else {
+        // Trường hợp 2: Đang ở ngoài trang bình thường
+        const promoBar = document.getElementById('promo-marquee-bar');
+        const mainHeader = document.getElementById('main-header');
+
+        const promoHeight = (promoBar && !promoBar.classList.contains('hidden')) ? promoBar.offsetHeight : 0;
+        const headerHeight = mainHeader ? mainHeader.offsetHeight : 80;
+        topOffset = promoHeight + headerHeight;
+    }
+
     const toast = document.createElement('div');
     toast.id = 'cart-toast-msg';
-    toast.className = 'fixed top-16 left-0 right-0 w-full sm:left-auto sm:right-0 sm:w-auto sm:max-w-md z-[9999] bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-sm sm:text-base animate-slide-in-right rounded-none sm:rounded-l-sm sm:rounded-r-none';
+    toast.className = `fixed left-0 right-0 w-full sm:left-auto sm:right-0 sm:w-auto sm:max-w-md ${zIndexClass} bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-sm sm:text-base animate-slide-in-right rounded-none sm:rounded-l-sm sm:rounded-r-none`;
+    toast.style.top = `${topOffset}px`;
 
     toast.innerHTML = `
         <i data-lucide="info" class="w-4 h-4 shrink-0 text-blue-200"></i>
