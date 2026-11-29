@@ -739,11 +739,11 @@ function renderCartModalContent() {
         freeShipBanner.classList.remove('hidden');
         if (currentPriceTotal >= SHIPPING_CONFIG.freeShippingThreshold) {
             freeShipBanner.className = "py-3.5 px-4 bg-[#dce3f6] text-[#2c3e6b] text-center w-full transition-all duration-200";
-            freeShipText.innerHTML = `<div class="text-sm sm:text-base sm:text-base font-normal tracking-wide">${SHIPPING_CONFIG.freeShippingMessage}</div>`;
+            freeShipText.innerHTML = `<div class="text-xs sm:text-base font-normal tracking-wide">${SHIPPING_CONFIG.freeShippingMessage}</div>`;
         } else {
             const needed = SHIPPING_CONFIG.freeShippingThreshold - currentPriceTotal;
             freeShipBanner.className = "py-3.5 px-4 bg-slate-100 text-slate-700 text-center w-full transition-all duration-200";
-            freeShipText.innerHTML = `<div class="text-sm sm:text-base sm:text-base font-normal">Mua thêm <span class="font-bold text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để được <span class="text-blue-600 font-bold uppercase">MIỄN PHÍ VẬN CHUYỂN</span></div>`;
+            freeShipText.innerHTML = `<div class="text-xs sm:text-base font-normal">Mua thêm <span class="font-bold text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để được <span class="text-blue-600 font-bold uppercase">MIỄN PHÍ VẬN CHUYỂN</span></div>`;
         }
     }
 
@@ -990,26 +990,36 @@ function renderVoucherList() {
 }
 
 function selectVoucher(code) {
-    const v = availableVouchers.find(item => item.code === code);
+    const cleanCode = String(code || '').trim().toUpperCase();
+    const v = availableVouchers.find(item => item.code === cleanCode);
     if (!v) return;
 
-    let currentSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    if (activeVoucher && activeVoucher.code === code) {
+    const currentSubtotal = cartItems.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
+
+    if (activeVoucher && activeVoucher.code === cleanCode) {
+        // Bỏ chọn nếu đang chọn chính mã đó
         activeVoucher = null;
+        localStorage.removeItem('inside_active_voucher');
+        if (typeof showCartToast === 'function') showCartToast(`Đã bỏ chọn mã ${cleanCode}`);
     } else {
         if (currentSubtotal >= v.minOrder) {
             activeVoucher = v;
+            localStorage.setItem('inside_active_voucher', JSON.stringify(activeVoucher));
+            if (typeof showCartToast === 'function') showCartToast(`Đã áp dụng mã ưu đãi ${cleanCode}`);
         } else {
-            alert('Đơn hàng chưa đạt mức tối thiểu để áp dụng mã này!');
+            const missing = (v.minOrder - currentSubtotal).toLocaleString('vi-VN');
+            alert(`Đơn hàng cần mua thêm ${missing}đ (tối thiểu ${v.minOrder.toLocaleString('vi-VN')}đ) để áp dụng mã này!`);
             return;
         }
     }
+
     renderVoucherList();
     renderCartModalContent();
 }
 
 function handleManualVoucherInput() {
-    const input = document.getElementById('manual-voucher-input');
+    // Hỗ trợ cả 2 ID input có thể dùng trên các trang (manual-voucher-input hoặc voucher-modal-input)
+    const input = document.getElementById('manual-voucher-input') || document.getElementById('voucher-modal-input');
     const btn = document.getElementById('btn-apply-manual-voucher');
     if (!input || !btn) return;
 
@@ -1023,20 +1033,31 @@ function handleManualVoucherInput() {
 }
 
 function applyManualVoucher() {
-    const input = document.getElementById('manual-voucher-input');
+    const input = document.getElementById('manual-voucher-input') || document.getElementById('voucher-modal-input');
     if (!input) return;
     const code = input.value.trim().toUpperCase();
-    if (!code) return;
+    if (!code) {
+        // Nếu người dùng đã chọn mã trong danh sách rồi bấm nút "ÁP DỤNG" ở cuối drawer thì chỉ cần đóng drawer
+        if (activeVoucher) {
+            closeVoucherDrawer();
+            return;
+        }
+        alert('Vui lòng nhập hoặc chọn một mã ưu đãi!');
+        return;
+    }
 
     const v = availableVouchers.find(item => item.code === code);
-    let currentSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const currentSubtotal = cartItems.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
 
     if (v) {
         if (currentSubtotal >= v.minOrder) {
             activeVoucher = v;
+            localStorage.setItem('inside_active_voucher', JSON.stringify(activeVoucher));
+            input.value = '';
             renderCartModalContent();
             renderVoucherList();
             closeVoucherDrawer();
+            if (typeof showCartToast === 'function') showCartToast(`Đã áp dụng mã ưu đãi ${code}`);
         } else {
             alert(`Đơn hàng cần tối thiểu ${v.minOrder.toLocaleString('vi-VN')}đ để áp dụng mã này!`);
         }
