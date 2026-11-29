@@ -1166,7 +1166,7 @@ async function initPromoMarquee() {
 
         // Render các offer ngăn cách bởi dấu chấm tròn •
         const singleGroupHtml = activeOffers
-            .map(offer => `<span class="marquee-item"><span>${offer}</span><span class="marquee-dot text-base">•</span></span>`)
+            .map(offer => `<span class="marquee-item text-sm"><span>${offer}</span><span class="marquee-dot text-xl">•</span></span>`)
             .join('');
 
         // Nhân đôi cụm nội dung để chạy vòng lặp vô tận mượt mà
