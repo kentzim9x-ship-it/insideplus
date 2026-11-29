@@ -228,3 +228,21 @@ button {
 #mobile-bottom-nav * {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
+
+/* Tag từ khóa gợi ý trong Modal Tìm kiếm */
+.btn-search-tag {
+    padding: 0.35rem 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #334155;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.btn-search-tag:hover {
+    border-color: #0f172a;
+    color: #0f172a;
+}

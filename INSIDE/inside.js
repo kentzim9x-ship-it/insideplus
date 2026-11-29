@@ -1008,19 +1008,22 @@ function clearViewedProducts() {
 
 async function handleSearchInput(query) {
     const titleEl = document.getElementById('search-results-title');
-    const clearBtn = document.getElementById('btn-clear-history');
+    const resultsHeader = document.getElementById('search-results-header');
+    const clearInputBtn = document.getElementById('btn-clear-search-input');
     const container = document.getElementById('viewed-products-container');
     if (!container) return;
 
-    if (!query.trim()) {
-        if (titleEl) titleEl.innerHTML = '<i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem';
-        if (clearBtn) clearBtn.classList.remove('hidden');
+    const hasQuery = query && query.trim().length > 0;
+    if (clearInputBtn) clearInputBtn.classList.toggle('hidden', !hasQuery);
+
+    if (!hasQuery) {
+        if (resultsHeader) resultsHeader.classList.add('hidden');
         renderViewedProducts();
         return;
     }
 
-    if (titleEl) titleEl.innerHTML = '<i data-lucide="search" class="w-4 h-4 text-slate-400"></i> Kết quả tìm kiếm cho "' + query + '"';
-    if (clearBtn) clearBtn.classList.add('hidden');
+    if (resultsHeader) resultsHeader.classList.remove('hidden');
+    if (titleEl) titleEl.innerText = `Kết quả tìm kiếm cho "${query.trim()}"`;
 
     // Nạp toàn bộ sản phẩm từ cache/JSON nếu chưa có
     let allProducts = [];
