@@ -1766,9 +1766,9 @@ function renderQuickEditDrawer() {
     }).join('');
 
     container.innerHTML = `
-        <div class="bg-white w-full h-[100dvh] flex flex-col justify-between">
+        <div class="bg-white w-full h-full flex flex-col justify-between overflow-hidden">
            <div class="flex-1 overflow-y-auto custom-scroll">
-                <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 relative">
+                <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 relative sticky top-0 bg-white z-10">
                     <button onclick="closeQuickEditDrawer()" class="text-slate-800 hover:text-black font-bold text-xl cursor-pointer p-1 z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
@@ -1815,8 +1815,8 @@ function renderQuickEditDrawer() {
                 </div>
             </div>
 
-            <div class="px-5 pt-4 pb-12 sm:pb-5 border-t border-slate-100 bg-white shrink-0">
-                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md uppercase tracking-widest transition ${btnClass}" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
+            <div class="p-4 sm:p-5 border-t border-slate-100 bg-white shrink-0">
+                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md uppercase tracking-widest transition ${btnClass}">
                     Cập nhật giỏ hàng
                 </button>
             </div>
