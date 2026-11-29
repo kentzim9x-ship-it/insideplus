@@ -322,24 +322,8 @@
             </div>
 
             <div class="w-full max-w-5xl mx-auto px-6 py-10 space-y-12">
-                <div class="space-y-3">
-                    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Tìm kiếm phổ
-                        biến</span>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        <button onclick="fillSearch('Boxer')"
-                            class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-900 hover:text-white text-base font-bold text-slate-700 transition">Boxer
-                            Seamless</button>
-                        <button onclick="fillSearch('Brief')"
-                            class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-900 hover:text-white text-base font-bold text-slate-700 transition">Quần
-                            Brief</button>
-                        <button onclick="fillSearch('Trunk')"
-                            class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-900 hover:text-white text-base font-bold text-slate-700 transition">Quần
-                            Trunk</button>
-                    </div>
-                </div>
-
                 <div>
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+                    <!-- <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
                         <h4 id="search-results-title"
                             class="text-base font-black uppercase text-slate-900 tracking-[0.2em] flex items-center gap-2">
                             <i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem
@@ -347,151 +331,153 @@
                         <button id="btn-clear-history" onclick="clearViewedProducts()"
                             class="text-[11px] font-bold text-slate-400 hover:text-slate-900 uppercase tracking-wider transition">Xóa
                             lịch sử</button>
-                    </div>
+                    </div> -->
                     <div id="viewed-products-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"></div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- GIỎ HÀNG MODAL -->
-    <div id="cart-modal" class="fixed inset-0 z-[150] hidden">
-        <div id="cart-overlay" onclick="closeCartModal()"
-            class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
-        <div id="cart-panel"
-            class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
-            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-black uppercase text-slate-900 tracking-tight">GIỎ HÀNG</h3>
-                    <span id="cart-modal-title-badge"
-                        class="bg-[#b91c1c] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <button id="btn-clear-all-cart" onclick="clearAllCartItems()"
-                        class="text-base font-bold text-black-600 hover:text-black-800 hover:underline uppercase hidden">
-                        Xóa tất cả
-                    </button>
-                    <button onclick="closeCartModal()" class="p-1 text-slate-400 hover:text-slate-900 transition">
-                        <i data-lucide="x" class="w-6 h-6"></i>
-                    </button>
-                </div>
+        <!-- GIỎ HÀNG MODAL -->
+        <div id="cart-modal" class="fixed inset-0 z-[150] hidden">
+            <div id="cart-overlay" onclick="closeCartModal()"
+                class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300">
             </div>
-
-            <div id="free-ship-banner" class="bg-blue-50 px-6 py-2.5 border-b border-blue-100 hidden">
-                <p id="free-ship-text" class="text-base text-blue-900 font-medium"></p>
-            </div>
-
-            <div id="cart-content-body" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll"></div>
-
-            <div id="cart-footer-section" class="p-6 border-t border-slate-200 bg-white space-y-4">
-                <div class="flex justify-between items-center text-base font-bold text-slate-800">
-                    <span>MÃ GIẢM GIÁ</span>
-                    <button onclick="openVoucherDrawer()"
-                        class="text-blue-600 hover:underline flex items-center gap-1 font-bold">
-                        <span id="selected-voucher-label">Chọn hoặc nhập mã</span> <i data-lucide="chevron-right"
-                            class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <div id="subtotal-details-box"
-                    class="hidden space-y-2 border-t border-slate-100 pt-3 text-base font-bold text-slate-700">
-                    <div class="flex justify-between">
-                        <span>Giá trị đơn hàng</span>
-                        <span id="summary-subtotal" class="font-normal text-slate-900">0 đ</span>
+            <div id="cart-panel"
+                class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
+                <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <h3 class="text-xl font-black uppercase text-slate-900 tracking-tight">GIỎ HÀNG</h3>
+                        <span id="cart-modal-title-badge"
+                            class="bg-[#b91c1c] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                     </div>
-                    <div id="discount-row" class="flex justify-between text-red-600 hidden">
-                        <span>Giảm giá trực tiếp</span>
-                        <span id="summary-discount" class="font-bold">-0 đ</span>
-                    </div>
-                    <div id="voucher-discount-row" class="flex justify-between text-red-600 hidden">
-                        <span id="voucher-discount-title">Mã giảm giá</span>
-                        <span id="summary-voucher-discount" class="font-bold">-0 đ</span>
+                    <div class="flex items-center gap-4">
+                        <button id="btn-clear-all-cart" onclick="clearAllCartItems()"
+                            class="text-base font-bold text-black-600 hover:text-black-800 hover:underline uppercase hidden">
+                            Xóa tất cả
+                        </button>
+                        <button onclick="closeCartModal()" class="p-1 text-slate-400 hover:text-slate-900 transition">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex justify-between items-center text-sm font-bold border-t border-slate-100 pt-3">
-                    <span class="text-slate-500 flex items-center gap-1 cursor-pointer select-none"
-                        onclick="toggleSubtotalDetails()">
-                        TẠM TÍNH <i id="subtotal-chevron-icon" data-lucide="chevron-down"
-                            class="w-4 h-4 transition-transform"></i>
-                    </span>
-                    <span id="cart-total-price" class="text-slate-900 text-lg font-black">0đ</span>
+                <div id="free-ship-banner" class="bg-blue-50 px-6 py-2.5 border-b border-blue-100 hidden">
+                    <p id="free-ship-text" class="text-base text-blue-900 font-medium"></p>
                 </div>
-                <button onclick="handleCheckoutRedirect()" id="btn-proceed-checkout"
-                    class="w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Thanh
-                    toán</button>
+
+                <div id="cart-content-body" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll"></div>
+
+                <div id="cart-footer-section" class="p-6 border-t border-slate-200 bg-white space-y-4">
+                    <div class="flex justify-between items-center text-base font-bold text-slate-800">
+                        <span>MÃ GIẢM GIÁ</span>
+                        <button onclick="openVoucherDrawer()"
+                            class="text-blue-600 hover:underline flex items-center gap-1 font-bold">
+                            <span id="selected-voucher-label">Chọn hoặc nhập mã</span> <i data-lucide="chevron-right"
+                                class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div id="subtotal-details-box"
+                        class="hidden space-y-2 border-t border-slate-100 pt-3 text-base font-bold text-slate-700">
+                        <div class="flex justify-between">
+                            <span>Giá trị đơn hàng</span>
+                            <span id="summary-subtotal" class="font-normal text-slate-900">0 đ</span>
+                        </div>
+                        <div id="discount-row" class="flex justify-between text-red-600 hidden">
+                            <span>Giảm giá trực tiếp</span>
+                            <span id="summary-discount" class="font-bold">-0 đ</span>
+                        </div>
+                        <div id="voucher-discount-row" class="flex justify-between text-red-600 hidden">
+                            <span id="voucher-discount-title">Mã giảm giá</span>
+                            <span id="summary-voucher-discount" class="font-bold">-0 đ</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-sm font-bold border-t border-slate-100 pt-3">
+                        <span class="text-slate-500 flex items-center gap-1 cursor-pointer select-none"
+                            onclick="toggleSubtotalDetails()">
+                            TẠM TÍNH <i id="subtotal-chevron-icon" data-lucide="chevron-down"
+                                class="w-4 h-4 transition-transform"></i>
+                        </span>
+                        <span id="cart-total-price" class="text-slate-900 text-lg font-black">0đ</span>
+                    </div>
+                    <button onclick="handleCheckoutRedirect()" id="btn-proceed-checkout"
+                        class="w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Thanh
+                        toán</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- TAB CHỌN MÃ ƯU ĐÃI -->
-    <div id="voucher-drawer" class="fixed inset-0 z-[170] hidden">
-        <div id="voucher-overlay" onclick="closeVoucherDrawer()"
-            class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
-        <div id="voucher-panel"
-            class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
-            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <button onclick="closeVoucherDrawer()" class="text-slate-800 hover:text-black"><i
-                            data-lucide="arrow-left" class="w-6 h-6"></i></button>
-                    <h3 class="text-lg font-black uppercase text-slate-900">Mã ưu đãi</h3>
-                </div>
-                <button onclick="closeVoucherDrawer()" class="text-slate-400 hover:text-slate-900"><i data-lucide="x"
-                        class="w-6 h-6"></i></button>
+        <!-- TAB CHỌN MÃ ƯU ĐÃI -->
+        <div id="voucher-drawer" class="fixed inset-0 z-[170] hidden">
+            <div id="voucher-overlay" onclick="closeVoucherDrawer()"
+                class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300">
             </div>
-            <div class="p-5 bg-white border-b border-slate-100">
-                <div class="flex gap-2">
-                    <input type="text" id="manual-voucher-input" oninput="handleManualVoucherInput()"
-                        placeholder="NHẬP MÃ ƯU ĐÃI"
-                        class="flex-1 border border-slate-300 px-4 py-3 text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-900">
+            <div id="voucher-panel"
+                class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
+                <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeVoucherDrawer()" class="text-slate-800 hover:text-black"><i
+                                data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                        <h3 class="text-lg font-black uppercase text-slate-900">Mã ưu đãi</h3>
+                    </div>
+                    <button onclick="closeVoucherDrawer()" class="text-slate-400 hover:text-slate-900"><i
+                            data-lucide="x" class="w-6 h-6"></i></button>
+                </div>
+                <div class="p-5 bg-white border-b border-slate-100">
+                    <div class="flex gap-2">
+                        <input type="text" id="manual-voucher-input" oninput="handleManualVoucherInput()"
+                            placeholder="NHẬP MÃ ƯU ĐÃI"
+                            class="flex-1 border border-slate-300 px-4 py-3 text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-900">
 
-                    <button id="btn-apply-manual-voucher" onclick="applyManualVoucher()" disabled
-                        class="px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-sm sm:text-base uppercase tracking-widest cursor-not-allowed transition">
-                        ÁP DỤNG
-                    </button>
+                        <button id="btn-apply-manual-voucher" onclick="applyManualVoucher()" disabled
+                            class="px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-sm sm:text-base uppercase tracking-widest cursor-not-allowed transition">
+                            ÁP DỤNG
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div id="voucher-list-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll bg-slate-50">
-            </div>
-            <div class="p-6 border-t border-slate-200 bg-white">
-                <button onclick="closeVoucherDrawer()"
-                    class="w-full bg-slate-950 text-white py-4 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition">Áp
-                    dụng</button>
+                <div id="voucher-list-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll bg-slate-50">
+                </div>
+                <div class="p-6 border-t border-slate-200 bg-white">
+                    <button onclick="closeVoucherDrawer()"
+                        class="w-full bg-slate-950 text-white py-4 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition">Áp
+                        dụng</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- SIDEBAR ĐIỀU CHỈNH SẢN PHẨM TRONG GIỎ -->
-    <div id="quick-edit-drawer" class="fixed inset-0 z-[180] hidden">
-        <div id="quick-edit-overlay" onclick="closeQuickEditDrawer()"
-            class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
-        <div id="quick-edit-panel"
-            class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
-            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <button onclick="closeQuickEditDrawer()" class="text-slate-800 hover:text-black"><i
-                            data-lucide="arrow-left" class="w-6 h-6"></i></button>
-                    <h3 class="text-lg font-black uppercase text-slate-900">Điều chỉnh sản phẩm</h3>
-                </div>
-                <button onclick="closeQuickEditDrawer()" class="text-slate-400 hover:text-slate-900"><i data-lucide="x"
-                        class="w-6 h-6"></i></button>
+        <!-- SIDEBAR ĐIỀU CHỈNH SẢN PHẨM TRONG GIỎ -->
+        <div id="quick-edit-drawer" class="fixed inset-0 z-[180] hidden">
+            <div id="quick-edit-overlay" onclick="closeQuickEditDrawer()"
+                class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300">
             </div>
-            <div id="quick-edit-body" class="flex-1 overflow-y-auto p-6 space-y-6 custom-scroll"></div>
-            <div class="p-6 border-t border-slate-200 bg-white">
-                <button onclick="saveQuickEdit()"
-                    class="w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Cập
-                    nhật giỏ hàng</button>
+            <div id="quick-edit-panel"
+                class="absolute top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
+                <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeQuickEditDrawer()" class="text-slate-800 hover:text-black"><i
+                                data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                        <h3 class="text-lg font-black uppercase text-slate-900">Điều chỉnh sản phẩm</h3>
+                    </div>
+                    <button onclick="closeQuickEditDrawer()" class="text-slate-400 hover:text-slate-900"><i
+                            data-lucide="x" class="w-6 h-6"></i></button>
+                </div>
+                <div id="quick-edit-body" class="flex-1 overflow-y-auto p-6 space-y-6 custom-scroll"></div>
+                <div class="p-6 border-t border-slate-200 bg-white">
+                    <button onclick="saveQuickEdit()"
+                        class="w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Cập
+                        nhật giỏ hàng</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <script src="../config.js"></script>
-    <script src="tshirt.js"></script>
-    <script>
-        if (window.lucide) {
-            lucide.createIcons();
-        }
-    </script>
+        <script src="../config.js"></script>
+        <script src="tshirt.js"></script>
+        <script>
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        </script>
 </body>
 
 </html>

@@ -884,8 +884,8 @@ function handleSearchInput(query) {
     const container = document.getElementById('viewed-products-container');
 
     if (!query.trim()) {
-        titleEl.innerHTML = '<i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem';
-        clearBtn.classList.remove('hidden');
+        // titleEl.innerHTML = '<i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem';
+        // clearBtn.classList.remove('hidden');
         renderViewedProducts();
         return;
     }
@@ -916,7 +916,7 @@ function renderViewedProducts() {
     if (!container) return;
 
     if (viewed.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Bạn chưa xem sản phẩm nào gần đây.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8"></p>';
         return;
     }
 
