@@ -301,15 +301,6 @@ function changeQuantity(delta) {
     if (qtyEl) qtyEl.innerText = currentQuantity;
 }
 
-function navigateToProduct(productId, category, colorIdx = 0) {
-    const cleanCat = String(category || '').trim().toLowerCase();
-    const formattedProduct = formatProductCode(productId, cleanCat);
-    const formattedColor = formatColorCode(colorIdx, cleanCat);
-
-    // Gom chung URL điều hướng về trang Product duy nhất
-    window.location.href = `../PRODUCT/product.html?product=${encodeURIComponent(formattedProduct)}&color=${encodeURIComponent(formattedColor)}`;
-}
-
 function getCategoryPageUrl(category) {
     const cleanCat = String(category || '').trim().toLowerCase();
     if (cleanCat === 'sock') return '../SOCK/sock.html';
@@ -1035,36 +1026,65 @@ function clearViewedProducts() {
     renderRecentViewedSlider(null);
 }
 
-function handleSearchInput(query) {
+async function handleSearchInput(query) {
     const titleEl = document.getElementById('search-results-title');
     const clearBtn = document.getElementById('btn-clear-history');
     const container = document.getElementById('viewed-products-container');
+    if (!container) return;
 
     if (!query.trim()) {
-        // titleEl.innerHTML = '<i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem';
-        // clearBtn.classList.remove('hidden');
+        if (titleEl) titleEl.innerHTML = '<i data-lucide="history" class="w-4 h-4 text-slate-400"></i> Sản phẩm đã xem';
+        if (clearBtn) clearBtn.classList.remove('hidden');
         renderViewedProducts();
         return;
     }
 
-    titleEl.innerHTML = '<i data-lucide="search" class="w-4 h-4 text-slate-400"></i> Kết quả tìm kiếm cho "' + query + '"';
-    clearBtn.classList.add('hidden');
+    if (titleEl) titleEl.innerHTML = '<i data-lucide="search" class="w-4 h-4 text-slate-400"></i> Kết quả tìm kiếm cho "' + query + '"';
+    if (clearBtn) clearBtn.classList.add('hidden');
 
-    const matches = originalProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
+    // Nạp toàn bộ sản phẩm từ cache/JSON nếu chưa có
+    let allProducts = [];
+    if (typeof ensureAllProductsLoaded === 'function') {
+        const productsMap = await ensureAllProductsLoaded();
+        allProducts = Object.values(productsMap);
+    } else if (typeof originalProducts !== 'undefined') {
+        allProducts = originalProducts;
+    }
+
+    const q = query.toLowerCase().trim();
+    const matches = allProducts.filter(p =>
+        (p.name && p.name.toLowerCase().includes(q)) ||
+        (p.id && p.id.toLowerCase().includes(q))
+    );
+
     if (matches.length === 0) {
         container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
         return;
     }
 
-    container.innerHTML = matches.map(p => `
-        <div class="group cursor-pointer" onclick="openProductDrawer('${p.id}', 0); closeSearchModal();">
-            <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
-                <img src="${p.colors && p.colors[0] && p.colors[0].images ? p.colors[0].images[0] : ''}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${p.category}</span>
+    container.innerHTML = matches.map(p => {
+        const img = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || '';
+        const cat = p.category || 'inside';
+        return `
+            <div class="group cursor-pointer" onclick="navigateToProduct('${p.id}', '${cat}', 0)">
+                <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
+                    <img src="${img}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${cat}</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-xs sm:text-sm uppercase mt-2 line-clamp-1">${p.name}</h4>
+                <p class="text-xs sm:text-sm font-bold text-slate-700">${Number(p.price || 0).toLocaleString('vi-VN')}đ</p>
             </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
     if (window.lucide) lucide.createIcons({ root: container });
+}
+
+function navigateToProduct(productId, category, colorIdx = 0) {
+    const cleanCat = String(category || '').trim().toLowerCase();
+    const formattedProduct = formatProductCode(productId, cleanCat);
+    const formattedColor = formatColorCode(colorIdx, cleanCat);
+
+    window.location.href = `/PRODUCT/product.html?product=${encodeURIComponent(formattedProduct)}&color=${encodeURIComponent(formattedColor)}`;
 }
 
 function renderViewedProducts() {
