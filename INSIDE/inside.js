@@ -1058,7 +1058,7 @@ function navigateToProduct(productId, category, colorIdx = 0) {
     const formattedProduct = formatProductCode(productId, cleanCat);
     const formattedColor = formatColorCode(colorIdx, cleanCat);
 
-    window.location.href = `/PRODUCT/product.html?product=${encodeURIComponent(formattedProduct)}&color=${encodeURIComponent(formattedColor)}`;
+    window.location.href = `../PRODUCT/product.html?product=${encodeURIComponent(formattedProduct)}&color=${encodeURIComponent(formattedColor)}`;
 }
 
 function renderViewedProducts() {
