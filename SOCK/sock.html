@@ -57,7 +57,7 @@
                     <!-- Nút mở Menu Mobile (Bên trái) -->
                     <button onclick="handleMenuBtnClick(this)" id="btn-mobile-menu"
                         class="md:hidden text-slate-900 p-1 focus:outline-none">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
+                        <i data-lucide="text-align-justify-start" class="w-6 h-6"></i>
                     </button>
                 </div>
 
@@ -413,7 +413,7 @@
     </footer>
 
     <!-- WIDGETS -->
-    <div class="fixed bottom-6 right-2 sm:right-2 z-50 flex flex-col items-end gap-3 mb-12 sm:mb-0">
+    <div class="fixed bottom-4 md:bottom-6 right-3 sm:right-4 z-50 flex flex-col items-end gap-3">
         <div id="social-links-group" class="hidden flex flex-col gap-3">
             <a href="https://m.me/yourpage" target="_blank" class="floating-widget">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="#222222">
@@ -426,7 +426,7 @@
             </a>
         </div>
         <button onclick="toggleChatMenu()" id="main-chat-btn"
-            class="floating-widget bg-[#222] text-white hover:bg-white hover:text-slate-900 translate-y-4 md:translate-y-0 transition-transform duration-300">
+            class="floating-widget bg-[#222] text-white hover:bg-white hover:text-slate-900 transition-transform duration-300">
             <i data-lucide="message-circle" id="chat-icon" class="w-5 h-5"></i>
         </button>
         <button onclick="scrollToTop()"

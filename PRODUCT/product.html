@@ -21,12 +21,12 @@
 <body class="antialiased selection:bg-slate-900 selection:text-white bg-white">
 
     <!-- PROMO MARQUEE BAR (THANH ƯU ĐÃI CHẠY LIÊN TỤC) -->
-    <div id="promo-marquee-bar"
+    <!-- <div id="promo-marquee-bar"
         class="fixed top-0 left-0 w-full z-50 bg-[#1c1c1c] text-white h-8 overflow-hidden flex items-center hidden">
         <div id="promo-marquee-track" class="marquee-track flex items-center whitespace-nowrap">
-            <!-- Nội dung ưu đãi sẽ được render tự động từ JS -->
+           
         </div>
-    </div>
+    </div> -->
 
     <!-- HEADER -->
     <header id="main-header" class="fixed top-0 left-0 w-full z-[60] bg-white border-b border-slate-200 shadow-sm">
@@ -45,7 +45,7 @@
                                 class="absolute bottom-0 left-0 w-0 h-[2px] bg-slate-900 transition-all duration-300 group-hover:w-full"></span></a>
                     </nav>
                     <button onclick="handleMenuBtnClick(this)" id="btn-mobile-menu"
-                        class="md:hidden text-slate-900 p-1 focus:outline-none"><i data-lucide="menu"
+                        class="md:hidden text-slate-900 p-1 focus:outline-none"><i data-lucide="text-align-justify-start"
                             class="w-6 h-6"></i></button>
                 </div>
                 <div class="w-1/3 flex items-center justify-center text-center">
@@ -589,7 +589,7 @@
     </div>
 
     <!-- WIDGETS -->
-    <div class="fixed bottom-6 right-2 sm:right-2 z-50 flex flex-col items-end gap-3 mb-12 sm:mb-0">
+    <div class="fixed bottom-4 md:bottom-6 right-3 sm:right-4 z-50 flex flex-col items-end gap-3">
         <div id="social-links-group" class="hidden flex flex-col gap-3">
             <a href="https://m.me/yourpage" target="_blank" class="floating-widget">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="#222222">
@@ -602,11 +602,11 @@
             </a>
         </div>
         <button onclick="toggleChatMenu()" id="main-chat-btn"
-            class="floating-widget bg-[#222] text-white hover:bg-white hover:text-slate-900 translate-y-4 md:translate-y-0 transition-transform duration-300">
+            class="floating-widget bg-[#222] text-white hover:bg-white hover:text-slate-900 transition-transform duration-300">
             <i data-lucide="message-circle" id="chat-icon" class="w-5 h-5"></i>
         </button>
         <button onclick="scrollToTop()"
-            class="hidden md:flex floating-widget bg-white border border-slate-200 text-slate-900 shadow-md items-center justify-center">
+            class="hidden md:flex floating-widget bg-white border border-slate-200 text-slate-900 items-center justify-center shadow-md">
             <i data-lucide="chevron-up" class="w-5 h-5"></i>
         </button>
     </div>
