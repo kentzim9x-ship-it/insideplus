@@ -1079,7 +1079,7 @@ function renderViewedProducts() {
 
         // Xác định prefix để gọi đúng product.html từ bất kỳ cấp thư mục nào
         const isInSubFolder = window.location.pathname.includes('/PRODUCT/') || window.location.pathname.includes('/product/');
-        const prefix = isInSubFolder ? '' : '/PRODUCT/';
+        const prefix = isInSubFolder ? '' : '../PRODUCT/';
 
         return `<div class="group cursor-pointer" onclick="window.location.href='${prefix}product.html?product=${encodeURIComponent(prodCode)}&color=${encodeURIComponent(colorCode)}'">
             <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
