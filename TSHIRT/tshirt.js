@@ -1316,7 +1316,6 @@ document.addEventListener('touchend', function (e) {
 }, { passive: true });
 
 document.addEventListener('DOMContentLoaded', function () {
-    initPromoMarquee();
     if (sessionStorage.getItem('auto_open_cart') === 'true') {
         sessionStorage.removeItem('auto_open_cart');
         if (typeof openCartModal === 'function') openCartModal();
@@ -1331,6 +1330,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    initPromoMarquee();
     loadVisualFilterCategories()
     loadProductsData();
 });
