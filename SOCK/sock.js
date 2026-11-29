@@ -571,12 +571,18 @@ function handleLogoClick(element) {
 function toggleMobileNavDrawer() {
     const drawer = document.getElementById('mobile-nav-drawer');
     const panel = document.getElementById('mobile-nav-panel');
+    if (!drawer || !panel) return;
 
     if (drawer.classList.contains('hidden')) {
         drawer.classList.remove('hidden');
-        setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+        document.body.classList.add('drawer-open');
+        if (window.lucide) lucide.createIcons({ root: drawer });
+        setTimeout(() => {
+            panel.classList.remove('-translate-x-full');
+        }, 10);
     } else {
         panel.classList.add('-translate-x-full');
+        document.body.classList.remove('drawer-open');
         setTimeout(() => {
             drawer.classList.add('hidden');
             clearAllBoldActiveStates();
