@@ -710,7 +710,7 @@ function renderCartModalContent() {
         }
 
         return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-start relative group w-full">
-            <img src="${item.image}" class="w-24 h-32 sm:w-32 sm:h-36 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
+            <img src="${item.image}" class="w-28 h-32 sm:w-48 sm:h-48 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
             
             <div class="flex-1 min-w-0 pr-6 space-y-1.5">
                 <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">${categoryTag}</span>
@@ -1473,14 +1473,14 @@ function renderQuickAddToCartModalContent() {
             <div onclick="event.stopPropagation()" class="quick-add-modal-content bg-white w-full sm:max-w-2xl rounded-none sm:rounded-sm overflow-hidden shadow-2xl relative max-h-[90vh] sm:max-h-none overflow-y-auto">
                 
                 <div class="flex justify-between items-center px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
-                    <h3 class="font-bold text-lg sm:text-xl text-slate-900">Thêm nhanh vào giỏ</h3>
+                    <h3 class="font-bold text-xl sm:text-3xl text-slate-900">Thêm nhanh vào giỏ</h3>
                     <button onclick="closeQuickAddToCartModal()" class="text-slate-900 hover:text-black font-bold text-3xl cursor-pointer">&times;</button>
                 </div>
 
                 <!-- 1. GIAO DIỆN MOBILE -->
                 <div class="block sm:hidden p-4 space-y-4">
                     <div class="flex gap-4 items-start">
-                        <div class="w-28 aspect-[3/4] bg-slate-100 rounded-sm overflow-hidden shrink-0 relative select-none"
+                        <div class="w-44 aspect-[3/4] bg-slate-100 rounded-sm overflow-hidden shrink-0 relative select-none"
                              ontouchstart="handleQuickAddTouchStart(event)" 
                              ontouchend="handleQuickAddTouchEnd(event)">
                             <img src="${currentImg}" class="w-full h-full object-cover pointer-events-none">
@@ -1803,7 +1803,7 @@ function renderQuickEditDrawer() {
 
                 <div class="p-5 space-y-5">
                     <div class="flex gap-4 items-start">
-                        <div class="w-28 sm:w-32 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
+                        <div class="w-40 sm:w-52 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
                             <img src="${activeColor.images[0]}" class="w-full h-full object-cover">
                         </div>
 
