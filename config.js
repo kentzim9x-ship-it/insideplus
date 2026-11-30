@@ -451,27 +451,30 @@ function showCartToast(message) {
     const checkoutVoucherModal = document.getElementById('voucher-modal');
     const isCheckoutVoucherOpen = checkoutVoucherModal && !checkoutVoucherModal.classList.contains('hidden');
 
-    let topOffset = 0;
-    let zIndexClass = 'z-[55]'; // Mặc định nằm dưới Main Header (z-[60])
+    const voucherDrawer = document.getElementById('voucher-drawer');
+    const isVoucherDrawerOpen = voucherDrawer && !voucherDrawer.classList.contains('hidden');
 
-    if (isCheckoutVoucherOpen) {
-        // Trường hợp đang mở popup Voucher ở trang Checkout (z-[999])
-        topOffset = 16;
-        zIndexClass = 'z-[10000]';
-    } else if (isCartOpen) {
-        // Trường hợp đang mở Giỏ hàng
-        const cartHeader = document.querySelector('#cart-panel > div:first-child');
-        topOffset = cartHeader ? cartHeader.offsetHeight : 68;
+    let topOffset = 0;
+    let zIndexClass = 'z-[55]';
+
+    if (isCartOpen || isVoucherDrawerOpen) {
+        // Khi đang mở ngăn kéo Giỏ hàng hoặc ngăn kéo Voucher trên trang chủ/sản phẩm
+        const activeHeader = isVoucherDrawerOpen
+            ? document.querySelector('#voucher-panel > div:first-child')
+            : document.querySelector('#cart-panel > div:first-child');
+        topOffset = activeHeader ? activeHeader.offsetHeight : 68;
         zIndexClass = 'z-[200]';
     } else {
-        // Trường hợp đang ở ngoài trang bình thường (bao gồm trang Checkout)
+        // Khi ở trang chính hoặc trang Checkout (kể cả khi đang mở popup Voucher giữa màn hình)
         const promoBar = document.getElementById('promo-marquee-bar');
-        const mainHeader = document.getElementById('main-header');
+        const mainHeader = document.getElementById('main-header') || document.querySelector('header');
 
         const promoHeight = (promoBar && !promoBar.classList.contains('hidden')) ? promoBar.offsetHeight : 0;
-        const headerHeight = mainHeader ? mainHeader.offsetHeight : 20;
+        const headerHeight = mainHeader ? mainHeader.offsetHeight : 96;
         topOffset = promoHeight + headerHeight;
-        zIndexClass = 'z-[100]';
+
+        // Cao hơn z-[999] của voucher-modal ở trang checkout để không bị lớp nền tối làm mờ
+        zIndexClass = isCheckoutVoucherOpen ? 'z-[10000]' : 'z-[100]';
     }
 
     const toast = document.createElement('div');
@@ -688,9 +691,9 @@ function renderCartModalContent() {
                     <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-base uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
                         Bắt đầu mua sắm
                     </button>
-                    <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
-                        Khi cần trợ giúp vui lòng gọi <a href="tel:18001100" class="font-bold text-slate-900 underline">1800 1100</a> (Miễn phí)
-                    </p>
+                   <!-- <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
+                        Khi cần trợ giúp vui lòng gọi <a href="tel:18001100" class="font-bold text-slate-900 underline">1800 1100</a> (Miễn phí) 
+                    </p> -->
                 </div>
             `;
         }
@@ -1017,6 +1020,28 @@ function copyVoucherCodeQuick(event, code) {
     });
 }
 
+(function injectScopedVoucherFont() {
+    if (document.getElementById('scoped-voucher-font-style')) return;
+
+    fetch('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap')
+        .then(res => res.text())
+        .then(cssText => {
+            // Đổi tên font-family 'Montserrat' thành 'InsideVoucherFont' để không ảnh hưởng toàn trang
+            const scopedCss = cssText.replace(/font-family:\s*['"]?Montserrat['"]?/gi, "font-family: 'InsideVoucherFont'");
+            const style = document.createElement('style');
+            style.id = 'scoped-voucher-font-style';
+            style.textContent = `
+                ${scopedCss}
+                .voucher-scoped-font,
+                .voucher-scoped-font * {
+                    font-family: 'InsideVoucherFont', sans-serif !important;
+                }
+            `;
+            document.head.appendChild(style);
+        })
+        .catch(err => console.error('Lỗi nạp font voucher:', err));
+})();
+
 function renderVoucherList() {
     const container = document.getElementById('voucher-list-container');
     if (!container) return;
@@ -1080,7 +1105,7 @@ function renderVoucherList() {
         }
 
         return `
-        <div class="group my-3.5 border ${wrapperClass} flex items-stretch overflow-hidden font-['Montserrat'] relative">
+        <div class="group my-3.5 border ${wrapperClass} flex items-stretch overflow-hidden voucher-scoped-font relative">
             
             <!-- CỘT TRÁI: NHÃN DỆT THỜI TRANG (GARMENT LABEL) -->
             <div class="w-24 sm:w-28 shrink-0 ${leftColClass} p-3 flex flex-col items-center justify-between text-center select-none relative">

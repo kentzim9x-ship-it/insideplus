@@ -151,12 +151,3 @@ body {
         /* Điều chỉnh vị trí khuyết lỗ trên màn hình di động */
     }
 }
-
-#main-header,
-#main-header *,
-#mobile-nav-drawer,
-#mobile-nav-drawer *,
-#mobile-bottom-nav,
-#mobile-bottom-nav * {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-}

@@ -220,15 +220,6 @@ button {
     -webkit-tap-highlight-color: transparent !important;
 }
 
-#main-header,
-#main-header *,
-#mobile-nav-drawer,
-#mobile-nav-drawer *,
-#mobile-bottom-nav,
-#mobile-bottom-nav * {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
 /* Tag từ khóa gợi ý trong Modal Tìm kiếm */
 .btn-search-tag {
     padding: 0.35rem 0.75rem;

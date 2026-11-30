@@ -7,6 +7,8 @@
     <title>Thanh toán - INSIDE⁺</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png"
+        href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
     <!-- Font Montserrat -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
@@ -16,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-        
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="checkout.css">
 </head>
@@ -29,7 +31,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
             <!-- NÚT QUAY LẠI -->
             <a href="javascript:history.back()"
-                class="flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-base uppercase tracking-wider">
+                class="flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-xl uppercase tracking-wider">
                 <i data-lucide="arrow-left" class="w-6 h-6"></i>
                 <span class="hidden sm:inline">Quay lại giỏ hàng</span>
             </a>
@@ -39,11 +41,12 @@
                 class="inline-flex items-center font-bold text-xl sm:text-3xl tracking-wide uppercase text-slate-900 group">
                 <span>INSIDE</span>
                 <span
-                    class="text-blue-500 font-normal relative -top-1.5 sm:-top-2 left-1 transition transform inline-block group-hover:rotate-90">+</span>
+                    class="text-blue-500 font-normal relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
             </a>
 
             <!-- THÔNG BÁO THANH TOÁN AN TOÀN -->
-            <div class="flex items-center gap-1.5 text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-500">
+            <div
+                class="flex items-center gap-1.5 text-xs sm:text-xl font-semibold uppercase tracking-wider text-slate-500">
                 <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
                 <span class="hidden sm:inline">Thanh toán an toàn</span>
             </div>
@@ -70,14 +73,16 @@
 
                     <div class="space-y-4 pt-1">
                         <div>
-                            <label class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Họ
+                            <label
+                                class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Họ
                                 và tên <span class="text-red-500">*</span></label>
                             <input type="text" id="fullname" oninput="validateShippingForm()" placeholder="Nhập họ tên"
                                 class="w-full px-4 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
 
                         <div>
-                            <label class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Số
+                            <label
+                                class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Số
                                 điện thoại <span class="text-red-500">*</span></label>
                             <input type="tel" id="phone"
                                 oninput="this.value = this.value.replace(/[^0-9+]/g, ''); validateShippingForm();"
@@ -86,7 +91,8 @@
                         </div>
 
                         <div class="space-y-1">
-                            <label for="email" class="text-xs sm:text-base font-bold uppercase tracking-wider text-slate-900">
+                            <label for="email"
+                                class="text-xs sm:text-base font-bold uppercase tracking-wider text-slate-900">
                                 EMAIL <span class="text-red-600">*</span>
                             </label>
                             <input type="email" id="email" placeholder="VD: email@example.com"
@@ -177,7 +183,8 @@
                                         class="radio-circle w-4 h-4 rounded-full border border-slate-400 transition shrink-0">
                                     </div>
                                     <div>
-                                        <p class="font-bold text-xs sm:text-base text-slate-800">Thanh toán khi nhận hàng
+                                        <p class="font-bold text-xs sm:text-base text-slate-800">Thanh toán khi nhận
+                                            hàng
                                             (COD)</p>
                                         <p class="text-[11px] text-slate-500 font-normal">Thanh toán tiền mặt cho
                                             shipper khi nhận hàng</p>
@@ -197,7 +204,8 @@
                                         class="radio-circle w-4 h-4 rounded-full border border-slate-400 transition shrink-0">
                                     </div>
                                     <div>
-                                        <p class="font-bold text-xs sm:text-base text-slate-800">Chuyển khoản qua QR Code
+                                        <p class="font-bold text-xs sm:text-base text-slate-800">Chuyển khoản qua QR
+                                            Code
                                             (VietQR)</p>
                                         <p class="text-[11px] text-slate-500 font-normal">Quét mã QR thanh toán nhanh
                                             qua Internet Banking</p>

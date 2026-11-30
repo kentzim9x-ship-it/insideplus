@@ -7,6 +7,8 @@
     <title>Xác nhận đơn hàng - INSIDE⁺</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png"
+        href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
     <!-- Font Montserrat -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
@@ -18,6 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="checkout.css">
@@ -28,15 +32,16 @@
 
     <!-- HEADER -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
             <a href="../index.html"
                 class="inline-flex items-center font-bold text-xl sm:text-3xl tracking-wide uppercase text-slate-900 group">
                 <span>INSIDE</span>
                 <span
-                    class="text-blue-500 font-normal relative -top-1.5 sm:-top-2 left-1 transition transform inline-block group-hover:rotate-90">+</span>
+                    class="text-blue-500 font-normal relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
             </a>
 
-            <div class="flex items-center gap-1.5 text-xs sm:text-base font-semibold uppercase tracking-wider text-emerald-600">
+            <div
+                class="flex items-center gap-1.5 text-sm sm:text-xl font-semibold uppercase tracking-wider text-emerald-600">
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
                 <span>Đã đặt hàng thành công</span>
             </div>
@@ -64,7 +69,8 @@
 
             <!-- KHỐI DANH SÁCH SẢN PHẨM -->
             <div id="order-items-container" class="bg-[#f8f9fa] p-4 rounded-xl space-y-3 text-left">
-                <div class="flex items-center justify-center py-4 text-xs sm:text-base text-slate-400">Đang tải thông tin đơn hàng...
+                <div class="flex items-center justify-center py-4 text-xs sm:text-base text-slate-400">Đang tải thông
+                    tin đơn hàng...
                 </div>
             </div>
 
