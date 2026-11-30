@@ -4,7 +4,7 @@ const CHECKOUT_SESSION_KEY = 'inside_checkout_form_data';
 function buildOrderPayload() {
     const paymentMethodEl = document.querySelector('input[name="payment_method"]:checked');
     const paymentMethod = paymentMethodEl ? paymentMethodEl.value : 'COD';
-    
+
     const cartItems = JSON.parse(localStorage.getItem('inside_cart') || '[]');
     const activeVoucher = JSON.parse(localStorage.getItem('inside_active_voucher') || 'null');
 
@@ -92,11 +92,11 @@ async function handlePlaceOrder(e) {
             // Điều hướng sang trang Order Success đúng orderId
             window.location.href = `order-success.html?orderId=${result.orderId}`;
         } else {
-            alert('Có lỗi xảy ra trong quá trình lưu đơn hàng: ' + (result.error || 'Vui lòng thử lại!'));
+            showCartToast('Có lỗi xảy ra trong quá trình lưu đơn hàng: ' + (result.error || 'Vui lòng thử lại!'));
         }
     } catch (err) {
         console.error('Lỗi khi đặt hàng:', err);
-        alert('Không thể kết nối đến máy chủ xử lý đơn hàng. Vui lòng kiểm tra lại kết nối mạng!');
+        showCartToast('Không thể kết nối đến máy chủ xử lý đơn hàng. Vui lòng kiểm tra lại kết nối mạng!');
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
@@ -432,7 +432,7 @@ function applyModalInputVoucher() {
         selectVoucherFromModal(found.code);
         input.value = '';
     } else {
-        alert('Mã giảm giá không tồn tại!');
+        showCartToast('Mã giảm giá không tồn tại!');
     }
 }
 
@@ -448,7 +448,7 @@ function applyManualVoucherCheckout() {
     if (found) {
         selectVoucherFromModal(found.code);
     } else {
-        alert('Mã giảm giá không tồn tại hoặc đã hết hạn!');
+        showCartToast('Mã giảm giá không tồn tại hoặc đã hết hạn!');
     }
 }
 
@@ -467,8 +467,10 @@ function renderCheckoutSummary() {
     const discountBreakdownList = document.getElementById('discount-breakdown-list');
 
     if (!cartItems || cartItems.length === 0) {
-        alert('Giỏ hàng trống!');
-        window.location.href = '../index.html';
+        showCartToast('Giỏ hàng trống! Đang quay lại trang chủ...');
+        setTimeout(() => {
+            window.location.href = '../index.html';
+        }, 1200);
         return;
     }
 

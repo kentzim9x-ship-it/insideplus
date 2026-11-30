@@ -448,23 +448,30 @@ function showCartToast(message) {
     const cartModal = document.getElementById('cart-modal');
     const isCartOpen = cartModal && !cartModal.classList.contains('hidden');
 
+    const checkoutVoucherModal = document.getElementById('voucher-modal');
+    const isCheckoutVoucherOpen = checkoutVoucherModal && !checkoutVoucherModal.classList.contains('hidden');
+
     let topOffset = 0;
     let zIndexClass = 'z-[55]'; // Mặc định nằm dưới Main Header (z-[60])
 
-    if (isCartOpen) {
-        // Trường hợp 1: Đang mở Giỏ hàng (hoặc Voucher Drawer bên trong Giỏ hàng)
-        // Không có promo bar, lấy đúng chiều cao thanh header của Cart Panel
+    if (isCheckoutVoucherOpen) {
+        // Trường hợp đang mở popup Voucher ở trang Checkout (z-[999])
+        topOffset = 16;
+        zIndexClass = 'z-[10000]';
+    } else if (isCartOpen) {
+        // Trường hợp đang mở Giỏ hàng
         const cartHeader = document.querySelector('#cart-panel > div:first-child');
         topOffset = cartHeader ? cartHeader.offsetHeight : 68;
-        zIndexClass = 'z-[200]'; // Cao hơn #cart-modal (z-[150]) và #voucher-drawer (z-[170])
+        zIndexClass = 'z-[200]';
     } else {
-        // Trường hợp 2: Đang ở ngoài trang bình thường
+        // Trường hợp đang ở ngoài trang bình thường (bao gồm trang Checkout)
         const promoBar = document.getElementById('promo-marquee-bar');
         const mainHeader = document.getElementById('main-header');
 
         const promoHeight = (promoBar && !promoBar.classList.contains('hidden')) ? promoBar.offsetHeight : 0;
-        const headerHeight = mainHeader ? mainHeader.offsetHeight : 80;
+        const headerHeight = mainHeader ? mainHeader.offsetHeight : 20;
         topOffset = promoHeight + headerHeight;
+        zIndexClass = 'z-[100]';
     }
 
     const toast = document.createElement('div');
@@ -662,13 +669,13 @@ function renderCartModalContent() {
         container.innerHTML = `
             <div class="flex flex-col items-center justify-center py-12 px-4 text-center my-auto">
                 <div class="relative mb-5">
-                    <svg class="w-20 h-20 text-slate-300 stroke-[1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-32 h-32 text-slate-600 stroke-[1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
-                    <span class="absolute top-0 right-0 bg-[#222222] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    <span class="absolute top-0 right-0 bg-[#222222] text-white text-base font-bold w-7 h-7 rounded-full flex items-center justify-center">0</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-900 mb-1">Giỏ hàng trống</h3>
-                <p class="text-sm sm:text-base text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Giỏ hàng trống</h3>
+                <p class="text-sm sm:text-xl text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
             </div>
         `;
 
