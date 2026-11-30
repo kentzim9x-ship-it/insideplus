@@ -1803,7 +1803,7 @@ function renderQuickEditDrawer() {
 
                 <div class="p-5 space-y-5">
                     <div class="flex gap-4 items-start">
-                        <div class="w-40 sm:w-52 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
+                        <div class="w-40 sm:w-64 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
                             <img src="${activeColor.images[0]}" class="w-full h-full object-cover">
                         </div>
 
