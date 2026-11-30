@@ -282,7 +282,7 @@ function renderAndShowBadgeModalContent(badgeVoucher) {
 
                         <!-- Mã Voucher hiển thị dạng Box Code -->
                         <div class="pt-1 sm:pt-2 flex items-center justify-end gap-1.5 sm:gap-2 text-sm sm:text-base font-mono font-bold text-slate-700">
-                            <span class="text-[8px] text-sm sm:text-base text-slate-400 uppercase font-sans font-normal">CODE:</span>
+                            <span class="text-xs sm:text-base text-slate-400 uppercase font-sans font-normal">CODE:</span>
                             <span class="bg-white border border-slate-300 px-2 py-0.5 sm:px-3 sm:py-1 tracking-wider text-[#111111] text-[10px] text-sm sm:text-base shadow-2xs">${badgeVoucher.code}</span>
                         </div>
                     </div>
@@ -290,12 +290,12 @@ function renderAndShowBadgeModalContent(badgeVoucher) {
                     <!-- Phần 3: Chân Voucher - Nút Bỏ qua & ÁP DỤNG NGAY cùng trên 1 HÀNG NGANG -->
                     <div class="pt-2 sm:pt-3 border-t border-slate-300/80 flex items-center justify-between gap-1.5">
                         <!-- Nút Bỏ qua dạng text mờ bên trái -->
-                        <button onclick="closeVoucherBadgeModal()" class="text-[9px] text-sm sm:text-base font-medium text-slate-400 hover:text-slate-800 transition cursor-pointer whitespace-nowrap">
+                        <button onclick="closeVoucherBadgeModal()" class="text-[9px] text-xs sm:text-base font-medium text-slate-400 hover:text-slate-800 transition cursor-pointer whitespace-nowrap">
                             Bỏ qua
                         </button>
 
                         <!-- Nút Sao chép & Mua sắm dạng Text Link đậm bên phải -->
-                        <button onclick="copyAndApplyBadgeVoucher('${badgeVoucher.code}')" id="btn-copy-badge-code" class="text-[9px] text-sm sm:text-base font-bold uppercase tracking-wider text-[#111111] hover:underline underline-offset-4 flex items-center gap-1 cursor-pointer transition whitespace-nowrap">
+                        <button onclick="copyAndApplyBadgeVoucher('${badgeVoucher.code}')" id="btn-copy-badge-code" class="text-[9px] text-xs sm:text-base font-bold uppercase tracking-wider text-[#111111] hover:underline underline-offset-4 flex items-center gap-1 cursor-pointer transition whitespace-nowrap">
                             <span>ÁP DỤNG NGAY</span>
                             <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4 shrink-0"></i>
                         </button>
