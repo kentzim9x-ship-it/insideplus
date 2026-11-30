@@ -991,9 +991,9 @@ function renderVoucherList() {
 
         let btnHtml = '';
         if (isSelected) {
-            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-emerald-600 text-white text-sm sm:text-base font-black uppercase tracking-wider hover:bg-emerald-700 transition shadow">ĐÃ CHỌN ✓</button>`;
+            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-emerald-600 text-white text-xs sm:text-base font-black uppercase tracking-wider hover:bg-emerald-700 transition shadow">ĐÃ CHỌN ✓</button>`;
         } else if (canApply) {
-            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-slate-950 text-white text-sm sm:text-base font-black uppercase tracking-wider hover:bg-slate-800 transition">CHỌN MÃ</button>`;
+            btnHtml = `<button onclick="selectVoucher('${v.code}')" class="px-4 py-2 bg-slate-950 text-white text-xs sm:text-base font-black uppercase tracking-wider hover:bg-slate-800 transition">CHỌN MÃ</button>`;
         } else {
             btnHtml = `<button disabled class="px-3 py-2 bg-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider cursor-not-allowed">CHƯA ĐỦ ĐIỀU KIỆN</button>`;
         }
@@ -1012,7 +1012,7 @@ function renderVoucherList() {
                     <div class="space-y-1">
                         <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm ${tagStyle}">VOUCHER CHÍNH HÃNG</span>
                         <h4 class="font-black text-lg uppercase text-slate-900 pt-1">${v.title}</h4>
-                        <p class="text-sm sm:text-base text-slate-500 font-medium">${v.desc}</p>
+                        <p class="text-xs sm:text-base text-slate-500 font-medium">${v.desc}</p>
                     </div>
                 </div>
                 
@@ -1069,10 +1069,10 @@ function handleManualVoucherInput() {
 
     if (input.value.trim().length > 0) {
         btn.disabled = false;
-        btn.className = "px-6 py-3.5 bg-slate-950 text-white font-black text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition cursor-pointer";
+        btn.className = "px-6 py-3.5 bg-slate-950 text-white font-black text-xs sm:text-base uppercase tracking-widest hover:bg-slate-800 transition cursor-pointer";
     } else {
         btn.disabled = true;
-        btn.className = "px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-sm sm:text-base uppercase tracking-widest cursor-not-allowed transition";
+        btn.className = "px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-xs sm:text-base uppercase tracking-widest cursor-not-allowed transition";
     }
 }
 
