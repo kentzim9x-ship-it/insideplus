@@ -1,9 +1,61 @@
-// --- 1. CẤU HÌNH TĨNH ---
+// --- 1. CẤU HÌNH KHO CỐ ĐỊNH & PHÍ VẬN CHUYỂN ---
+const WAREHOUSE_CONFIG = {
+    name: "Kho Tổng INSIDE+",
+    province: "Thành phố Hà Nội", // Tỉnh/Thành đặt kho
+    ward: "Xã Sơn Đồng",      // Phường/Xã đặt kho (thay bằng phường/xã thực tế của kho bạn)
+    address: "Số 9, ngách 35A/2 đường Yên Thái" // Địa chỉ chi tiết của kho
+};
+
 const SHIPPING_CONFIG = {
-    shippingFee: 30000, // Phí vận chuyển mặc định
-    freeShippingThreshold: 399000,
+    defaultFee: 50000,            // Phí mặc định khi chưa chọn địa chỉ
+    sameWardFee: 20000,           // Cùng Phường/Xã với kho
+    innerCityFee: 30000,          // Cùng Tỉnh/Thành với kho (khác Phường/Xã)
+    sameRegionFee: 50000,         // Các tỉnh lân cận / cùng miền Bắc
+    interRegionFee: 70000,        // Liên miền (Miền Trung / Miền Nam)
+    freeShippingThreshold: 499000,
     freeShippingMessage: "Bạn đã được miễn phí vận chuyển"
 };
+
+const NORTH_PROVINCES = [
+    "hà nội", "hải phòng", "quảng ninh", "bắc ninh", "bắc giang", "hưng yên",
+    "hải dương", "thái bình", "nam định", "ninh bình", "hà nam", "vĩnh phúc",
+    "phú thọ", "thái nguyên", "bắc kạn", "cao bằng", "lạng sơn", "tuyên quang",
+    "hà giang", "yên bái", "lào cai", "sơn la", "điện biên", "lai châu", "hòa bình"
+];
+
+function calculateShippingFee(subtotalAfterDiscount, customerProvince = '', customerWard = '') {
+    // 1. Miễn phí vận chuyển nếu đạt ngưỡng
+    if (subtotalAfterDiscount >= SHIPPING_CONFIG.freeShippingThreshold) {
+        return 0;
+    }
+
+    const prov = String(customerProvince || '').trim().toLowerCase();
+    const ward = String(customerWard || '').trim().toLowerCase();
+    const warehouseProv = String(WAREHOUSE_CONFIG.province || '').trim().toLowerCase();
+    const warehouseWard = String(WAREHOUSE_CONFIG.ward || '').trim().toLowerCase();
+
+    // 2. Khách chưa chọn Tỉnh/Thành -> trả về phí mặc định
+    if (!prov) {
+        return SHIPPING_CONFIG.defaultFee;
+    }
+
+    // 3. Cùng Tỉnh/Thành với kho
+    if (prov === warehouseProv || prov.includes('hà nội')) {
+        if (ward && warehouseWard && ward === warehouseWard) {
+            return SHIPPING_CONFIG.sameWardFee;
+        }
+        return SHIPPING_CONFIG.innerCityFee;
+    }
+
+    // 4. Khác tỉnh nhưng cùng miền Bắc
+    const isSameRegion = NORTH_PROVINCES.some(p => prov.includes(p));
+    if (isSameRegion) {
+        return SHIPPING_CONFIG.sameRegionFee;
+    }
+
+    // 5. Liên miền (Trung / Nam)
+    return SHIPPING_CONFIG.interRegionFee;
+}
 
 // Khai báo dữ liệu động cho Vouchers
 let availableVouchers = [];

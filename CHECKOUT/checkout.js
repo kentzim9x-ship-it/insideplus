@@ -10,15 +10,16 @@ function buildOrderPayload() {
 
     const provinceSelect = document.getElementById('province');
     const wardSelect = document.getElementById('ward');
-    const provinceName = provinceSelect && provinceSelect.selectedIndex >= 0 ? provinceSelect.options[provinceSelect.selectedIndex].text : '';
-    const wardName = wardSelect && wardSelect.selectedIndex >= 0 ? wardSelect.options[wardSelect.selectedIndex].text : '';
+
+    const provinceName = provinceSelect && provinceSelect.selectedIndex > 0 ? provinceSelect.options[provinceSelect.selectedIndex].text : '';
+    const wardName = wardSelect && wardSelect.selectedIndex > 0 ? wardSelect.options[wardSelect.selectedIndex].text : '';
     const detailAddress = document.getElementById('address')?.value.trim() || '';
 
-    // Lấy thông tin phí vận chuyển
+    // Lấy thông tin phí vận chuyển đã tính từ giao diện
     const shippingFeeEl = document.getElementById('summary-shipping-fee');
     const shippingFeeText = shippingFeeEl ? shippingFeeEl.innerText.trim() : '0 đ';
     const isFreeShipping = shippingFeeText.toLowerCase().includes('miễn phí') || shippingFeeText === '0 đ';
-    const shippingFee = isFreeShipping ? 0 : (parseInt(shippingFeeText.replace(/[^0-9]/g, ''), 10) || 30000);
+    const shippingFee = isFreeShipping ? 0 : (parseInt(shippingFeeText.replace(/[^0-9]/g, ''), 10) || 0);
 
     // Lấy tổng thanh toán cuối cùng
     const finalTotalEl = document.getElementById('summary-final-total');
@@ -152,6 +153,7 @@ function loadCheckoutSession() {
         }
 
         validateShippingForm();
+        renderCheckoutSummary();
     } catch (err) {
         console.error("Lỗi khi khôi phục session checkout:", err);
     }
@@ -175,6 +177,7 @@ function attachSessionInputListeners() {
         wardSelect.addEventListener('change', () => {
             saveCheckoutSession();
             validateShippingForm();
+            renderCheckoutSummary();
         });
     }
 }
@@ -272,6 +275,7 @@ function onProvinceChange(resetWard = true) {
         saveCheckoutSession();
     }
     validateShippingForm();
+    renderCheckoutSummary();
 }
 
 function handleVoucherInput() {
@@ -679,22 +683,35 @@ function renderCheckoutSummary() {
         discountBreakdownList.innerHTML = discountBreakdownHtml;
     }
 
-    const baseShippingFee = (typeof SHIPPING_CONFIG !== 'undefined' && SHIPPING_CONFIG.shippingFee) ? SHIPPING_CONFIG.shippingFee : 30000;
-    const freeThreshold = (typeof SHIPPING_CONFIG !== 'undefined' && SHIPPING_CONFIG.freeShippingThreshold) ? SHIPPING_CONFIG.freeShippingThreshold : 399000;
+    const afterDiscountTotal = Math.max(0, currentPriceTotal - voucherDiscount);
 
-    const effectiveShippingFee = currentPriceTotal >= freeThreshold ? 0 : baseShippingFee;
+    // Lấy tên Tỉnh/Thành và Phường/Xã người dùng đang chọn
+    const provinceSelect = document.getElementById('province');
+    const wardSelect = document.getElementById('ward');
+
+    const selectedProvinceText = provinceSelect && provinceSelect.selectedIndex > 0
+        ? provinceSelect.options[provinceSelect.selectedIndex].text
+        : '';
+    const selectedWardText = wardSelect && wardSelect.selectedIndex > 0
+        ? wardSelect.options[wardSelect.selectedIndex].text
+        : '';
+
+    // Tính phí vận chuyển dựa theo kho cố định (so sánh currentPriceTotal hoặc afterDiscountTotal tùy chính sách freeship của bạn)
+    const effectiveShippingFee = typeof calculateShippingFee === 'function'
+        ? calculateShippingFee(currentPriceTotal, selectedProvinceText, selectedWardText)
+        : ((typeof SHIPPING_CONFIG !== 'undefined' && SHIPPING_CONFIG.defaultFee) ? SHIPPING_CONFIG.defaultFee : 30000);
 
     if (shippingFeeEl) {
         if (effectiveShippingFee === 0) {
             shippingFeeEl.innerText = 'Miễn phí';
-            shippingFeeEl.className = 'font-bold text-emerald-600 shrink-0';
+            shippingFeeEl.className = 'font-bold text-blue-600 shrink-0';
         } else {
             shippingFeeEl.innerText = effectiveShippingFee.toLocaleString('vi-VN') + ' đ';
             shippingFeeEl.className = 'font-bold text-slate-900 shrink-0';
         }
     }
 
-    const finalTotal = Math.max(0, currentPriceTotal - voucherDiscount) + effectiveShippingFee;
+    const finalTotal = afterDiscountTotal + effectiveShippingFee;
 
     if (subtotalEl) subtotalEl.innerText = originalSubtotal.toLocaleString('vi-VN') + ' đ';
     if (finalTotalEl) finalTotalEl.innerText = finalTotal.toLocaleString('vi-VN') + ' đ';
