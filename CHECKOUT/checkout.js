@@ -16,14 +16,23 @@ function buildOrderPayload() {
     const detailAddress = document.getElementById('address')?.value.trim() || '';
 
     // Lấy thông tin phí vận chuyển đã tính từ giao diện
-    const shippingFeeEl = document.getElementById('summary-shipping-fee');
     const shippingFeeText = shippingFeeEl ? shippingFeeEl.innerText.trim() : '0 đ';
-    const isFreeShipping = shippingFeeText.toLowerCase().includes('miễn phí') || shippingFeeText === '0 đ';
-    const shippingFee = isFreeShipping ? 0 : (parseInt(shippingFeeText.replace(/[^0-9]/g, ''), 10) || 0);
+    const shippingFeeEl = document.getElementById('summary-shipping-fee');
+    const rawFee = shippingFeeEl ? (parseInt(shippingFeeEl.innerText.replace(/[^0-9]/g, ''), 10) || 0) : 0;
+
+    const shipDiscountEl = document.getElementById('checkout-shipping-discount-row');
+    const shipDiscountVal = shipDiscountEl ? (parseInt(shipDiscountEl.querySelector('span:last-child')?.innerText.replace(/[^0-9]/g, ''), 10) || 0) : 0;
+
+    const shippingFee = Math.max(0, rawFee - shipDiscountVal);
+    const isFreeShipping = shippingFee === 0;
 
     // Lấy tổng thanh toán cuối cùng
     const finalTotalEl = document.getElementById('summary-final-total');
     const totalAmount = finalTotalEl ? (parseInt(finalTotalEl.innerText.replace(/[^0-9]/g, ''), 10) || 0) : 0;
+
+    const activeOrderVoucher = JSON.parse(localStorage.getItem('inside_active_order_voucher') || 'null');
+    const activeShippingVoucher = JSON.parse(localStorage.getItem('inside_active_shipping_voucher') || 'null');
+    const combinedVoucherCodes = [activeShippingVoucher?.code, activeOrderVoucher?.code].filter(Boolean).join(', ');
 
     return {
         customer: {
@@ -54,7 +63,7 @@ function buildOrderPayload() {
             isFreeShipping: isFreeShipping,
             feeText: isFreeShipping ? 'Miễn phí vận chuyển' : `${shippingFee.toLocaleString('vi-VN')} đ`
         },
-        voucher: activeVoucher ? activeVoucher.code : null,
+        voucher: combinedVoucherCodes || null,
         totalAmount: totalAmount
     };
 }
@@ -87,7 +96,9 @@ async function handlePlaceOrder(e) {
 
             // Xóa giỏ hàng sau khi đã lưu thông tin đơn thành công[cite: 2]
             localStorage.removeItem('inside_cart');
-            localStorage.removeItem('inside_active_voucher');
+            localStorage.removeItem('inside_active_order_voucher');
+            localStorage.removeItem('inside_active_shipping_voucher');
+            sessionStorage.removeItem('inside_manual_ship_voucher');
             sessionStorage.removeItem(CHECKOUT_SESSION_KEY);
 
             // Điều hướng sang trang Order Success đúng orderId
@@ -377,179 +388,21 @@ function renderVoucherModalList() {
     const container = document.getElementById('voucher-list-container');
     if (!container) return;
 
-    const voucherList = (typeof availableVouchers !== 'undefined') ? availableVouchers : [];
     const cartItems = JSON.parse(localStorage.getItem('inside_cart') || '[]');
-    const activeVoucher = JSON.parse(localStorage.getItem('inside_active_voucher') || 'null');
-
     const rawSubtotal = cartItems.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
 
-    if (voucherList.length === 0) {
-        container.innerHTML = `
-            <div class="py-12 text-center text-slate-400 text-xs uppercase tracking-widest font-medium">
-                Hiện chưa có mã ưu đãi khả dụng
-            </div>
-        `;
-        return;
+    if (typeof syncBestShippingVoucher === 'function') {
+        syncBestShippingVoucher(rawSubtotal, false);
     }
 
-    container.innerHTML = voucherList.map(v => {
-        const isSelected = activeVoucher && activeVoucher.code === v.code;
-        const canApply = rawSubtotal >= v.minOrder;
-        const missingAmount = Math.max(0, v.minOrder - rawSubtotal);
-        const progressPercent = v.minOrder > 0 ? Math.min(100, Math.round((rawSubtotal / v.minOrder) * 100)) : 100;
-
-        // Định dạng giá trị hiển thị lớn ở cột trái (VD: 10% hoặc 50K)
-        const shortValue = v.discountType === 'percent'
-            ? `${v.discountValue}<span class="text-sm sm:text-base font-bold ml-0.5">%</span>`
-            : `${Math.round(v.discountValue / 1000)}<span class="text-xs sm:text-sm font-bold ml-0.5">K</span>`;
-
-        // Cấu hình giao diện theo 3 trạng thái: Đang chọn / Đủ điều kiện / Chưa đủ điều kiện
-        let wrapperClass = '';
-        let leftColClass = '';
-        let plusColorClass = '';
-        let holeBgClass = 'bg-white';
-        let actionBtnHtml = '';
-
-        if (isSelected) {
-            wrapperClass = 'border-[#1d3b8a] bg-[#f8faff] shadow-sm';
-            leftColClass = 'bg-[#1d3b8a] text-white';
-            plusColorClass = 'text-blue-300';
-            actionBtnHtml = `
-                <button type="button" onclick="selectVoucherFromModal('${v.code}')" 
-                    class="px-3.5 py-1.5 bg-[#1d3b8a] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-blue-950 transition cursor-pointer flex items-center gap-1.5">
-                    <span>ĐANG DÙNG</span>
-                    <span class="text-blue-200">✓</span>
-                </button>`;
-        } else if (canApply) {
-            wrapperClass = 'border-slate-200 bg-white hover:border-slate-900 transition-colors duration-200';
-            leftColClass = 'bg-[#111111] text-white';
-            plusColorClass = 'text-blue-400';
-            actionBtnHtml = `
-                <button type="button" onclick="selectVoucherFromModal('${v.code}')" 
-                    class="px-4 py-1.5 bg-[#111111] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-slate-800 transition cursor-pointer">
-                    ÁP DỤNG
-                </button>`;
-        } else {
-            wrapperClass = 'border-slate-200/90 bg-white';
-            leftColClass = 'bg-[#f4f4f5] text-slate-500 border-r border-slate-200/80';
-            plusColorClass = 'text-slate-400';
-            actionBtnHtml = `
-                <span class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-slate-400 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] select-none">
-                    CHƯA ĐỦ ĐK
-                </span>`;
-        }
-
-        // Bấm vào mã code để sao chép nhanh (dùng hàm có sẵn hoặc fallback)
-        const copyOnClick = typeof copyVoucherCodeQuick === 'function'
-            ? `copyVoucherCodeQuick(event, '${v.code}')`
-            : `event.stopPropagation(); navigator.clipboard.writeText('${v.code}'); if (typeof showCartToast === 'function') showCartToast('Đã sao chép mã ưu đãi ${v.code}');`;
-
-        return `
-        <div class="group my-3.5 border ${wrapperClass} flex items-stretch overflow-hidden voucher-scoped-font relative">
-            
-            <!-- CỘT TRÁI: NHÃN DỆT THỜI TRANG (GARMENT LABEL) -->
-            <div class="w-24 sm:w-28 shrink-0 ${leftColClass} p-3 flex flex-col items-center justify-between text-center select-none relative">
-                
-                <!-- Lỗ đục tag đặc trưng -->
-                <span class="w-2 h-2 rounded-full ${holeBgClass} opacity-90 shadow-inner"></span>
-
-                <!-- Giá trị giảm giá trung tâm -->
-                <div class="my-1.5">
-                    <span class="block text-[8px] font-bold uppercase tracking-[0.22em] opacity-70 mb-0.5">GIẢM</span>
-                    <div class="text-2xl sm:text-[26px] font-black tracking-tighter leading-none flex items-baseline justify-center">
-                        ${shortValue}
-                    </div>
-                </div>
-
-                <!-- Tên thương hiệu INSIDE+ -->
-                <div class="w-full pt-1.5 border-t border-dashed ${canApply || isSelected ? 'border-white/20' : 'border-slate-300'}">
-                    <span class="text-[8px] font-black tracking-[0.2em] uppercase">
-                        INSIDE<span class="${plusColorClass} font-black">+</span>
-                    </span>
-                </div>
-            </div>
-
-            <!-- CỘT PHẢI: THÔNG TIN CHI TIẾT & THAO TÁC -->
-            <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-                
-                <!-- Hàng trên: Tag phân loại & Mã Code bấm sao chép -->
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="text-[9px] font-bold uppercase tracking-[0.18em] ${isSelected ? 'text-[#1d3b8a]' : 'text-slate-400'}">
-                            ${isSelected ? '● ĐÃ CHỌN ƯU ĐÃI' : 'PRIVILEGE OFFER'}
-                        </span>
-                        
-                        <button type="button" onclick="${copyOnClick}" title="Nhấn để sao chép mã"
-                            class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 text-slate-800 font-mono text-[11px] font-bold tracking-wider transition cursor-pointer">
-                            <span>${v.code}</span>
-                            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Tiêu đề & Mô tả -->
-                    <h4 class="font-extrabold text-sm sm:text-[15px] uppercase tracking-tight ${canApply || isSelected ? 'text-slate-900' : 'text-slate-600'} leading-snug truncate">
-                        ${v.title || v.code}
-                    </h4>
-                    <p class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5 line-clamp-1">
-                        ${v.desc || ('Đơn hàng tối thiểu ' + v.minOrder.toLocaleString('vi-VN') + 'đ')}
-                    </p>
-                </div>
-
-                <!-- Thanh tiến trình siêu mảnh (Chỉ hiện khi chưa đủ điều kiện) -->
-                ${!canApply ? `
-                <div class="mt-2.5 pt-2 border-t border-slate-100">
-                    <div class="flex justify-between items-center text-[10px] text-slate-500 mb-1">
-                        <span>Mua thêm <strong class="text-slate-800 font-bold">${missingAmount.toLocaleString('vi-VN')}đ</strong> để mở khóa</span>
-                        <span class="font-mono font-semibold text-slate-400">${progressPercent}%</span>
-                    </div>
-                    <div class="w-full h-[2px] bg-slate-100 overflow-hidden">
-                        <div class="h-full bg-slate-800 transition-all duration-500" style="width: ${progressPercent}%"></div>
-                    </div>
-                </div>
-                ` : ''}
-
-                <!-- Chân thẻ: Điều kiện tối thiểu & Nút hành động -->
-                <div class="flex items-center justify-between gap-2 pt-2.5 mt-2 ${canApply ? 'border-t border-slate-100' : ''}">
-                    <span class="text-[11px] text-slate-400 font-medium truncate">
-                        ${v.minOrder > 0 ? `Đơn từ ${v.minOrder.toLocaleString('vi-VN')}đ` : 'Áp dụng mọi đơn'}
-                    </span>
-                    <div class="shrink-0">
-                        ${actionBtnHtml}
-                    </div>
-                </div>
-
-            </div>
-        </div>`;
-    }).join('');
+    if (typeof renderGroupedVoucherSections === 'function') {
+        renderGroupedVoucherSections(container, rawSubtotal, 'selectVoucherFromModal');
+    }
 }
 
 function selectVoucherFromModal(code) {
-    const voucherList = (typeof availableVouchers !== 'undefined') ? availableVouchers : [];
-    const v = voucherList.find(item => item.code === code);
-    const cartItems = JSON.parse(localStorage.getItem('inside_cart') || '[]');
-    const rawSubtotal = cartItems.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
-
-    let activeVoucher = JSON.parse(localStorage.getItem('inside_active_voucher') || 'null');
-
-    if (v) {
-        if (activeVoucher && activeVoucher.code === v.code) {
-            activeVoucher = null;
-            localStorage.removeItem('inside_active_voucher');
-            if (typeof showCartToast === 'function') showCartToast(`Đã bỏ chọn mã ${v.code}`);
-        } else {
-            if (rawSubtotal < v.minOrder) {
-                const missing = (v.minOrder - rawSubtotal).toLocaleString('vi-VN');
-                if (typeof showCartToast === 'function') {
-                    showCartToast(`Đơn hàng cần mua thêm ${missing}đ (tối thiểu ${v.minOrder.toLocaleString('vi-VN')}đ) để áp dụng mã này!`);
-                }
-                return;
-            }
-            activeVoucher = v;
-            localStorage.setItem('inside_active_voucher', JSON.stringify(v));
-            if (typeof showCartToast === 'function') showCartToast(`Đã áp dụng mã ưu đãi ${v.code}`);
-        }
+    if (typeof selectVoucher === 'function') {
+        selectVoucher(code, false);
         renderCheckoutSummary();
         renderVoucherModalList();
     }
@@ -645,47 +498,42 @@ function renderCheckoutSummary() {
 
     const currentPriceTotal = originalSubtotal - directDiscount;
 
-    if (activeVoucher && currentPriceTotal >= activeVoucher.minOrder) {
-        if (voucherTagEl && voucherCodeTextEl) {
-            voucherCodeTextEl.innerText = activeVoucher.code;
-            voucherTagEl.classList.remove('hidden');
+    // 1. Tự động áp dụng voucher vận chuyển giá trị cao nhất nếu đủ điều kiện
+    if (typeof syncBestShippingVoucher === 'function') {
+        syncBestShippingVoucher(currentPriceTotal, false);
+    }
+
+    let orderV = JSON.parse(localStorage.getItem('inside_active_order_voucher') || 'null');
+    let shipV = JSON.parse(localStorage.getItem('inside_active_shipping_voucher') || 'null');
+
+    if (orderV && currentPriceTotal < orderV.minOrder) {
+        orderV = null;
+        localStorage.removeItem('inside_active_order_voucher');
+    }
+    if (shipV && currentPriceTotal < shipV.minOrder) {
+        shipV = null;
+        localStorage.removeItem('inside_active_shipping_voucher');
+    }
+
+    // 2. Hiển thị tối đa 2 tag mã voucher cùng màu xanh dương, bỏ tiền tố SHIP:
+    if (voucherTagEl) {
+        const tagHtmls = [];
+        if (shipV) {
+            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-mono tracking-wider border border-blue-200 mr-1.5">${shipV.code}</span>`);
         }
-    } else {
-        if (voucherTagEl) voucherTagEl.classList.add('hidden');
+        if (orderV) {
+            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-mono tracking-wider border border-blue-200">${orderV.code}</span>`);
+        }
+
+        if (tagHtmls.length > 0) {
+            voucherTagEl.innerHTML = tagHtmls.join('');
+            voucherTagEl.classList.remove('hidden');
+        } else {
+            voucherTagEl.classList.add('hidden');
+        }
     }
 
-    let voucherDiscount = 0;
-    let discountBreakdownHtml = `
-        <div class="flex justify-between text-slate-600 items-start gap-2">
-            <span>Giảm giá trực tiếp</span>
-            <span class="font-bold text-red-600 shrink-0">-${directDiscount.toLocaleString('vi-VN')} đ</span>
-        </div>
-    `;
-
-    if (activeVoucher && currentPriceTotal >= activeVoucher.minOrder) {
-        voucherDiscount = activeVoucher.discountType === 'percent'
-            ? Math.round((currentPriceTotal * activeVoucher.discountValue) / 100)
-            : activeVoucher.discountValue;
-
-        const voucherLabelText = activeVoucher.title
-            ? `${activeVoucher.title} (${activeVoucher.desc || activeVoucher.code})`
-            : activeVoucher.code;
-
-        discountBreakdownHtml += `
-            <div class="flex justify-between text-slate-600 items-start gap-2">
-                <span>${voucherLabelText}</span>
-                <span class="font-bold text-red-600 shrink-0">-${voucherDiscount.toLocaleString('vi-VN')} đ</span>
-            </div>
-        `;
-    }
-
-    if (discountBreakdownList) {
-        discountBreakdownList.innerHTML = discountBreakdownHtml;
-    }
-
-    const afterDiscountTotal = Math.max(0, currentPriceTotal - voucherDiscount);
-
-    // Lấy tên Tỉnh/Thành và Phường/Xã người dùng đang chọn
+    // 3. Tính phí vận chuyển gốc theo địa chỉ
     const provinceSelect = document.getElementById('province');
     const wardSelect = document.getElementById('ward');
 
@@ -696,21 +544,79 @@ function renderCheckoutSummary() {
         ? wardSelect.options[wardSelect.selectedIndex].text
         : '';
 
-    // Tính phí vận chuyển dựa theo kho cố định (so sánh currentPriceTotal hoặc afterDiscountTotal tùy chính sách freeship của bạn)
-    const effectiveShippingFee = typeof calculateShippingFee === 'function'
-        ? calculateShippingFee(currentPriceTotal, selectedProvinceText, selectedWardText)
-        : ((typeof SHIPPING_CONFIG !== 'undefined' && SHIPPING_CONFIG.defaultFee) ? SHIPPING_CONFIG.defaultFee : 30000);
+    const rawShippingFee = typeof calculateShippingFee === 'function'
+        ? calculateShippingFee(selectedProvinceText, selectedWardText)
+        : ((typeof SHIPPING_CONFIG !== 'undefined' && SHIPPING_CONFIG.defaultFee) ? SHIPPING_CONFIG.defaultFee : 50000);
 
+    // 4. Tính mức giảm của Voucher vận chuyển
+    let shippingDiscount = 0;
+    if (shipV) {
+        shippingDiscount = shipV.discountType === 'percent'
+            ? Math.round((rawShippingFee * shipV.discountValue) / 100)
+            : shipV.discountValue;
+        shippingDiscount = Math.min(rawShippingFee, shippingDiscount);
+    }
+    const effectiveShippingFee = Math.max(0, rawShippingFee - shippingDiscount);
+
+    // 5. Tính mức giảm của Voucher đơn hàng
+    let orderDiscount = 0;
+    if (orderV) {
+        orderDiscount = orderV.discountType === 'percent'
+            ? Math.round((currentPriceTotal * orderV.discountValue) / 100)
+            : orderV.discountValue;
+    }
+
+    // 6. Hiển thị giảm giá trực tiếp & giảm giá đơn hàng ở danh sách trên Phí vận chuyển
+    let discountBreakdownHtml = `
+        <div class="flex justify-between text-slate-600 items-start gap-2">
+            <span>Giảm giá trực tiếp</span>
+            <span class="font-bold text-red-600 shrink-0">-${directDiscount.toLocaleString('vi-VN')} đ</span>
+        </div>
+    `;
+
+    if (orderDiscount > 0 && orderV) {
+        const voucherLabelText = orderV.title
+            ? `${orderV.title} (${orderV.desc || orderV.code})`
+            : orderV.code;
+
+        discountBreakdownHtml += `
+            <div class="flex justify-between text-slate-600 items-start gap-2">
+                <span>${voucherLabelText}</span>
+                <span class="font-bold text-red-600 shrink-0">-${orderDiscount.toLocaleString('vi-VN')} đ</span>
+            </div>
+        `;
+    }
+
+    if (discountBreakdownList) {
+        discountBreakdownList.innerHTML = discountBreakdownHtml;
+    }
+
+    // 7. Giữ nguyên Phí vận chuyển gốc (VD: 70.000 đ) & chèn Ưu đãi vận chuyển ngay bên dưới
     if (shippingFeeEl) {
-        if (effectiveShippingFee === 0) {
-            shippingFeeEl.innerText = 'Miễn phí';
-            shippingFeeEl.className = 'font-bold text-blue-600 shrink-0';
-        } else {
-            shippingFeeEl.innerText = effectiveShippingFee.toLocaleString('vi-VN') + ' đ';
-            shippingFeeEl.className = 'font-bold text-slate-900 shrink-0';
+        shippingFeeEl.innerText = rawShippingFee.toLocaleString('vi-VN') + ' đ';
+        shippingFeeEl.className = 'font-bold text-slate-900 shrink-0';
+
+        const shippingRow = shippingFeeEl.closest('.flex');
+        if (shippingRow && shippingRow.parentElement) {
+            let shipDiscountRow = document.getElementById('checkout-shipping-discount-row');
+            if (shippingDiscount > 0 && shipV) {
+                if (!shipDiscountRow) {
+                    shipDiscountRow = document.createElement('div');
+                    shipDiscountRow.id = 'checkout-shipping-discount-row';
+                    shipDiscountRow.className = 'flex justify-between text-slate-600 items-start gap-2';
+                    shippingRow.insertAdjacentElement('afterend', shipDiscountRow);
+                }
+                shipDiscountRow.innerHTML = `
+                    <span>Ưu đãi vận chuyển (${shipV.code})</span>
+                    <span class="font-bold text-blue-600 shrink-0">-${shippingDiscount.toLocaleString('vi-VN')} đ</span>
+                `;
+            } else if (shipDiscountRow) {
+                shipDiscountRow.remove();
+            }
         }
     }
 
+    const afterDiscountTotal = Math.max(0, currentPriceTotal - orderDiscount);
     const finalTotal = afterDiscountTotal + effectiveShippingFee;
 
     if (subtotalEl) subtotalEl.innerText = originalSubtotal.toLocaleString('vi-VN') + ' đ';
