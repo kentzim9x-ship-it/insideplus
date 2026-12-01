@@ -1295,7 +1295,7 @@ function renderGroupedVoucherSections(container, currentSubtotal, selectFnName =
     }
 
     // Sắp xếp giảm dần theo mức giảm để voucher tốt nhất luôn đứng đầu nhóm
-    const shippingList = availableVouchers.filter(v => v.isShipping).sort((a, b) => b.discountValue - a.discountValue);
+    const shippingList = availableVouchers.filter(v => v.isShipping);
     const otherList = availableVouchers.filter(v => !v.isShipping);
 
     let html = '';
