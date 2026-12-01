@@ -2,7 +2,7 @@
 const WAREHOUSE_CONFIG = {
     name: "Kho Tổng INSIDE+",
     province: "Thành phố Hà Nội", // Tỉnh/Thành đặt kho
-    ward: "Xã Sơn Đồng",      // Phường/Xã đặt kho (thay bằng phường/xã thực tế của kho bạn)
+    ward: "Xã Tiền Yên",      // Phường/Xã đặt kho (thay bằng phường/xã thực tế của kho bạn)
     address: "Số 9, ngách 35A/2 đường Yên Thái" // Địa chỉ chi tiết của kho
 };
 
