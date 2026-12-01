@@ -1,7 +1,7 @@
-/* Khai báo Variable Font Montserrat duy nhất */
+/* Khai báo Variable Font Montserrat duy nhất (đồng bộ đường dẫn với trang chủ) */
 @font-face {
     font-family: 'Montserrat';
-    src: url('fonts/Montserrat-Medium.ttf') format('truetype');
+    src: url('../FONTS/Montserrat-Medium.ttf') format('truetype');
     font-weight: 100 900;
     font-style: normal;
     font-display: block;
@@ -20,6 +20,13 @@ textarea {
     font-family: 'Montserrat', sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+#main-header {
+    height: 4.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
 }
 
 body {

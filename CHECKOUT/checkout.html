@@ -9,9 +9,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png"
         href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
-    <!-- Font Montserrat -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,29 +23,39 @@
 <body
     class="antialiased selection:bg-slate-900 selection:text-white bg-[#f5f5f5] text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- HEADER THU GỌN CHIỀU CAO (h-12 sm:h-14) -->
-    <header id="main-header" class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
-            <!-- NÚT QUAY LẠI -->
-            <a href="javascript:history.back()"
-                class="flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-xl uppercase tracking-wider">
-                <i data-lucide="arrow-left" class="w-6 h-6"></i>
-                <span class="hidden sm:inline">Quay lại giỏ hàng</span>
-            </a>
+    <!-- HEADER ĐỒNG BỘ KÍCH THƯỚC & BỐ CỤC VỚI TRANG CHỦ / 404 -->
+    <header id="main-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 w-full">
+        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+            <div class="flex items-center justify-between h-20 md:h-24">
 
-            <!-- LOGO INSIDE+ MẢNH THANH THOÁT -->
-            <a href="../index.html"
-                class="inline-flex items-center font-bold text-xl sm:text-3xl tracking-wide uppercase text-slate-900 group">
-                <span>INSIDE</span>
-                <span
-                    class="text-blue-500 font-normal relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
-            </a>
+                <!-- Bên trái (1/3): Nút quay lại -->
+                <div class="w-1/3 flex items-center justify-start">
+                    <a href="javascript:history.back()"
+                        class="flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-xl uppercase tracking-wider">
+                        <i data-lucide="move-left" class="w-6 h-6"></i>
+                        <span class="hidden sm:inline">Quay lại giỏ hàng</span>
+                    </a>
+                </div>
 
-            <!-- THÔNG BÁO THANH TOÁN AN TOÀN -->
-            <div
-                class="flex items-center gap-1.5 text-xs sm:text-xl font-semibold uppercase tracking-wider text-slate-500">
-                <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
-                <span class="hidden sm:inline">Thanh toán an toàn</span>
+                <!-- Giữa (1/3): Logo INSIDE+ giống hệt 100% trang 404.html -->
+                <div class="w-1/3 flex items-center justify-center text-center">
+                    <a href="../index.html"
+                        class="inline-flex items-center font-black text-2xl md:text-3xl tracking-tighter uppercase group">
+                        <span class="text-slate-900">INSIDE</span>
+                        <span
+                            class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
+                    </a>
+                </div>
+
+                <!-- Bên phải (1/3): Thanh toán an toàn -->
+                <div class="w-1/3 flex items-center justify-end">
+                    <div
+                        class="flex items-center gap-1.5 text-xs sm:text-xl font-semibold uppercase tracking-wider text-slate-500">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
+                        <span class="hidden sm:inline">Thanh toán an toàn</span>
+                    </div>
+                </div>
+
             </div>
         </div>
     </header>
@@ -64,9 +71,9 @@
                 <!-- 1. THÔNG TIN VẬN CHUYỂN -->
                 <div class="bg-white p-6 sm:p-8 rounded-none shadow-xs space-y-5">
                     <div>
-                        <h2 class="font-bold text-sm sm:text-base text-slate-800 tracking-wide uppercase">THÔNG TIN VẬN
+                        <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-wide uppercase">THÔNG TIN VẬN
                             CHUYỂN</h2>
-                        <!-- <p class="text-xs sm:text-base text-slate-500 mt-1.5 font-normal leading-relaxed">Đăng nhập/ Đăng ký để nhận
+                        <!-- <p class="text-sm sm:text-base text-slate-500 mt-1.5 font-normal leading-relaxed">Đăng nhập/ Đăng ký để nhận
                             ưu đãi giảm giá thành viên đến 30% <a href="#"
                                 class="text-blue-600 font-bold hover:underline">Đăng nhập</a></p> -->
                     </div>
@@ -74,48 +81,50 @@
                     <div class="space-y-4 pt-1">
                         <div>
                             <label
-                                class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Họ
+                                class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Họ
                                 và tên <span class="text-red-500">*</span></label>
                             <input type="text" id="fullname" oninput="validateShippingForm()" placeholder="Nhập họ tên"
-                                class="w-full px-4 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
+                                class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
 
                         <div>
                             <label
-                                class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Số
+                                class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Số
                                 điện thoại <span class="text-red-500">*</span></label>
                             <input type="tel" id="phone"
                                 oninput="this.value = this.value.replace(/[^0-9+]/g, ''); validateShippingForm();"
                                 placeholder="Nhập số điện thoại" maxlength="15"
-                                class="w-full px-4 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
+                                class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
 
                         <div class="space-y-1">
                             <label for="email"
-                                class="text-xs sm:text-base font-bold uppercase tracking-wider text-slate-900">
-                                EMAIL <span class="text-red-600">*</span>
+                                class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-800">
+                                EMAIL
+                                <!-- <span class="text-slate-400 font-normal normal-case">(Không bắt buộc)</span> -->
                             </label>
-                            <input type="email" id="email" placeholder="VD: email@example.com"
-                                class="w-full border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-slate-900 rounded-none">
+                            <input type="email" id="email" oninput="validateShippingForm()"
+                                placeholder="VD: email@example.com"
+                                class="w-full border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-slate-800 rounded-none">
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label
-                                    class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tỉnh/Thành
+                                    class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Tỉnh/Thành
                                     <span class="text-red-500">*</span></label>
                                 <select id="province" onchange="onProvinceChange()"
-                                    class="w-full px-3.5 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 bg-white cursor-pointer text-slate-700">
+                                    class="w-full px-3.5 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 bg-white cursor-pointer text-slate-700">
                                     <option value="">Tỉnh / Thành phố</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label
-                                    class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Phường/Xã
+                                    class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Phường/Xã
                                     <span class="text-red-500">*</span></label>
                                 <select id="ward" onchange="validateShippingForm()"
-                                    class="w-full px-3.5 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 bg-white cursor-pointer text-slate-700">
+                                    class="w-full px-3.5 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 bg-white cursor-pointer text-slate-700">
                                     <option value="">Phường / Xã</option>
                                 </select>
                             </div>
@@ -123,11 +132,11 @@
 
                         <div>
                             <label
-                                class="block text-xs sm:text-base font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Địa
+                                class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Địa
                                 chỉ cụ thể <span class="text-red-500">*</span></label>
                             <input type="text" id="address" oninput="validateShippingForm()"
                                 placeholder="Tòa nhà, số nhà, tên đường"
-                                class="w-full px-4 py-3 border border-slate-200 text-xs sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
+                                class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
                     </div>
                 </div>
@@ -137,7 +146,7 @@
                     <div>
                         <!-- HÀNG CĂN NGANG CHUẨN THẲNG MẮT -->
                         <div class="flex justify-between items-center leading-none">
-                            <h2 class="font-bold text-sm sm:text-base text-slate-800 tracking-wide uppercase">MÃ GIẢM
+                            <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-wide uppercase">MÃ GIẢM
                                 GIÁ</h2>
 
                             <button type="button" onclick="openVoucherModal()"
@@ -155,12 +164,12 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-3 pt-2">
+                    <div class="flex gap-2 sm:gap-3 pt-2">
                         <input type="text" id="voucher-input" oninput="handleVoucherInput()"
                             placeholder="Nhập mã ưu đãi"
-                            class="flex-1 px-4 py-3 border border-slate-200 text-xs sm:text-base font-bold focus:outline-none focus:border-slate-800 uppercase placeholder:text-slate-300 placeholder:font-normal">
+                            class="flex-1 min-w-0 px-3.5 sm:px-4 py-3 border border-slate-200 text-sm sm:text-base font-bold focus:outline-none focus:border-slate-800 uppercase placeholder:text-slate-300 placeholder:font-normal">
                         <button type="button" onclick="applyManualVoucherCheckout()" id="btn-apply-voucher"
-                            class="px-7 py-3 bg-[#b0b0b0] text-white font-bold text-xs sm:text-base uppercase tracking-widest transition-colors cursor-not-allowed">
+                            class="px-4 sm:px-7 py-3 bg-[#b0b0b0] text-white font-bold text-sm sm:text-base uppercase tracking-wider sm:tracking-widest whitespace-nowrap shrink-0 transition-colors cursor-not-allowed">
                             Sử dụng
                         </button>
                     </div>
@@ -169,7 +178,7 @@
                 <!-- 3. PHƯƠNG THỨC THANH TOÁN -->
                 <div id="payment-methods-block"
                     class="bg-white p-6 sm:p-8 rounded-none shadow-xs space-y-4 hidden animate-fade-in">
-                    <h2 class="font-bold text-sm sm:text-base text-slate-800 tracking-wide uppercase">PHƯƠNG THỨC THANH
+                    <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-wide uppercase">PHƯƠNG THỨC THANH
                         TOÁN</h2>
 
                     <div class="space-y-3 pt-1">
@@ -194,7 +203,7 @@
                             </label>
                         </div>
 
-                        <div class="relative">
+                        <!-- <div class="relative">
                             <input type="radio" id="payment-qr" name="payment_method" value="BANK_TRANSFER"
                                 class="custom-radio sr-only">
                             <label for="payment-qr"
@@ -213,7 +222,7 @@
                                 </div>
                                 <i data-lucide="qr-code" class="w-5 h-5 text-slate-600 shrink-0"></i>
                             </label>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
 
@@ -222,10 +231,10 @@
             <!-- CỘT PHẢI -->
             <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-none shadow-xs sticky top-20 space-y-5">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-4">
-                    <h2 class="font-bold text-sm sm:text-base text-slate-800 tracking-wide uppercase"><span
+                    <h2 class="font-bold text-base sm:text-xl text-slate-900 tracking-wide uppercase"><span
                             id="summary-total-count">1</span> sản phẩm</h2>
                     <button type="button" onclick="toggleProductDetails()" id="btn-toggle-details"
-                        class="text-blue-600 text-xs sm:text-base font-bold uppercase tracking-wider hover:underline">
+                        class="text-blue-600 text-sm sm:text-base font-bold uppercase tracking-wider hover:underline">
                         Thu gọn
                     </button>
                 </div>
@@ -254,9 +263,9 @@
 
                     <div class="border-t border-slate-200 pt-4 flex justify-between items-baseline">
                         <div>
-                            <span class="font-bold text-sm sm:text-base uppercase text-slate-900 tracking-wider">TỔNG
+                            <span class="font-bold text-base sm:text-xl uppercase text-slate-900 tracking-wider">TỔNG
                                 TIỀN</span>
-                            <span class="block text-[10px] text-slate-400 font-normal">(Đã bao gồm thuế VAT)</span>
+                            <span class="block text-[12px] text-slate-400 font-normal">(Đã bao gồm thuế VAT)</span>
                         </div>
                         <span id="summary-final-total" class="font-bold text-lg sm:text-xl text-slate-900">0 đ</span>
                     </div>
@@ -264,7 +273,7 @@
 
                 <div class="pt-2">
                     <button type="submit" id="btn-submit-order" disabled
-                        class="w-full py-4 bg-[#b0b0b0] text-white font-bold text-xs sm:text-base tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
+                        class="w-full py-4 bg-[#b0b0b0] text-white font-bold text-xl text-slate-900 tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
                         Thanh toán
                     </button>
                 </div>

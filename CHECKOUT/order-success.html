@@ -9,9 +9,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png"
         href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
-    <!-- Font Montserrat -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- QRCode JS Generator CDN (Dùng để tạo QR Code tự động) -->
@@ -19,8 +16,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
     <!-- Custom CSS -->
@@ -30,20 +25,26 @@
 <body
     class="antialiased selection:bg-slate-900 selection:text-white bg-[#f8f9fa] text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- HEADER -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
-            <a href="../index.html"
-                class="inline-flex items-center font-bold text-xl sm:text-3xl tracking-wide uppercase text-slate-900 group">
-                <span>INSIDE</span>
-                <span
-                    class="text-blue-500 font-normal relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
-            </a>
+    <!-- HEADER 2 CỘT: LOGO INSIDE+ & TRẠNG THÁI ĐẶT HÀNG THÀNH CÔNG -->
+    <header id="main-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 w-full">
+        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+            <div class="flex items-center justify-between h-20 md:h-24">
 
-            <div
-                class="flex items-center gap-1.5 text-sm sm:text-xl font-semibold uppercase tracking-wider text-emerald-600">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
-                <span>Đã đặt hàng thành công</span>
+                <!-- Bên trái: Logo INSIDE+ đồng bộ font & kích thước với 404.html -->
+                <a href="../index.html"
+                    class="inline-flex items-center font-black text-2xl md:text-3xl tracking-tighter uppercase group">
+                    <span class="text-slate-900">INSIDE</span>
+                    <span
+                        class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
+                </a>
+
+                <!-- Bên phải: Trạng thái đặt hàng thành công -->
+                <div
+                    class="flex items-center gap-1.5 text-xs sm:text-xl font-semibold uppercase tracking-wider text-emerald-600">
+                    <i data-lucide="circle-check-big" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+                    <span class="hidden sm:inline">Đã đặt hàng thành công</span>
+                </div>
+
             </div>
         </div>
     </header>
@@ -77,7 +78,7 @@
             <!-- KHỐI BẢNG TỔNG QUAN (ORDER SUMMARY) -->
             <div class="bg-[#f8f9fa] p-5 rounded-xl text-left space-y-3">
                 <h3
-                    class="font-bold text-xs sm:text-base text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-200/60">
+                    class="font-bold text-base sm:text-xl text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-200/60">
                     Chi tiết đơn hàng
                 </h3>
 
@@ -104,7 +105,7 @@
                     </div>
 
                     <div class="border-t border-slate-200/80 pt-2.5 flex justify-between items-center">
-                        <span class="font-bold text-slate-900">Tổng thanh toán</span>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">Tổng thanh toán</span>
                         <span id="display-total-amount" class="font-bold text-base text-slate-900">...</span>
                     </div>
                 </div>
@@ -119,7 +120,7 @@
 
                 <!-- Cột trái: Văn bản thông điệp theo kiểu mẫu -->
                 <div class="flex-1 text-left pr-2 sm:pr-4 space-y-1">
-                    <p class="font-extrabold text-xs sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
+                    <p class="font-extrabold text-sm sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
                         QUÉT MÃ QR
                     </p>
                     <p class="font-medium text-[11px] sm:text-base text-slate-500 uppercase tracking-wider">
@@ -143,8 +144,8 @@
             <!-- NÚT HÀNH ĐỘNG (Đã thu nhỏ font-size ở bản Mobile: text-[11px] sm:text-sm) -->
             <div class="space-y-3 pt-1">
                 <a href="../index.html"
-                    class="w-full py-3.5 sm:py-4 px-3 bg-[#18181b] hover:bg-black text-white font-bold text-[11px] sm:text-sm uppercase tracking-wider sm:tracking-widest rounded-full transition duration-200 shadow-md inline-block text-center">
-                    Theo dõi đơn hàng / Tiếp tục mua sắm
+                    class="w-full py-3.5 sm:py-4 px-3 bg-[#18181b] hover:bg-black text-white font-bold text-sm sm:text-base uppercase tracking-wider sm:tracking-widest rounded-full transition duration-200 shadow-md inline-block text-center">
+                    TIẾP TỤC MUA SẮM
                 </a>
 
                 <p class="text-[11px] sm:text-base text-emerald-600 font-medium text-center leading-relaxed">

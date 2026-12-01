@@ -188,25 +188,32 @@ function validateShippingForm() {
     const ward = document.getElementById('ward')?.value || '';
     const address = document.getElementById('address')?.value.trim() || '';
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const isEmailValid = email !== '' && emailRegex.test(email);
+    const isPhoneValid = /^(0|\+84)[0-9]{8,10}$/.test(phone);
+    // Email không bắt buộc: để trống vẫn hợp lệ, chỉ báo sai nếu khách gõ sai định dạng
+    const isEmailValid = email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const isValid = fullname !== '' && phone !== '' && isEmailValid && province !== '' && ward !== '' && address !== '';
+    const isValid = fullname.length >= 2 && isPhoneValid && isEmailValid && province !== '' && ward !== '' && address.length >= 3;
 
     const paymentBlock = document.getElementById('payment-methods-block');
     const submitBtn = document.getElementById('btn-submit-order');
 
-    if (paymentBlock && submitBtn) {
-        if (isValid) {
-            paymentBlock.classList.remove('hidden');
+    if (isValid) {
+        if (paymentBlock) paymentBlock.classList.remove('hidden');
+        if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.className = "w-full py-4 bg-[#0f172a] text-white font-bold text-sm tracking-wider uppercase hover:bg-black transition cursor-pointer text-center block rounded-none";
-        } else {
-            paymentBlock.classList.add('hidden');
+            submitBtn.classList.remove('bg-[#b0b0b0]', 'cursor-not-allowed');
+            submitBtn.classList.add('bg-slate-950', 'hover:bg-black', 'cursor-pointer');
+        }
+    } else {
+        if (paymentBlock) paymentBlock.classList.add('hidden');
+        if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.className = "w-full py-4 bg-[#b0b0b0] text-white font-bold text-sm tracking-wider uppercase transition cursor-not-allowed text-center block rounded-none";
+            submitBtn.classList.add('bg-[#b0b0b0]', 'cursor-not-allowed');
+            submitBtn.classList.remove('bg-slate-950', 'hover:bg-black', 'cursor-pointer');
         }
     }
+
+    return isValid;
 }
 
 let isDetailsExpanded = true;
@@ -340,6 +347,28 @@ function closeVoucherModal() {
     }
 }
 
+(function injectScopedVoucherFont() {
+    if (document.getElementById('scoped-voucher-font-style')) return;
+
+    fetch('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap')
+        .then(res => res.text())
+        .then(cssText => {
+            // Đổi tên font-family 'Montserrat' thành 'InsideVoucherFont' để không ảnh hưởng toàn trang
+            const scopedCss = cssText.replace(/font-family:\s*['"]?Montserrat['"]?/gi, "font-family: 'InsideVoucherFont'");
+            const style = document.createElement('style');
+            style.id = 'scoped-voucher-font-style';
+            style.textContent = `
+                ${scopedCss}
+                .voucher-scoped-font,
+                .voucher-scoped-font * {
+                    font-family: 'InsideVoucherFont', sans-serif !important;
+                }
+            `;
+            document.head.appendChild(style);
+        })
+        .catch(err => console.error('Lỗi nạp font voucher:', err));
+})();
+
 function renderVoucherModalList() {
     const container = document.getElementById('voucher-list-container');
     if (!container) return;
@@ -412,7 +441,7 @@ function renderVoucherModalList() {
             : `event.stopPropagation(); navigator.clipboard.writeText('${v.code}'); if (typeof showCartToast === 'function') showCartToast('Đã sao chép mã ưu đãi ${v.code}');`;
 
         return `
-        <div class="group my-3.5 border ${wrapperClass} flex items-stretch overflow-hidden font-['Montserrat'] relative">
+        <div class="group my-3.5 border ${wrapperClass} flex items-stretch overflow-hidden voucher-scoped-font relative">
             
             <!-- CỘT TRÁI: NHÃN DỆT THỜI TRANG (GARMENT LABEL) -->
             <div class="w-24 sm:w-28 shrink-0 ${leftColClass} p-3 flex flex-col items-center justify-between text-center select-none relative">
@@ -592,7 +621,7 @@ function renderCheckoutSummary() {
 
         return `
             <div class="flex gap-3.5 items-center py-2.5 border-b border-slate-50 last:border-0">
-                <div class="w-16 h-16 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0 p-0">
+                <div class="w-20 sm:w-24 h-20 sm:h-24 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0 p-0">
                     <img src="${item.image}" class="w-full h-full object-cover">
                 </div>
                 <div class="flex-1 min-w-0 text-sm sm:text-base">
