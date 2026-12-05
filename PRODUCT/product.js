@@ -276,7 +276,7 @@ function renderProductContent(p, colorIdx) {
         const isSelected = currentSelectedSize === s.name;
         const isOutOfStock = s.outOfStock || s.stock === 0;
         const btnStyle = isOutOfStock ? (isSelected ? 'bg-slate-100 text-slate-400 border-slate-900 ring-2 ring-slate-900' : 'bg-slate-100 text-slate-300 border-slate-200') : (isSelected ? 'bg-slate-950 text-white border-slate-950' : 'bg-white text-slate-800 border-slate-200 hover:border-slate-900');
-        return `<button onclick="currentSelectedSize='${s.name}'; renderProductContent(currentProduct, ${colorIdx})" class="w-12 h-12 border text-sm font-black transition flex items-center justify-center ${btnStyle}">${s.name}</button>`;
+        return `<button onclick="currentSelectedSize='${s.name}'; renderProductContent(currentProduct, ${colorIdx})" class="w-10 h-10 border text-[14px] transition flex items-center justify-center ${btnStyle}">${s.name}</button>`;
     }).join('');
 
     // KHÔI PHỤC FULL NÚT MUA VÀ CHÍNH SÁCH
@@ -379,11 +379,11 @@ function renderProductContent(p, colorIdx) {
     if (container) {
         window.currentMobileImgIdx = 0;
         container.innerHTML = `
-        <div class="lg:col-span-8 flex flex-col space-y-6">${imagesHtml}</div>
+        <div class="lg:col-span-8 flex flex-col">${imagesHtml}</div>
         <div class="lg:col-span-4 flex flex-col space-y-6 sticky top-28 h-fit">
             <div>
-                <span class="text-sm font-black uppercase text-slate-400">${p.category || 'INSIDE+'}</span>
-                <h2 class="text-2xl font-black uppercase text-slate-900 mt-1 mb-3">${p.name}</h2>
+                <span class="inline-block bg-[#f1f2f4] text-[#3e4756] text-xs font-semibold uppercase tracking-widest px-3 py-1.5 mb-2.5">${p.category || 'INSIDE+'}</span>
+                <h2 class="text-2xl font-black uppercase text-slate-900 mb-3">${p.name}</h2>
                 <div class="flex items-center gap-2.5 flex-wrap">
                     <span class="text-2xl font-black text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                     ${hasDiscount ? `
@@ -400,16 +400,29 @@ function renderProductContent(p, colorIdx) {
                 <div class="flex gap-2 items-center">${colorsHtml}</div>
             </div>
             
-            <!-- KHU VỰC SIZE + NÚT HƯỚNG DẪN BÊN DƯỚI -->
+            <!-- KHU VỰC SIZE -->
             <div class="space-y-2.5">
                 <div class="flex items-center gap-2">
                     <span class="text-sm sm:text-base font-bold uppercase text-slate-700">KÍCH CỠ: <span class="font-black text-slate-900">${currentSelectedSize || ''}</span></span>
                     ${stockBadgeHtml}
                 </div>
                 <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
-                <div>
-                    <button onclick="openSizeModal()" class="text-sm sm:text-base font-bold text-blue-800 underline hover:text-blue-900 transition">Hướng dẫn chọn size</button>
-                </div>
+            </div>
+
+            <!-- THÔNG TIN, GIỚI THIỆU SẢN PHẨM & HƯỚNG DẪN CHỌN SIZE -->
+            <div class="border-t border-slate-200 pt-1">
+                <button onclick="openInfoDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                    <span>Thông tin sản phẩm</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+                </button>
+                <button onclick="openIntroDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                    <span>Giới thiệu sản phẩm</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+                </button>
+                <button onclick="openSizeModal()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                    <span>Hướng dẫn chọn size</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+                </button>
             </div>
 
             <!-- NỔI BẬT VOUCHER HIGHLIGHT (CHỈ XEM) -->
@@ -417,11 +430,6 @@ function renderProductContent(p, colorIdx) {
 
             <div class="space-y-3 pt-2">${actionBtnHtml}</div>
             ${policyHtml}
-            
-            <div class="border-t border-slate-200 mt-6 pt-2">
-                <button onclick="openInfoDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600"><span>Thông tin sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
-                <button onclick="openIntroDrawer()" class="w-full py-4 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600"><span>Giới thiệu sản phẩm</span><i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i></button>
-            </div>
         </div>`;
         if (window.lucide) lucide.createIcons({ root: container });
     }
@@ -563,7 +571,7 @@ function openInfoDrawer() {
     const contentEl = document.getElementById('info-drawer-content');
     if (contentEl) {
         contentEl.innerHTML = `
-        <div class="grid grid-cols-[70px_1fr] gap-x-4 gap-y-3 pb-4 border-b border-slate-100"><span class="font-bold">Mã SP</span><span>${p.id.toUpperCase()}</span><span class="font-bold">Chất liệu</span><span>${p.materialText || 'Premium Cotton'}</span></div>
+        <div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 pb-4 border-b border-slate-100"><span class="font-bold">Mã SP</span><span>${p.id.toUpperCase()}</span><span class="font-bold">Chất liệu</span><span>${p.materialText || 'Premium Cotton'}</span></div>
         <div class="pt-4 space-y-3"><h4 class="font-bold text-base">Mô tả sản phẩm</h4><p class="text-slate-600">${p.descriptionText || 'Sản phẩm INSIDE+ Concept.'}</p></div>
         <div class="pt-4 space-y-3"><h4 class="font-bold text-base">Hướng dẫn sử dụng</h4><ul class="space-y-2 text-slate-600 list-disc pl-4">${guides.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
     }
@@ -595,26 +603,43 @@ function closeIntroDrawer() {
 
 function openSizeModal(category) {
     const modal = document.getElementById('size-modal');
+    const overlay = document.getElementById('size-overlay');
+    const panel = document.getElementById('size-panel');
     const imgEl = document.getElementById('size-guide-img');
     if (!modal) return;
 
-    // Tự động chọn ảnh theo danh mục (hoặc lấy từ product hiện tại nếu có)
     if (imgEl) {
         const cat = String(category || (typeof currentProduct !== 'undefined' && currentProduct?.category) || 'inside').trim().toLowerCase();
 
         if (cat === 'sock') {
-            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933093/Sock-Size-Guide.png';      // Link ảnh bảng size Tất
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933093/Sock-Size-Guide.png';
         } else if (cat === 'tshirt' || cat === 't-shirt') {
-            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';    // Link ảnh bảng size Áo phông
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';
         } else {
-            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';    // Link ảnh bảng size Quần lót (ảnh bạn vừa tạo)
+            imgEl.src = 'https://res.cloudinary.com/puyb3jyd/image/upload/v1795933102/Inside-Size-Guide.png';
         }
     }
 
     modal.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons({ root: modal });
+    setTimeout(() => {
+        if (overlay) overlay.classList.remove('opacity-0');
+        if (panel) panel.classList.remove('translate-x-full');
+    }, 10);
 }
 
-function closeSizeModal() { document.getElementById('size-modal').classList.add('hidden'); }
+function closeSizeModal() {
+    const modal = document.getElementById('size-modal');
+    const overlay = document.getElementById('size-overlay');
+    const panel = document.getElementById('size-panel');
+    if (!modal) return;
+
+    if (overlay) overlay.classList.add('opacity-0');
+    if (panel) panel.classList.add('translate-x-full');
+    setTimeout(() => {
+        modal.classList.add('hidden');
+    }, 300);
+}
 
 function toggleChatMenu() {
     const group = document.getElementById('social-links-group');
@@ -1115,7 +1140,7 @@ document.addEventListener('touchend', function (e) {
     }
 
     if (deltaX > 60 && deltaX > deltaY) {
-        const drawers = ['quick-edit-drawer', 'voucher-drawer', 'cart-modal', 'info-drawer', 'intro-drawer', 'search-modal'];
+        const drawers = ['quick-edit-drawer', 'voucher-drawer', 'cart-modal', 'info-drawer', 'intro-drawer', 'size-modal', 'search-modal'];
         for (let id of drawers) {
             const el = document.getElementById(id);
             if (el && !el.classList.contains('hidden')) {
@@ -1124,6 +1149,7 @@ document.addEventListener('touchend', function (e) {
                 if (id === 'cart-modal' && typeof closeCartModal === 'function') closeCartModal();
                 if (id === 'info-drawer') closeInfoDrawer();
                 if (id === 'intro-drawer') closeIntroDrawer();
+                if (id === 'size-modal') closeSizeModal();
                 if (id === 'search-modal') closeSearchModal();
                 return;
             }
