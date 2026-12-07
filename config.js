@@ -855,46 +855,62 @@ function renderCartModalContent() {
             stockWarningHtml = `<p class="text-red-600 font-bold text-sm sm:text-base pt-1.5">* Vượt quá số lượng tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
         }
 
-        return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-start relative group w-full">
-            <img src="${item.image}" class="w-28 h-32 sm:w-48 sm:h-48 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
+        return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-stretch relative group w-full">
+            <!-- Ảnh sản phẩm -->
+            <img src="${item.image}" class="w-28 h-32 sm:w-40 sm:h-44 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
             
-            <div class="flex-1 min-w-0 pr-6 space-y-1.5">
-                <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">${categoryTag}</span>
-                <h4 class="font-bold text-sm sm:text-base uppercase text-slate-900 cursor-pointer hover:underline truncate leading-snug" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">${item.name}</h4>
-                <p class="text-sm sm:text-base text-slate-500 font-normal">${item.colorName} - ${codePrefix} &nbsp;|&nbsp; Size: ${item.size}</p>
+            <!-- Cột nội dung bên phải: dùng flex-col justify-between để tự động căn đáy ngang bằng ảnh -->
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
                 
-                ${hasDiscount ? `
-                <div class="flex items-baseline gap-2 pt-1">
-                    <span class="text-sm sm:text-base text-slate-400 line-through font-normal">${origPriceFormatted} đ</span>
-                    <span class="text-[11px] bg-slate-100 text-slate-600 font-bold px-1.5 py-0.5">-${discountPercent}%</span>
-                </div>
-                ` : ''}
+                <!-- PHẦN TRÊN: Tag danh mục + Nút 3 chấm + Tên + Màu/Size -->
+                <div>
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="inline-block bg-[#eeeeee] text-[#222222] text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-[2px]">
+                            ${categoryTag}
+                        </span>
 
-                <div class="flex items-center justify-between pt-3">
-                    <span class="text-base font-bold text-slate-900">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
-                    
-                    <div class="flex items-center border border-slate-200 text-sm sm:text-base">
-                        <button onclick="updateCartItemQty(${idx}, -1)" class="px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">-</button>
-                        <span class="px-3 py-1 text-slate-900 font-bold border-x border-slate-200 bg-white">${item.quantity}</span>
-                        <button onclick="updateCartItemQty(${idx}, 1)" class="px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">+</button>
+                        <!-- Nút tùy chọn 3 chấm nằm sát mép phải -->
+                        <div class="relative -mr-1">
+                            <button onclick="toggleItemMenu(${idx})" class="p-1 text-slate-400 hover:text-black focus:outline-none cursor-pointer">
+                                <i data-lucide="more-vertical" class="w-4 sm:w-5 h-4 sm:h-5"></i>
+                            </button>
+                            <div id="item-menu-${idx}" class="absolute right-0 top-7 w-48 bg-white border border-slate-200 shadow-xl hidden z-20 py-1 text-sm sm:text-base">
+                                <button onclick="openQuickEdit(${idx})" class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Sửa màu sắc, size
+                                </button>
+                                <button onclick="removeCartItem(${idx})" class="w-full text-left px-3 py-2 text-red-600 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa sản phẩm
+                                </button>
+                            </div>
+                        </div>
                     </div>
+
+                    <h4 class="font-bold text-sm sm:text-lg uppercase text-slate-900 cursor-pointer hover:underline truncate leading-snug" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">${item.name}</h4>
+                    <p class="text-xs sm:text-sm text-slate-500 font-normal mt-1">${item.colorName} - ${codePrefix} &nbsp;|&nbsp; Size: ${item.size}</p>
+                </div>
+                
+                <!-- PHẦN DƯỚI (CĂN ĐÁY VỚI ẢNH): Cụm giá bên trái + Nút - 1 + căn phải thẳng hàng nút 3 chấm -->
+                <div class="pt-3">
+                    <div class="flex items-end justify-between gap-2">
+                        <div>
+                            ${hasDiscount ? `
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-sm sm:text-base text-[#777777] line-through font-normal">${origPriceFormatted} đ</span>
+                                <span class="bg-[#eeeeee] text-[#666666] text-[11px] sm:text-xs font-semibold px-1.5 py-0.5 rounded-[2px]">-${discountPercent}%</span>
+                            </div>
+                            ` : ''}
+                            <span class="text-base sm:text-lg font-bold text-[#111111] block leading-none">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
+                        </div>
+                        
+                        <div class="flex items-center border border-slate-200 text-sm sm:text-base shrink-0">
+                            <button onclick="updateCartItemQty(${idx}, -1)" class="px-2 sm:px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">-</button>
+                            <span class="px-3 py-1 text-slate-900 font-bold bg-white">${item.quantity}</span>
+                            <button onclick="updateCartItemQty(${idx}, 1)" class="px-2 sm:px-3 py-1 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                    ${stockWarningHtml}
                 </div>
 
-                ${stockWarningHtml}
-            </div>
-            
-            <div class="absolute top-5 right-3">
-                <button onclick="toggleItemMenu(${idx})" class="p-1 text-slate-400 hover:text-black focus:outline-none cursor-pointer">
-                    <i data-lucide="more-vertical" class="w-4 h-4"></i>
-                </button>
-                <div id="item-menu-${idx}" class="absolute right-0 top-6 w-48 bg-white border border-slate-200 shadow-xl hidden z-20 py-1 text-sm sm:text-base">
-                    <button onclick="openQuickEdit(${idx})" class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Sửa màu sắc, size
-                    </button>
-                    <button onclick="removeCartItem(${idx})" class="w-full text-left px-3 py-2 text-red-600 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa sản phẩm
-                    </button>
-                </div>
             </div>
         </div>`;
     }).join('');

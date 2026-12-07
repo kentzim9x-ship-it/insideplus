@@ -232,8 +232,8 @@ function renderProductContent(p, colorIdx) {
         const isOutOfStock = selectedSizeObj.outOfStock || selectedSizeObj.stock === 0;
         maxStock = selectedSizeObj.stock !== undefined ? selectedSizeObj.stock : (isOutOfStock ? 0 : 50);
 
-        if (currentQuantity > maxStock && maxStock > 0) stockBadgeHtml = `<span class="text-red-600 font-bold text-[11px] bg-red-50 px-2 py-0.5 rounded-sm">Còn ${maxStock} SP</span>`;
-        else if (maxStock < 20 && maxStock > 0) stockBadgeHtml = `<span class="text-amber-600 font-bold text-[11px] bg-amber-50 px-2 py-0.5 rounded-sm">Sắp hết hàng</span>`;
+        if (currentQuantity > maxStock && maxStock > 0) stockBadgeHtml = `<span class="text-red-600 font-bold text-sm bg-red-50 px-2 py-0.5 rounded-sm">Còn ${maxStock} SP</span>`;
+        else if (maxStock < 20 && maxStock > 0) stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm bg-amber-50 px-2 py-0.5 rounded-sm">Sắp hết hàng</span>`;
     }
 
     const isSelectedSizeOutOfStock = selectedSizeObj ? (selectedSizeObj.outOfStock || selectedSizeObj.stock === 0) : false;
@@ -284,12 +284,12 @@ function renderProductContent(p, colorIdx) {
     const activeTiktokUrl = activeColor.tiktokUrl || "https://tiktok.com";
 
     const actionBtnHtml = showOutOfStockBtn ?
-        '<button disabled class="w-full bg-[#e2e8f0] text-[#64748b] py-4 px-6 font-bold text-sm sm:text-base uppercase tracking-widest pointer-events-none cursor-not-allowed text-center">HẾT HÀNG!</button>' :
+        '<button disabled class="w-full bg-[#e2e8f0] text-[#64748b] py-4 px-6 font-bold text-base sm:text-xl uppercase tracking-widest pointer-events-none cursor-not-allowed text-center">HẾT HÀNG!</button>' :
         `<div class="flex items-center gap-3">
             <div class="flex items-center border border-slate-300 bg-white px-3 py-2.5">
-                <button onclick="changeQty(-1)" class="px-2 text-sm font-bold text-slate-700 hover:text-black">-</button>
-                <span id="qty-input-val" class="px-3 text-sm font-bold text-slate-900">${currentQuantity}</span>
-                <button onclick="changeQty(1)" class="px-2 text-sm font-bold text-slate-700 hover:text-black">+</button>
+                <button onclick="changeQty(-1)" class="px-2 text-base sm:text-lg font-bold text-slate-700 hover:text-black">-</button>
+                <span id="qty-input-val" class="px-3 sm:px-4 text-lg sm:text-xl font-bold text-slate-900">${currentQuantity}</span>
+                <button onclick="changeQty(1)" class="px-2 text-base sm:text-lg font-bold text-slate-700 hover:text-black">+</button>
             </div>
             <button onclick="addToCart(${colorIdx})" class="flex-1 bg-slate-950 text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition text-center">Thêm vào giỏ hàng</button>
         </div>
@@ -300,15 +300,15 @@ function renderProductContent(p, colorIdx) {
 
     const policyHtml = `
     <div class="bg-slate-50 border border-slate-100 rounded-none p-4 my-6 space-y-3.5">
-        <div class="flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
+        <div class="flex items-center gap-3 text-sm sm:text-lg font-semibold text-slate-800">
             <i data-lucide="truck" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Miễn phí vận chuyển đơn từ 399.000 đ.</span>
         </div>
-        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
+        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-lg font-semibold text-slate-800">
             <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Miễn phí đổi trả trong 60 ngày</span>
         </div>
-        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800">
+        <div class="border-t border-slate-200/60 pt-3 flex items-center gap-3 text-sm sm:text-lg font-semibold text-slate-800">
             <i data-lucide="package-check" class="w-4 h-4 text-slate-700 shrink-0"></i>
             <span>Kiểm tra hàng trước khi thanh toán</span>
         </div>
@@ -383,12 +383,12 @@ function renderProductContent(p, colorIdx) {
         <div class="lg:col-span-4 flex flex-col space-y-6 sticky top-28 h-fit">
             <div>
                 <span class="inline-block bg-[#f1f2f4] text-[#3e4756] text-xs font-semibold uppercase tracking-widest px-3 py-1.5 mb-2.5">${p.category || 'INSIDE+'}</span>
-                <h2 class="text-2xl font-black uppercase text-slate-900 mb-3">${p.name}</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold uppercase text-slate-900 mb-3">${p.name}</h2>
                 <div class="flex items-center gap-2.5 flex-wrap">
                     <span class="text-2xl font-black text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                     ${hasDiscount ? `
-                        <span class="text-sm sm:text-base text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
-                        <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">
+                        <span class="text-base sm:text-xl text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
+                        <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-base px-1.5 py-0.5 rounded-xs">
                             -${discountPercent}%
                         </span>
                     ` : ''}
@@ -396,14 +396,14 @@ function renderProductContent(p, colorIdx) {
             </div>
             
             <div class="space-y-2" id="size-selection-container">
-                <span class="text-sm sm:text-base font-bold uppercase text-slate-700">MÀU: <span class="font-black">${(activeColor.name || '').toUpperCase()}</span></span>
+                <span class="text-base sm:text-lg font-bold uppercase text-slate-700">MÀU: <span class="font-black">${(activeColor.name || '').toUpperCase()}</span></span>
                 <div class="flex gap-2 items-center">${colorsHtml}</div>
             </div>
             
             <!-- KHU VỰC SIZE -->
             <div class="space-y-2.5">
                 <div class="flex items-center gap-2">
-                    <span class="text-sm sm:text-base font-bold uppercase text-slate-700">KÍCH CỠ: <span class="font-black text-slate-900">${currentSelectedSize || ''}</span></span>
+                    <span class="text-base sm:text-lg font-bold uppercase text-slate-700">KÍCH CỠ: <span class="font-black text-slate-900">${currentSelectedSize || ''}</span></span>
                     ${stockBadgeHtml}
                 </div>
                 <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
@@ -411,15 +411,15 @@ function renderProductContent(p, colorIdx) {
 
             <!-- THÔNG TIN, GIỚI THIỆU SẢN PHẨM & HƯỚNG DẪN CHỌN SIZE -->
             <div class="border-t border-slate-200 pt-1">
-                <button onclick="openInfoDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                <button onclick="openInfoDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base sm:text-lg text-slate-800 hover:text-slate-600 transition">
                     <span>Thông tin sản phẩm</span>
                     <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
                 </button>
-                <button onclick="openIntroDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                <button onclick="openIntroDrawer()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base sm:text-lg text-slate-800 hover:text-slate-600 transition">
                     <span>Giới thiệu sản phẩm</span>
                     <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
                 </button>
-                <button onclick="openSizeModal()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base font-bold text-slate-900 hover:text-slate-600 transition">
+                <button onclick="openSizeModal()" class="w-full py-3.5 flex items-center justify-between border-b border-slate-100 text-base sm:text-lg text-slate-800 hover:text-slate-600 transition">
                     <span>Hướng dẫn chọn size</span>
                     <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
                 </button>
@@ -525,12 +525,12 @@ function showAddedNotification(item) {
             <img src="${item.image}" loading="lazy" class="w-14 h-16 object-cover bg-slate-100">
             <div>
                 <h4 class="font-bold text-sm sm:text-base uppercase text-slate-900 line-clamp-1">${item.name}</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">${item.colorName} | S: ${item.size} | SL: ${item.quantity}</p>
+                <p class="text-[13px] text-slate-500 mt-0.5">${item.colorName} | S: ${item.size} | SL: ${item.quantity}</p>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-            <button onclick="document.getElementById('added-toast-popup').remove(); if(typeof updateCartBadge==='function') updateCartBadge();" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 font-bold text-[11px] uppercase tracking-wider hover:border-slate-900 transition">Đóng</button>
-            <button onclick="document.getElementById('added-toast-popup').remove(); if(typeof updateCartBadge==='function') updateCartBadge(); openCartModal();" class="w-full bg-slate-900 text-white py-2.5 font-bold text-[11px] uppercase tracking-wider hover:bg-slate-800 transition">Xem giỏ hàng</button>
+            <button onclick="document.getElementById('added-toast-popup').remove(); if(typeof updateCartBadge==='function') updateCartBadge();" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 font-bold text-[13px] uppercase tracking-wider hover:border-slate-900 transition">Đóng</button>
+            <button onclick="document.getElementById('added-toast-popup').remove(); if(typeof updateCartBadge==='function') updateCartBadge(); openCartModal();" class="w-full bg-slate-900 text-white py-2.5 font-bold text-[13px] uppercase tracking-wider hover:bg-slate-800 transition">Xem giỏ hàng</button>
         </div>
     `;
     document.body.appendChild(toast);
@@ -731,7 +731,7 @@ function renderRecentViewedSlider(currentProductId) {
             const isColorOutOfStock = checkColorOutOfStock(c);
             const strikeClass = isColorOutOfStock ? 'color-out-of-stock' : '';
 
-            return `<button onclick="event.stopPropagation(); changeRecentThumbColor('${p.id}', ${cIdx})" class="w-5 h-5 relative rounded-full border border-slate-300 transition-all ${strikeClass}" style="background-color: ${c.hex};" title="${c.name}"></button>`;
+            return `<button onclick="event.stopPropagation(); changeRecentThumbColor('${p.id}', ${cIdx})" class="w-5 sm:w-6 h-5 sm:h-6 relative rounded-full border border-slate-300 transition-all ${strikeClass}" style="background-color: ${c.hex};" title="${c.name}"></button>`;
         }).join('');
 
         return `<div class="flex-none w-[calc(50%-12px)] lg:w-[calc(25%-18px)] group cursor-pointer" onclick="navigateToProduct('${p.id}', '${p.category || 'sock'}', 0)">
@@ -744,13 +744,13 @@ function renderRecentViewedSlider(currentProductId) {
             
             <div class="flex items-center gap-2 mb-2 flex-wrap">${colorsDots}</div>
             
-            <h4 class="font-bold text-slate-900 text-sm sm:text-base uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-lg uppercase tracking-tight line-clamp-1 mb-1">${p.name}</h4>
             
             <div class="flex items-center gap-2">
-                <span class="text-sm sm:text-base font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
+                <span class="text-sm sm:text-lg font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                 ${hasDiscount ? `
                     <span class="text-[11px] text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
-                    <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] px-1.5 py-0.5 rounded-xs">-${discountPercent}%</span>
+                    <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-sm px-1.5 py-0.5 rounded-xs">-${discountPercent}%</span>
                 ` : ''}
             </div>
         </div>`;
@@ -946,7 +946,7 @@ async function handleSearchInput(query) {
     );
 
     if (matches.length === 0) {
-        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-base text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
+        container.innerHTML = '<p class="col-span-full text-center text-sm sm:text-lg text-slate-400 font-bold uppercase tracking-wider py-8">Không tìm thấy sản phẩm nào.</p>';
         return;
     }
 

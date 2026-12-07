@@ -295,13 +295,12 @@
                 </div>
             </div>
 
-            <!-- DESKTOP CONTROLS -->
             <div class="hidden md:flex items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-10">
                 <div class="flex items-center gap-6">
                     <div class="relative">
                         <button onclick="toggleSortDropdown('desktop')"
                             class="px-4 py-2.5 border border-slate-200 text-base font-bold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
-                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Sắp xếp
+                            <i data-lucide="list-sort-descending" class="w-4 h-4"></i> Sắp xếp
                         </button>
                         <div id="sort-dropdown-desktop"
                             class="absolute left-0 mt-2 w-56 bg-white border border-slate-200 shadow-xl hidden z-30 py-2">
@@ -321,23 +320,21 @@
                 <div>
                     <button onclick="openFilterDrawer()"
                         class="px-4 py-2.5 border border-slate-200 text-base font-bold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Lọc sản phẩm
+                        <i data-lucide="list-filter" class="w-4 h-4"></i> Lọc sản phẩm
                     </button>
                 </div>
             </div>
 
-            <!-- MOBILE CONTROLS -->
             <div class="md:hidden flex flex-col items-center justify-center gap-4 border-b border-slate-200 pb-6 mb-8">
                 <div class="grid grid-cols-2 gap-3 w-full max-w-md">
                     <button onclick="openFilterDrawer()"
                         class="w-full py-3 border border-slate-300 text-base font-bold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Lọc sản phẩm
+                        <i data-lucide="list-filter" class="w-4 h-4"></i> Lọc sản phẩm
                     </button>
-
                     <div class="relative w-full">
                         <button onclick="toggleSortDropdown('mobile')"
                             class="w-full py-3 border border-slate-300 text-base font-bold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
-                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Sắp xếp
+                            <i data-lucide="list-sort-descending" class="w-4 h-4"></i> Sắp xếp
                         </button>
                         <div id="sort-dropdown-mobile"
                             class="absolute right-0 mt-2 w-full bg-white border border-slate-200 shadow-xl hidden z-30 py-2">
@@ -353,7 +350,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="text-center">
                     <span class="catalog-count-text text-base font-bold text-slate-900">0 Sản phẩm</span>
                 </div>
