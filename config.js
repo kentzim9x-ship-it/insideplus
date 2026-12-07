@@ -1645,7 +1645,7 @@ function updateQuickAddModalDOM() {
             stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
             isBtnDisabled = true;
         } else if (maxStock < 20) {
-            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng (Còn ${maxStock})</span>`;
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng</span>`;
             isBtnDisabled = false;
         } else {
             stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
@@ -1782,7 +1782,7 @@ function renderQuickAddToCartModalContent() {
             stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
             isBtnDisabled = true;
         } else if (maxStock < 20) {
-            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng (Còn ${maxStock})</span>`;
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng</span>`;
             isBtnDisabled = false;
         } else {
             stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
