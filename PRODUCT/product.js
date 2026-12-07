@@ -232,8 +232,19 @@ function renderProductContent(p, colorIdx) {
         const isOutOfStock = selectedSizeObj.outOfStock || selectedSizeObj.stock === 0;
         maxStock = selectedSizeObj.stock !== undefined ? selectedSizeObj.stock : (isOutOfStock ? 0 : 50);
 
-        if (currentQuantity > maxStock && maxStock > 0) stockBadgeHtml = `<span class="text-red-600 font-bold text-sm bg-red-50 px-2 py-0.5 rounded-sm">Còn ${maxStock} SP</span>`;
-        else if (maxStock < 20 && maxStock > 0) stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm bg-amber-50 px-2 py-0.5 rounded-sm">Sắp hết hàng</span>`;
+        if (isOutOfStock || maxStock === 0) {
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Hết hàng</span>`;
+            isBtnDisabled = true;
+        } else if (quickAddToCartQty > maxStock) {
+            stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
+            isBtnDisabled = true;
+        } else if (maxStock < 20) {
+            stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng</span>`;
+            isBtnDisabled = false;
+        } else {
+            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
+            isBtnDisabled = false;
+        }
     }
 
     const isSelectedSizeOutOfStock = selectedSizeObj ? (selectedSizeObj.outOfStock || selectedSizeObj.stock === 0) : false;
@@ -287,9 +298,9 @@ function renderProductContent(p, colorIdx) {
         '<button disabled class="w-full bg-[#e2e8f0] text-[#64748b] py-4 px-6 font-bold text-base sm:text-xl uppercase tracking-widest pointer-events-none cursor-not-allowed text-center">HẾT HÀNG!</button>' :
         `<div class="flex items-center gap-3">
             <div class="flex items-center border border-slate-300 bg-white px-3 py-2.5">
-                <button onclick="changeQty(-1)" class="px-2 text-base sm:text-lg font-bold text-slate-700 hover:text-black">-</button>
-                <span id="qty-input-val" class="px-3 sm:px-4 text-lg sm:text-xl font-bold text-slate-900">${currentQuantity}</span>
-                <button onclick="changeQty(1)" class="px-2 text-base sm:text-lg font-bold text-slate-700 hover:text-black">+</button>
+                <button onclick="changeQty(-1)" class="px-2 text-base sm:text-xl font-bold text-slate-700 hover:text-black">-</button>
+                <span id="qty-input-val" class="px-3 sm:px-4 text-xl sm:text-2xl font-bold text-slate-900">${currentQuantity}</span>
+                <button onclick="changeQty(1)" class="px-2 text-base sm:text-xl font-bold text-slate-700 hover:text-black">+</button>
             </div>
             <button onclick="addToCart(${colorIdx})" class="flex-1 bg-slate-950 text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition text-center">Thêm vào giỏ hàng</button>
         </div>
