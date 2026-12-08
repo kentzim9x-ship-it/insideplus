@@ -734,11 +734,11 @@ function renderProductCardHTML(p, cIdxActive = 0) {
     }).join('')}
         </div>
 
-        <h3 class="font-bold text-slate-900 text-sm sm:text-xl uppercase tracking-tight mb-1.5">${p.name}</h3>
+        <h3 class="font-medium text-slate-900 text-sm sm:text-lg tracking-tight mb-1.5">${p.name}</h3>
 
         <!-- HIỂN THỊ GIÁ VÀ % NẰM CÙNG HÀNG THẲNG HÀNG -->
         <div class="flex items-center gap-2">
-            <span class="text-sm sm:text-lg font-bold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
+            <span class="text-sm sm:text-lg text-slate-900 font-normal">${p.price.toLocaleString('vi-VN')}đ</span>
             ${hasDiscount ? `
                 <span class="text-xs sm:text-base text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
                 <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] sm:text-[13px] px-1.5 py-0.5 rounded-xs">

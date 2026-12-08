@@ -1,21 +1,59 @@
-@font-face {
-    font-family: 'Montserrat';
-    src: url('../FONTS/Montserrat-Medium.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: block;
+:root {
+    --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    font-family: var(--font-primary);
 }
 
 html,
-body,
-*,
-::before,
-::after,
-input,
-button,
-select,
-textarea {
-    font-family: 'Montserrat', sans-serif !important;
+body {
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 1. Tiêu đề lớn (Tên danh mục, tên sản phẩm chính) */
+h1,
+h2,
+.heading-title {
+    font-weight: 600;
+    /* SemiBold giúp chữ đầm chắc nhưng không bị thô */
+    letter-spacing: -0.02em;
+    /* Thu hẹp nhẹ khoảng cách giữa các chữ lớn */
+    line-height: 1.25;
+}
+
+/* 2. Thanh điều hướng (Menu), Nút bấm, Nhãn viết hoa (Thế mạnh của Manrope) */
+.nav-link,
+.btn-uppercase,
+.uppercase-label {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    /* Với Manrope, dùng 600 cho chữ in hoa cỡ nhỏ sẽ sắc nét hơn 500 */
+    letter-spacing: 0.08em;
+    /* Giãn chữ rộng tạo cảm giác luxury/editorial */
+}
+
+/* 3. Văn bản nội dung, mô tả sản phẩm */
+p,
+.body-text,
+.product-title {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+
+/* 4. Giá tiền & Số liệu (Manrope có bộ số rất đẹp và thẳng hàng) */
+.price,
+.number-tabular {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
 }
 
 /* --- PROMO MARQUEE BAR --- */

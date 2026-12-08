@@ -13,9 +13,12 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- QRCode JS Generator CDN (Dùng để tạo QR Code tự động) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Tối ưu tốc độ tải font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+
+    <!-- Nhúng font Manrope với các độ đậm từ mảnh (300) đến đậm (700) -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Custom CSS -->
@@ -32,7 +35,7 @@
 
                 <!-- Bên trái: Logo INSIDE+ đồng bộ font & kích thước với 404.html -->
                 <a href="../index.html"
-                    class="inline-flex items-center font-black text-2xl md:text-3xl tracking-tighter uppercase group">
+                    class="inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
                     <span class="text-slate-900">INSIDE</span>
                     <span
                         class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
@@ -40,7 +43,7 @@
 
                 <!-- Bên phải: Trạng thái đặt hàng thành công -->
                 <div
-                    class="flex items-center gap-1.5 text-xs sm:text-xl font-semibold uppercase tracking-wider text-emerald-600">
+                    class="flex items-center gap-1.5 text-xs sm:text-lg font-semibold uppercase tracking-wider text-emerald-600">
                     <i data-lucide="circle-check-big" class="w-6 h-6 text-emerald-600 shrink-0"></i>
                     <span class="hidden sm:inline">Đã đặt hàng thành công</span>
                 </div>
