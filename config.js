@@ -796,7 +796,7 @@ function renderCartModalContent() {
                     <span class="absolute top-0 right-0 bg-[#222222] text-white text-base font-bold w-7 h-7 rounded-full flex items-center justify-center">0</span>
                 </div>
                 <h3 class="text-xl font-medium text-slate-900 mb-1">Giỏ hàng trống</h3>
-                <p class="text-sm sm:text-xl text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
+                <p class="text-sm sm:text-lg text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
             </div>
         `;
 
