@@ -9,13 +9,12 @@
         href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-        <!-- Tối ưu tốc độ tải font -->
+    <!-- Tối ưu tốc độ tải font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Nhúng font Manrope với các độ đậm từ mảnh (300) đến đậm (700) -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <!-- Nhúng font Inter (bao gồm các trọng số từ mảnh đến đậm) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="tshirt.css">
 </head>
@@ -476,8 +475,8 @@
 
                     <!-- Khối Gợi ý từ khóa -->
                     <div id="search-suggestions-section" class="space-y-3">
-                        <h4 class="text-sm font-bold text-slate-900">Gợi ý</h4>
-                        <div class="flex flex-wrap gap-2">
+                        <h4 class="text-sm sm:text-xl font-semibold text-slate-900">Gợi ý</h4>
+                        <div class="flex flex-wrap gap-2 text-xl">
                             <button type="button" onclick="fillSearch('Boxer')" class="btn-search-tag">Boxer</button>
                             <button type="button" onclick="fillSearch('Brief')" class="btn-search-tag">Brief</button>
                             <button type="button" onclick="fillSearch('Bamboo')" class="btn-search-tag">Bamboo</button>
@@ -490,7 +489,7 @@
                     <div>
                         <div id="search-results-header"
                             class="hidden flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80">
-                            <h4 id="search-results-title" class="text-sm font-bold text-slate-900">
+                            <h4 id="search-results-title" class="text-sm sm:text-xl font-semibold text-slate-900">
                                 Kết quả tìm kiếm
                             </h4>
                         </div>

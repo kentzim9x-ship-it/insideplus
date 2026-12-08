@@ -378,7 +378,7 @@ function renderDynamicFilterOptions() {
             const displayLabel = (matchedCat && matchedCat.styleValue) ? matchedCat.styleValue : style;
 
             return `
-            <label class="flex items-center text-sm sm:text-base font-bold text-slate-700 cursor-pointer">
+            <label class="flex items-center text-sm sm:text-base font-semibold text-slate-700 cursor-pointer">
                 <input type="checkbox" onchange="onFilterChange()" name="filter-style" value="${style}" class="mr-2">
                 ${displayLabel}
             </label>
@@ -400,7 +400,7 @@ function renderDynamicFilterOptions() {
     if (sortedSizes.length > 0) {
         sizeContainer.innerHTML = sortedSizes.map(size => `
             <button onclick="toggleSizeSelect(this)" data-val="${size}"
-                class="filter-size-btn border border-slate-300 py-2 text-center text-sm sm:text-base font-bold hover:border-slate-900 transition">
+                class="filter-size-btn border border-slate-300 py-2 text-center text-sm font-semibold hover:border-slate-900 transition">
                 ${size}
             </button>
         `).join('');
@@ -411,7 +411,7 @@ function renderDynamicFilterOptions() {
     if (uniqueColorsMap.size > 0) {
         colorContainer.innerHTML = Array.from(uniqueColorsMap.entries()).map(([hex, name]) => `
             <button onclick="toggleColorSelect(this)" data-val="${hex}"
-                class="filter-color-btn w-7 h-7 rounded-full border-2 border-slate-300 transition"
+                class="filter-color-btn w-8 h-8 rounded-full border-2 border-slate-300 transition"
                 style="background-color: ${hex};" title="${name}">
             </button>
         `).join('');

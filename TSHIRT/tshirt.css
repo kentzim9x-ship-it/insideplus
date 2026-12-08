@@ -1,5 +1,5 @@
 :root {
-    --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -11,45 +11,48 @@
 html,
 body {
     font-family: var(--font-primary);
+    /* Mở khóa các tính năng hiển thị sắc nét đặc trưng của Inter */
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-/* 1. Tiêu đề lớn (Tên danh mục, tên sản phẩm chính) */
+/* 1. Tiêu đề lớn (Ví dụ: "Tất cả sản phẩm ONOFF") */
 h1,
 h2,
 .heading-title {
     font-weight: 600;
-    /* SemiBold giúp chữ đầm chắc nhưng không bị thô */
-    letter-spacing: -0.02em;
-    /* Thu hẹp nhẹ khoảng cách giữa các chữ lớn */
-    line-height: 1.25;
+    /* SemiBold */
+    letter-spacing: -0.025em;
+    /* Thu hẹp khoảng cách chữ một chút để tạo khối chắc chắn */
+    line-height: 1.2;
 }
 
-/* 2. Thanh điều hướng (Menu), Nút bấm, Nhãn viết hoa (Thế mạnh của Manrope) */
+/* 2. Thanh điều hướng (Menu), Nút bấm, Nhãn viết hoa (Ví dụ: "TÌM KIẾM", "GIỎ HÀNG") */
 .nav-link,
 .btn-uppercase,
 .uppercase-label {
     text-transform: uppercase;
     font-size: 12px;
-    font-weight: 600;
-    /* Với Manrope, dùng 600 cho chữ in hoa cỡ nhỏ sẽ sắc nét hơn 500 */
-    letter-spacing: 0.08em;
-    /* Giãn chữ rộng tạo cảm giác luxury/editorial */
+    font-weight: 500;
+    /* Medium */
+    letter-spacing: 0.06em;
+    /* Giãn chữ vừa phải, không quá thưa */
 }
 
-/* 3. Văn bản nội dung, mô tả sản phẩm */
+/* 3. Văn bản nội dung, tên sản phẩm dưới ảnh (Ví dụ: "Tất cả", "Nam", "Nữ") */
 p,
 .body-text,
 .product-title {
     font-weight: 400;
+    /* Regular */
     font-size: 14px;
-    line-height: 1.6;
-    letter-spacing: 0;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
 }
 
-/* 4. Giá tiền & Số liệu (Manrope có bộ số rất đẹp và thẳng hàng) */
+/* 4. Giá tiền & Số lượng (Ví dụ: "118 Sản phẩm") */
 .price,
 .number-tabular {
     font-variant-numeric: tabular-nums;
