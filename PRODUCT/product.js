@@ -299,7 +299,7 @@ function renderProductContent(p, colorIdx) {
         `<div class="flex items-center gap-3">
             <div class="flex items-center border border-slate-300 bg-white px-3 py-2.5">
                 <button onclick="changeQty(-1)" class="px-2 text-base sm:text-xl font-medium text-slate-700 hover:text-black">-</button>
-                <span id="qty-input-val" class="px-3 sm:px-4 text-lg sm:text-xl font-medium text-slate-900">${currentQuantity}</span>
+                <span id="qty-input-val" class="px-3 sm:px-4 text-base sm:text-xl font-medium text-slate-900">${currentQuantity}</span>
                 <button onclick="changeQty(1)" class="px-2 text-base sm:text-xl font-medium text-slate-700 hover:text-black">+</button>
             </div>
             <button onclick="addToCart(${colorIdx})" class="flex-1 bg-slate-950 text-white py-3.5 px-6 font-bold text-sm sm:text-base uppercase tracking-widest hover:bg-slate-800 transition text-center">Thêm vào giỏ hàng</button>
@@ -407,7 +407,7 @@ function renderProductContent(p, colorIdx) {
             </div>
             
             <div class="space-y-2" id="size-selection-container">
-                <span class="text-base sm:text-lg font-medium text-slate-700">Màu: <span class="text-slate-900 font-semibold">${(activeColor.name || '').toUpperCase()}</span></span>
+                <span class="text-base sm:text-lg font-medium text-slate-700">Màu: <span class="font-semibold">${(activeColor.name || '').toUpperCase()}</span></span>
                 <div class="flex gap-2 items-center">${colorsHtml}</div>
             </div>
             
@@ -737,25 +737,30 @@ function renderRecentViewedSlider(currentProductId) {
         const img2 = (p.images && p.images[1]) || img1;
         const hasDiscount = p.originalPrice && p.originalPrice > p.price;
         const discountPercent = hasDiscount ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
+        const productCat = p.category || 'inside';
 
         const colorsDots = (p.colors || []).map((c, cIdx) => {
             const isColorOutOfStock = checkColorOutOfStock(c);
             const strikeClass = isColorOutOfStock ? 'color-out-of-stock' : '';
+            const activeStyle = cIdx === 0 ? 'ring-2 ring-slate-900 ring-offset-2' : '';
 
-            return `<button onclick="event.stopPropagation(); changeRecentThumbColor('${p.id}', ${cIdx})" class="w-5 sm:w-6 h-5 sm:h-6 relative rounded-full border border-slate-300 transition-all ${strikeClass}" style="background-color: ${c.hex};" title="${c.name}"></button>`;
+            return `<button onclick="event.stopPropagation(); changeRecentThumbColor('${p.id}', ${cIdx})" 
+                data-color-idx="${cIdx}"
+                class="recent-color-btn-${p.id} w-5 sm:w-6 h-5 sm:h-6 relative rounded-full border border-slate-300 transition-all ${activeStyle} ${strikeClass}" 
+                style="background-color: ${c.hex};" title="${c.name}"></button>`;
         }).join('');
 
-        return `<div class="flex-none w-[calc(50%-12px)] lg:w-[calc(25%-18px)] group cursor-pointer" onclick="navigateToProduct('${p.id}', '${p.category || 'sock'}', 0)">
+        return `<div id="recent-card-${p.id}" data-selected-color="0" class="flex-none w-[calc(50%-12px)] lg:w-[calc(25%-18px)] group cursor-pointer" onclick="navigateToProduct('${p.id}', '${productCat}', Number(this.getAttribute('data-selected-color') || 0))">
             <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden mb-3">
                 <img id="recent-thumb-${p.id}" src="${img1}" loading="lazy" data-img1="${img1}" data-img2="${img2}" 
                 onmouseenter="this.src=this.getAttribute('data-img2'); this.classList.add('scale-105');" 
                 onmouseleave="this.src=this.getAttribute('data-img1'); this.classList.remove('scale-105');" 
-                class="w-full h-full object-cover transition-transform duration-500 ease-out">
+                class="w-full h-full object-cover transition-transform duration-500 ease-out transform">
             </div>
             
-            <div class="flex items-center gap-2 mb-2 flex-wrap">${colorsDots}</div>
+            <div class="flex items-center gap-2 px-1.5 py-1 mb-1 flex-wrap" onclick="event.stopPropagation()">${colorsDots}</div>
             
-            <h4 class="font-medium text-slate-900 text-sm sm:text-lg tracking-tight line-clamp-1 mb-1">${p.name}</h4>
+            <h4 class="font-medium text-slate-900 text-sm sm:text-lg tracking-tight mb-1.5">${p.name}</h4>
             
             <div class="flex items-center gap-2">
                 <span class="text-sm sm:text-lg text-slate-900 font-normal">${p.price.toLocaleString('vi-VN')}đ</span>
@@ -768,6 +773,34 @@ function renderRecentViewedSlider(currentProductId) {
     }).join('');
 
     setTimeout(updateRecentSliderArrows, 50);
+}
+
+function changeRecentThumbColor(id, colorIdx) {
+    const viewed = JSON.parse(localStorage.getItem('viewed_products') || '[]');
+    const p = viewed.find(item => item.id === id) || originalProducts.find(item => item.id === id);
+    if (!p || !p.colors || !p.colors[colorIdx]) return;
+
+    const targetColor = p.colors[colorIdx];
+    const imgEl = document.getElementById('recent-thumb-' + id);
+    if (imgEl) {
+        const newImg1 = targetColor.images[0] || '';
+        const newImg2 = targetColor.images[1] || newImg1;
+        imgEl.src = newImg1;
+        imgEl.setAttribute('data-img1', newImg1);
+        imgEl.setAttribute('data-img2', newImg2);
+    }
+
+    const cardEl = document.getElementById('recent-card-' + id);
+    if (cardEl) cardEl.setAttribute('data-selected-color', colorIdx);
+
+    document.querySelectorAll(`.recent-color-btn-${id}`).forEach(btn => {
+        const btnIdx = parseInt(btn.getAttribute('data-color-idx'), 10);
+        if (btnIdx === colorIdx) {
+            btn.classList.add('ring-2', 'ring-slate-900', 'ring-offset-2');
+        } else {
+            btn.classList.remove('ring-2', 'ring-slate-900', 'ring-offset-2');
+        }
+    });
 }
 
 function scrollRecentSlider(direction) {

@@ -63,7 +63,7 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="max-w-5xl mx-auto px-4 py-8 sm:py-10 flex-1 w-full">
+    <main class="max-w-6xl mx-auto px-4 py-8 sm:py-10 flex-1 w-full">
         <form id="checkout-form" onsubmit="handlePlaceOrder(event)"
             class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -85,7 +85,9 @@
                             <label
                                 class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Họ
                                 và tên <span class="text-red-500">*</span></label>
-                            <input type="text" id="fullname" oninput="validateShippingForm()" placeholder="Nhập họ tên"
+                            <input type="text" id="fullname" oninput="formatFullnameInput(this); validateShippingForm()"
+                                onblur="this.value = capitalizeWords(this.value.trim()); saveCheckoutSession(); validateShippingForm();"
+                                placeholder="Nhập họ tên"
                                 class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
 
@@ -95,6 +97,7 @@
                                 điện thoại <span class="text-red-500">*</span></label>
                             <input type="tel" id="phone"
                                 oninput="this.value = this.value.replace(/[^0-9+]/g, ''); validateShippingForm();"
+                                onblur="this.value = this.value.trim(); saveCheckoutSession(); validateShippingForm();"
                                 placeholder="Nhập số điện thoại" maxlength="15"
                                 class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
@@ -106,6 +109,7 @@
                                 <!-- <span class="text-slate-400 font-normal normal-case">(Không bắt buộc)</span> -->
                             </label>
                             <input type="email" id="email" oninput="validateShippingForm()"
+                                onblur="this.value = this.value.trim(); saveCheckoutSession(); validateShippingForm();"
                                 placeholder="VD: email@example.com"
                                 class="w-full border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-slate-800 rounded-none">
                         </div>
@@ -137,6 +141,7 @@
                                 class="block text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-800 mb-1.5">Địa
                                 chỉ cụ thể <span class="text-red-500">*</span></label>
                             <input type="text" id="address" oninput="validateShippingForm()"
+                                onblur="this.value = this.value.trim(); saveCheckoutSession(); validateShippingForm();"
                                 placeholder="Tòa nhà, số nhà, tên đường"
                                 class="w-full px-4 py-3 border border-slate-200 text-sm sm:text-base font-normal focus:outline-none focus:border-slate-800 placeholder:text-slate-300">
                         </div>
@@ -265,17 +270,17 @@
 
                     <div class="border-t border-slate-200 pt-4 flex justify-between items-baseline">
                         <div>
-                            <span class="font-bold text-base sm:text-lg uppercase text-slate-900 tracking-wider">TỔNG
+                            <span class="font-bold text-base sm:text-xl uppercase text-slate-900 tracking-wider">TỔNG
                                 TIỀN</span>
                             <span class="block text-[12px] text-slate-400 font-normal">(Đã bao gồm thuế VAT)</span>
                         </div>
-                        <span id="summary-final-total" class="font-bold text-lg sm:text-lg text-slate-900">0 đ</span>
+                        <span id="summary-final-total" class="font-bold text-lg sm:text-xl text-slate-900">0 đ</span>
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit" id="btn-submit-order" disabled
-                        class="w-full py-4 bg-[#b0b0b0] text-white font-bold text-lg text-slate-900 tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
+                        class="w-full py-4 bg-[#b0b0b0] text-white font-bold text-xl text-slate-900 tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
                         Thanh toán
                     </button>
                 </div>
@@ -321,7 +326,7 @@
 
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white shrink-0">
                 <button type="button" onclick="closeVoucherModal()"
-                    class="w-full py-4 bg-[#030712] text-white font-bold text-md sm:text-lg uppercase tracking-widest hover:bg-black transition cursor-pointer">
+                    class="w-full py-4 bg-[#030712] text-white font-bold text-md sm:text-xl uppercase tracking-widest hover:bg-black transition cursor-pointer">
                     ÁP DỤNG
                 </button>
             </div>

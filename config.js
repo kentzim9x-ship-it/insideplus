@@ -522,22 +522,6 @@ function formatColorCode(colorIdx, category) {
     return prefix + String(num).padStart(2, '0');
 }
 
-function getCategoryPageUrl(category) {
-    const cat = (category || 'inside').toLowerCase();
-    const isInSubFolder = window.location.pathname.includes('/INSIDE/') ||
-        window.location.pathname.includes('/SOCK/') ||
-        window.location.pathname.includes('/TSHIRT/') ||
-        window.location.pathname.includes('/inside/') ||
-        window.location.pathname.includes('/sock/') ||
-        window.location.pathname.includes('/tshirt/');
-
-    const prefix = isInSubFolder ? '../' : '';
-
-    if (cat === 'sock') return prefix + 'SOCK/sock.html';
-    if (cat === 'tshirt') return prefix + 'TSHIRT/tshirt.html';
-    return prefix + 'INSIDE/inside.html';
-}
-
 function formatCategoryTag(category, productId) {
     let cat = String(category || '').trim().toUpperCase();
 
@@ -795,8 +779,8 @@ function renderCartModalContent() {
                     </svg>
                     <span class="absolute top-0 right-0 bg-[#222222] text-white text-base font-bold w-7 h-7 rounded-full flex items-center justify-center">0</span>
                 </div>
-                <h3 class="text-xl font-medium text-slate-900 mb-1">Giỏ hàng trống</h3>
-                <p class="text-sm sm:text-lg text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Giỏ hàng trống</h3>
+                <p class="text-sm sm:text-xl text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
             </div>
         `;
 
@@ -805,10 +789,10 @@ function renderCartModalContent() {
 
         if (cartFooter) {
             cartFooter.innerHTML = `
-               <div class="p-4 sm:p-5 border-t border-slate-100 bg-white">
-                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest hover:bg-black transition cursor-pointer text-center block">
-                Bắt đầu mua sắm
-            </button>
+                <div class="p-4 sm:p-6 border-t border-slate-100 bg-white">
+                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-xl uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
+                        Bắt đầu mua sắm
+                    </button>
                    <!-- <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
                         Khi cần trợ giúp vui lòng gọi <a href="tel:18001100" class="font-bold text-slate-900 underline">1800 1100</a> (Miễn phí) 
                     </p> -->
@@ -950,12 +934,12 @@ function renderCartModalContent() {
         if (activeShippingVoucher) {
             freeShipBanner.className = "py-3.5 px-4 bg-[#dce3f6] text-[#2c3e6b] text-center w-full transition-all duration-200 cursor-pointer";
             freeShipBanner.onclick = () => openVoucherDrawer();
-            freeShipText.innerHTML = `<div class="text-xs sm:text-base font-normal tracking-wide">Đã tự động áp dụng mã <span class="font-bold uppercase">${activeShippingVoucher.code}</span> (${activeShippingVoucher.title})</div>`;
+            freeShipText.innerHTML = `<div class="text-xs sm:text-lg font-medium tracking-wide">Đã tự động áp dụng mã <span class="font-medium uppercase">${activeShippingVoucher.code}</span> (${activeShippingVoucher.title})</div>`;
         } else if (nextShipVoucher) {
             const needed = nextShipVoucher.minOrder - currentPriceTotal;
             freeShipBanner.className = "py-3.5 px-4 bg-slate-100 text-slate-700 text-center w-full transition-all duration-200";
             freeShipBanner.onclick = null;
-            freeShipText.innerHTML = `<div class="text-xs sm:text-base font-normal">Mua thêm <span class="font-bold text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để nhận <span class="text-blue-600 font-bold uppercase">MÃ VẬN CHUYỂN ${nextShipVoucher.title}</span></div>`;
+            freeShipText.innerHTML = `<div class="text-xs sm:text-lg font-medium">Mua thêm <span class="font-medium text-slate-900">${needed.toLocaleString('vi-VN')} đ</span> để nhận <span class="text-blue-600 font-medium">Mã Vận Chuyển ${nextShipVoucher.title}</span></div>`;
         }
     } else if (freeShipBanner) {
         freeShipBanner.classList.add('hidden');
@@ -972,7 +956,7 @@ function renderCartModalContent() {
         let expandedHtml = '';
         if (isSubtotalExpanded) {
             expandedHtml = `
-                <div class="space-y-2 pt-2 border-t border-slate-100 text-xs sm:text-sm">
+                <div class="space-y-2 pt-2 border-t border-slate-100 text-[13px] sm:text-base">
                     <div class="flex justify-between items-center text-slate-600 font-normal">
                         <span>Giá trị đơn hàng</span>
                         <span class="text-slate-900 font-medium">${originalSubtotal.toLocaleString('vi-VN')} đ</span>
@@ -1003,7 +987,7 @@ function renderCartModalContent() {
         ].filter(Boolean).join('');
 
         cartFooter.innerHTML = `
-            <div class="p-4 sm:p-5 border-t border-slate-100 bg-white space-y-3 font-['Montserrat']">
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-white space-y-3">
                 <div>
                     <div class="flex justify-between items-center text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 leading-none">
                         <span>MÃ GIẢM GIÁ</span>
@@ -1025,7 +1009,7 @@ function renderCartModalContent() {
                     <span class="text-base font-bold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
                 </div>
 
-                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition block mt-2 ${checkoutBtnClass}">
+                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-xl uppercase tracking-wider transition text-center block ${checkoutBtnClass}">
                     Thanh toán
                 </button>
             </div>
@@ -1141,6 +1125,7 @@ function toggleItemMenu(idx) {
 }
 
 function openVoucherDrawer() {
+    if (typeof unifyVoucherFormUI === 'function') unifyVoucherFormUI();
     renderVoucherList();
     const drawer = document.getElementById('voucher-drawer');
     if (drawer) {
@@ -1438,17 +1423,18 @@ function applyManualVoucher() {
 }
 
 function handleManualVoucherInput() {
-    // Hỗ trợ cả 2 ID input có thể dùng trên các trang (manual-voucher-input hoặc voucher-modal-input)
     const input = document.getElementById('manual-voucher-input') || document.getElementById('voucher-modal-input');
-    const btn = document.getElementById('btn-apply-manual-voucher');
+    const btn = document.getElementById('btn-apply-manual-voucher') || document.getElementById('btn-apply-voucher-modal');
     if (!input || !btn) return;
+
+    const baseBtnClass = "h-11 sm:h-12 px-5 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-[0.15em] transition shrink-0 flex items-center justify-center";
 
     if (input.value.trim().length > 0) {
         btn.disabled = false;
-        btn.className = "px-6 py-3.5 bg-slate-950 text-white font-black text-xs sm:text-base uppercase tracking-widest hover:bg-slate-800 transition cursor-pointer";
+        btn.className = `${baseBtnClass} bg-slate-950 text-white hover:bg-black cursor-pointer`;
     } else {
         btn.disabled = true;
-        btn.className = "px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-xs sm:text-base uppercase tracking-widest cursor-not-allowed transition";
+        btn.className = `${baseBtnClass} bg-slate-200 text-slate-400 cursor-not-allowed`;
     }
 }
 
@@ -1475,7 +1461,6 @@ function attachQuickAddHoverEvents() {
     });
 }
 
-let isQuickAddFirstOpen = false;
 let quickAddSavedScrollY = 0;
 
 (function injectQuickAddStyles() {
@@ -1688,7 +1673,10 @@ function updateQuickAddModalDOM() {
 
     modal.querySelectorAll('button[onclick="submitQuickAddToCart()"]').forEach(btn => {
         btn.disabled = isBtnDisabled;
-        btn.className = `w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}`;
+        const isDesktopBtn = btn.closest('.hidden.sm\\:block') !== null;
+        btn.className = isDesktopBtn
+            ? `w-full py-3.5 text-lg uppercase tracking-wider transition ${btnClass}`
+            : `w-full py-3.5 text-md uppercase tracking-wider transition text-center block ${btnClass}`;
     });
 }
 
@@ -1711,19 +1699,6 @@ function handleQuickAddTouchEnd(e) {
 }
 
 let quickAddToCartQty = 1;
-
-function updateQuickAddQty(delta) {
-    const newQty = quickAddToCartQty + delta;
-    if (newQty < 1) return;
-    quickAddToCartQty = newQty;
-    renderQuickAddToCartModalContent();
-}
-
-function handleQuickAddQtyInput(val) {
-    const parsed = parseInt(val, 10);
-    quickAddToCartQty = isNaN(parsed) || parsed < 1 ? 1 : parsed;
-    renderQuickAddToCartModalContent();
-}
 
 function renderQuickAddToCartModalContent() {
     const modal = document.getElementById('quick-add-cart-modal');
@@ -1864,8 +1839,8 @@ function renderQuickAddToCartModalContent() {
                         <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
                     </div>
 
-                   <div class="pt-6 mt-4">
-                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}">
+                    <div class="pt-2">
+                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-lg uppercase tracking-wider transition text-center block ${btnClass}">
                             Thêm vào giỏ hàng
                         </button>
                     </div>
@@ -2008,14 +1983,6 @@ function findProductAnywhere(productId) {
     return null;
 }
 
-function renderQuickEditPanel() {
-    if (typeof renderQuickEditDrawer === 'function') {
-        renderQuickEditDrawer();
-    } else if (typeof renderQuickEditContent === 'function') {
-        renderQuickEditContent();
-    }
-}
-
 async function openQuickEdit(idx) {
     toggleItemMenu(idx);
     editingCartItemIndex = idx;
@@ -2151,7 +2118,7 @@ function renderQuickEditDrawer() {
 
                 <div class="p-5 space-y-5">
                     <div class="flex gap-4 items-start">
-                        <div class="w-44 sm:w-72 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
+                        <div class="w-40 sm:w-72 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
                             <img src="${activeColor.images[0]}" class="w-full h-full object-cover">
                         </div>
 
@@ -2186,8 +2153,8 @@ function renderQuickEditDrawer() {
                 </div>
             </div>
 
-            <div class="p-4 sm:p-5 border-t border-slate-100 bg-white shrink-0">
-                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}">
+            <div class="p-4 sm:p-6 border-t border-slate-100 bg-white shrink-0">
+                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-xl uppercase tracking-wider transition text-center block ${btnClass}">
                     Cập nhật giỏ hàng
                 </button>
             </div>
@@ -2270,3 +2237,149 @@ document.addEventListener('DOMContentLoaded', () => {
     attachQuickAddHoverEvents();
     loadVouchersData();
 });
+
+// --- ĐỒNG NHẤT HEADER MÃ ƯU ĐÃI & NÚT ÁP DỤNG VỚI CÁC NÚT CHÍNH (THANH TOÁN / CẬP NHẬT GIỎ HÀNG) ---
+function unifyVoucherFormUI() {
+    const voucherDrawer = document.getElementById('voucher-drawer'); // index.html
+    const voucherModal = document.getElementById('voucher-modal');   // checkout.html
+    const cartPanel = document.getElementById('cart-panel');         // Khung giỏ hàng làm chuẩn chiều rộng PC
+
+    // 1. Áp dụng đồng nhất font Montserrat
+    [voucherDrawer, voucherModal].filter(Boolean).forEach(root => {
+        root.classList.add('voucher-scoped-font');
+    });
+
+    // Đo chiều rộng thực tế của khung giỏ hàng trên PC
+    let desktopCartWidth = 560;
+    if (cartPanel) {
+        const rectWidth = cartPanel.getBoundingClientRect().width;
+        if (rectWidth > 400) {
+            desktopCartWidth = Math.round(rectWidth);
+        }
+    }
+
+    // 2. Đồng bộ kích thước khung ngoài (Mobile full-screen, PC khớp chiều rộng giỏ hàng)
+    if (voucherDrawer) {
+        const panel = voucherDrawer.querySelector('#voucher-panel') || voucherDrawer.lastElementChild;
+        if (panel) {
+            panel.classList.remove('w-[90%]', 'w-[92%]', 'w-[95%]', 'max-w-sm', 'max-w-md', 'max-w-lg', 'sm:w-[460px]', 'sm:w-[480px]', 'sm:w-[500px]');
+            panel.classList.add('w-full', 'max-w-none', 'h-full');
+
+            if (window.innerWidth >= 640) {
+                panel.style.width = `${desktopCartWidth}px`;
+                panel.style.maxWidth = '100vw';
+            } else {
+                panel.style.width = '';
+                panel.style.maxWidth = '';
+            }
+        }
+    }
+
+    if (voucherModal) {
+        voucherModal.classList.remove('p-3', 'p-4', 'p-5', 'p-6');
+        voucherModal.classList.add('p-0', 'sm:p-4');
+
+        const panel = voucherModal.querySelector('#voucher-panel') || voucherModal.firstElementChild;
+        if (panel) {
+            panel.classList.remove(
+                'w-[90%]', 'w-[92%]', 'w-[95%]',
+                'max-w-sm', 'max-w-md', 'max-w-lg', 'max-w-xl', 'max-w-2xl',
+                'sm:max-w-md', 'sm:max-w-lg', 'sm:max-w-xl',
+                'max-h-[85vh]', 'max-h-[90vh]', 'rounded-lg', 'rounded-xl', 'rounded-2xl'
+            );
+            panel.classList.add(
+                'w-full', 'h-full', 'max-w-none', 'max-h-none',
+                'sm:h-auto', 'sm:max-h-[88vh]',
+                'rounded-none', 'flex', 'flex-col'
+            );
+
+            if (window.innerWidth >= 640) {
+                panel.style.width = `${desktopCartWidth}px`;
+                panel.style.maxWidth = 'calc(100vw - 2rem)';
+            } else {
+                panel.style.width = '';
+                panel.style.maxWidth = '';
+            }
+        }
+    }
+
+    // 3. Chuẩn hóa Header, Input và Nút Áp dụng cho cả 2 bên
+    [voucherDrawer, voucherModal].filter(Boolean).forEach(root => {
+        const panel = root.querySelector('#voucher-panel') || root.firstElementChild;
+        if (!panel) return;
+
+        // A. ĐỒNG NHẤT TUYỆT ĐỐI CẤU TRÚC & KÍCH THƯỚC HEADER "← MÃ ƯU ĐÃI" VÀ NÚT ĐÓNG "×"
+        const header = panel.firstElementChild;
+        if (header) {
+            // Lấy đúng hàm đóng của từng trang (closeVoucherDrawer cho index, closeVoucherModal cho checkout)
+            const closeAction = root.id === 'voucher-modal' ? 'closeVoucherModal()' : 'closeVoucherDrawer()';
+
+            header.className = "w-full h-14 sm:h-16 flex items-center justify-between px-4 sm:px-6 border-b border-slate-100 bg-white shrink-0 select-none";
+            header.innerHTML = `
+                <button type="button" onclick="${closeAction}" class="flex items-center gap-2.5 text-slate-900 hover:text-black cursor-pointer p-0 bg-transparent border-0">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span class="font-extrabold text-base sm:text-xl uppercase tracking-wider text-slate-900 leading-none">MÃ ƯU ĐÃI</span>
+                </button>
+                <button type="button" onclick="${closeAction}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-black font-light text-2xl sm:text-3xl leading-none cursor-pointer bg-transparent border-0" title="Đóng">&times;</button>
+            `;
+        }
+
+        // B. ĐỒNG NHẤT CỤM INPUT NHẬP MÃ & NÚT ÁP DỤNG PHÍA TRÊN
+        const inputEl = panel.querySelector('#manual-voucher-input, #voucher-modal-input');
+        if (inputEl) {
+            const inputRow = inputEl.parentElement;
+            if (inputRow) {
+                if (inputRow.parentElement && inputRow.parentElement !== panel) {
+                    inputRow.parentElement.className = "w-full bg-white border-b border-slate-100 shrink-0";
+                }
+                inputRow.className = "w-full flex items-stretch gap-2 px-4 py-3 sm:px-6 sm:py-4 bg-white";
+            }
+
+            inputEl.className = "flex-1 min-w-0 h-11 sm:h-12 px-3.5 sm:px-4 border border-slate-300 focus:border-slate-950 focus:outline-none text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-900 placeholder:text-slate-400 placeholder:font-medium rounded-none bg-white";
+
+            const topApplyBtn = inputRow?.querySelector('button');
+            if (topApplyBtn) {
+                const hasText = inputEl.value.trim().length > 0;
+                topApplyBtn.className = `h-11 sm:h-12 px-5 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider transition shrink-0 flex items-center justify-center rounded-none ${hasText
+                    ? 'bg-[#222222] text-white hover:bg-black cursor-pointer'
+                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    }`;
+            }
+        }
+
+        // C. ĐỒNG NHẤT TUYỆT ĐỐI VÙNG DANH SÁCH THẺ VOUCHER & KHOẢNG TRỐNG TRÊN "1. VOUCHER VẬN CHUYỂN"
+        const listContainer = panel.querySelector('#voucher-list-container');
+        if (listContainer) {
+            const scrollWrapper = listContainer.parentElement === panel ? listContainer : listContainer.parentElement;
+            if (scrollWrapper && scrollWrapper !== listContainer) {
+                // Reset toàn bộ padding/margin của khung bọc ngoài để không cộng dồn khoảng trống
+                scrollWrapper.className = "flex-1 overflow-y-auto px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3 bg-white";
+                listContainer.className = "w-full m-0 p-0";
+            } else {
+                // Trường hợp #voucher-list-container là con trực tiếp của #voucher-panel
+                listContainer.className = "flex-1 overflow-y-auto px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3 bg-white";
+            }
+        }
+
+        // D. ĐỒNG NHẤT NÚT "ÁP DỤNG" DƯỚI ĐÁY Y HỆT NÚT "THANH TOÁN" / "CẬP NHẬT GIỎ HÀNG" / "BẮT ĐẦU MUA SẮM"
+        const allButtons = Array.from(panel.querySelectorAll('button'));
+        const bottomApplyBtn = allButtons.reverse().find(btn => {
+            const text = btn.innerText.trim().toUpperCase();
+            return text === 'ÁP DỤNG' && !btn.closest('#voucher-list-container') && btn !== inputEl?.parentElement?.querySelector('button');
+        });
+
+        if (bottomApplyBtn) {
+            const footerWrapper = bottomApplyBtn.parentElement;
+            if (footerWrapper) {
+                footerWrapper.className = "w-full p-4 sm:p-6 border-t border-slate-100 bg-white shrink-0";
+            }
+            // Khớp 100% class của nút Thanh toán, Cập nhật giỏ hàng, Bắt đầu mua sắm
+            bottomApplyBtn.className = "w-full py-3.5 bg-[#222222] text-white font-bold text-md sm:text-xl uppercase tracking-wider hover:bg-black transition text-center block cursor-pointer rounded-none";
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', unifyVoucherFormUI);
+window.addEventListener('resize', unifyVoucherFormUI);

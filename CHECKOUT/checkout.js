@@ -6,7 +6,6 @@ function buildOrderPayload() {
     const paymentMethod = paymentMethodEl ? paymentMethodEl.value : 'COD';
 
     const cartItems = JSON.parse(localStorage.getItem('inside_cart') || '[]');
-    const activeVoucher = JSON.parse(localStorage.getItem('inside_active_voucher') || 'null');
 
     const provinceSelect = document.getElementById('province');
     const wardSelect = document.getElementById('ward');
@@ -16,7 +15,6 @@ function buildOrderPayload() {
     const detailAddress = document.getElementById('address')?.value.trim() || '';
 
     // Lấy thông tin phí vận chuyển đã tính từ giao diện
-    const shippingFeeText = shippingFeeEl ? shippingFeeEl.innerText.trim() : '0 đ';
     const shippingFeeEl = document.getElementById('summary-shipping-fee');
     const rawFee = shippingFeeEl ? (parseInt(shippingFeeEl.innerText.replace(/[^0-9]/g, ''), 10) || 0) : 0;
 
@@ -48,16 +46,22 @@ function buildOrderPayload() {
             method: paymentMethod,
             status: paymentMethod === 'COD' ? 'PENDING' : 'AWAITING_PAYMENT'
         },
-        items: cartItems.map(item => ({
-            productId: item.productId || 'SKU_UNKNOWN',
-            name: item.name,
-            color: item.colorName || 'Đen',
-            size: item.size || 'S',
-            quantity: item.quantity,
-            price: item.price,
-            image: item.image,
-            totalPrice: item.price * item.quantity
-        })),
+        items: cartItems.map(item => {
+            const rawTag = item.tag || item.badge || item.label || item.category || '';
+            const productTag = Array.isArray(rawTag) ? rawTag[0] : rawTag;
+
+            return {
+                productId: item.productId || 'SKU_UNKNOWN',
+                name: item.name,
+                tag: productTag,
+                color: item.colorName || 'Đen',
+                size: item.size || 'S',
+                quantity: item.quantity,
+                price: item.price,
+                image: item.image,
+                totalPrice: item.price * item.quantity
+            };
+        }),
         shipping: {
             fee: shippingFee,
             isFreeShipping: isFreeShipping,
@@ -120,13 +124,13 @@ async function handlePlaceOrder(e) {
 // 3. HÀM LƯU DỮ LIỆU FORM
 function saveCheckoutSession() {
     const formData = {
-        fullname: document.getElementById('fullname')?.value || '',
-        phone: document.getElementById('phone')?.value || '',
-        email: document.getElementById('email')?.value || '',
+        fullname: capitalizeWords((document.getElementById('fullname')?.value || '').trim()),
+        phone: (document.getElementById('phone')?.value || '').trim(),
+        email: (document.getElementById('email')?.value || '').trim(),
         province: document.getElementById('province')?.value || '',
         ward: document.getElementById('ward')?.value || '',
-        address: document.getElementById('address')?.value || '',
-        note: document.getElementById('note')?.value || ''
+        address: (document.getElementById('address')?.value || '').trim(),
+        note: (document.getElementById('note')?.value || '').trim()
     };
     sessionStorage.setItem(CHECKOUT_SESSION_KEY, JSON.stringify(formData));
 }
@@ -289,18 +293,6 @@ function onProvinceChange(resetWard = true) {
     renderCheckoutSummary();
 }
 
-function handleVoucherInput() {
-    const input = document.getElementById('voucher-input');
-    const btn = document.getElementById('btn-apply-voucher');
-    if (!input || !btn) return;
-
-    if (input.value.trim().length > 0) {
-        btn.classList.add('btn-voucher-active');
-    } else {
-        btn.classList.remove('btn-voucher-active');
-    }
-}
-
 function toggleProductDetails() {
     isDetailsExpanded = !isDetailsExpanded;
     const detailsDiv = document.getElementById('checkout-product-details');
@@ -316,6 +308,7 @@ function toggleProductDetails() {
 }
 
 function openVoucherModal() {
+    if (typeof unifyVoucherFormUI === 'function') unifyVoucherFormUI();
     renderVoucherModalList();
     const modal = document.getElementById('voucher-modal');
     const panel = document.getElementById('voucher-panel');
@@ -362,28 +355,6 @@ function closeVoucherModal() {
     }
 }
 
-(function injectScopedVoucherFont() {
-    if (document.getElementById('scoped-voucher-font-style')) return;
-
-    fetch('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap')
-        .then(res => res.text())
-        .then(cssText => {
-            // Đổi tên font-family 'Montserrat' thành 'InsideVoucherFont' để không ảnh hưởng toàn trang
-            const scopedCss = cssText.replace(/font-family:\s*['"]?Montserrat['"]?/gi, "font-family: 'InsideVoucherFont'");
-            const style = document.createElement('style');
-            style.id = 'scoped-voucher-font-style';
-            style.textContent = `
-                ${scopedCss}
-                .voucher-scoped-font,
-                .voucher-scoped-font * {
-                    font-family: 'InsideVoucherFont', sans-serif !important;
-                }
-            `;
-            document.head.appendChild(style);
-        })
-        .catch(err => console.error('Lỗi nạp font voucher:', err));
-})();
-
 function renderVoucherModalList() {
     const container = document.getElementById('voucher-list-container');
     if (!container) return;
@@ -425,34 +396,15 @@ function applyModalInputVoucher() {
     }
 }
 
-function applyManualVoucherCheckout() {
-    const input = document.getElementById('voucher-input');
-    if (!input) return;
-    const inputVal = input.value.trim().toUpperCase();
-    if (!inputVal) return;
-
-    const voucherList = (typeof availableVouchers !== 'undefined') ? availableVouchers : [];
-    const found = voucherList.find(v => v.code.toUpperCase() === inputVal);
-
-    if (found) {
-        selectVoucherFromModal(found.code);
-    } else {
-        showCartToast('Mã giảm giá không tồn tại hoặc đã hết hạn!');
-    }
-}
-
 /* RENDER TỔNG QUAN ĐƠN HÀNG */
 function renderCheckoutSummary() {
     const cartItems = JSON.parse(localStorage.getItem('inside_cart') || '[]');
-    const activeVoucher = JSON.parse(localStorage.getItem('inside_active_voucher') || 'null');
-
     const detailsDiv = document.getElementById('checkout-product-details');
     const totalCountEl = document.getElementById('summary-total-count');
     const subtotalEl = document.getElementById('summary-subtotal');
     const finalTotalEl = document.getElementById('summary-final-total');
     const shippingFeeEl = document.getElementById('summary-shipping-fee');
     const voucherTagEl = document.getElementById('applied-voucher-tag');
-    const voucherCodeTextEl = document.getElementById('applied-voucher-code-text');
     const discountBreakdownList = document.getElementById('discount-breakdown-list');
 
     if (!cartItems || cartItems.length === 0) {
@@ -470,28 +422,53 @@ function renderCheckoutSummary() {
     let directDiscount = 0;
 
     detailsDiv.innerHTML = cartItems.map(item => {
-        const itemOrigPrice = item.originalPrice || Math.round(item.price * 1.2);
-        originalSubtotal += itemOrigPrice * item.quantity;
-        directDiscount += (itemOrigPrice - item.price) * item.quantity;
+        const actualPrice = Number(item.price) || 0;
+        const rawOrigPrice = Number(item.originalPrice) || 0;
+        const hasDiscount = rawOrigPrice > actualPrice;
+        const itemOrigPrice = hasDiscount ? rawOrigPrice : actualPrice;
+        const discountPercent = hasDiscount ? Math.round((1 - actualPrice / rawOrigPrice) * 100) : 0;
 
-        const discountPercent = item.originalPrice ? Math.round((1 - item.price / item.originalPrice) * 100) : 14;
+        originalSubtotal += itemOrigPrice * item.quantity;
+        directDiscount += (itemOrigPrice - actualPrice) * item.quantity;
+
+        // Tìm sản phẩm gốc trong các biến dữ liệu toàn cục (nếu có)
+        const allProductSources = [
+            ...(typeof PRODUCTS !== 'undefined' ? PRODUCTS : []),
+            ...(typeof ALL_PRODUCTS !== 'undefined' ? ALL_PRODUCTS : []),
+            ...(typeof products !== 'undefined' ? products : []),
+            ...(typeof productList !== 'undefined' ? productList : [])
+        ];
+        const matchedProd = allProductSources.find(p =>
+            (p.id && p.id === item.productId) ||
+            (p.sku && p.sku === item.productId) ||
+            (p.name && p.name === item.name)
+        );
+
+        const rawTag = item.tag || item.badge || item.label || item.category ||
+            matchedProd?.tag || matchedProd?.badge || matchedProd?.label || matchedProd?.category || '';
+        const productTag = Array.isArray(rawTag) ? rawTag[0] : rawTag;
+
 
         return `
-            <div class="flex gap-3.5 items-center py-2.5 border-b border-slate-50 last:border-0">
-                <div class="w-20 sm:w-24 h-20 sm:h-24 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0 p-0">
-                    <img src="${item.image}" class="w-full h-full object-cover">
+            <div class="flex gap-3.5 items-stretch py-2.5 border-b border-slate-50 last:border-0">
+                <div class="w-20 sm:w-24 h-20 sm:h-24 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0">
+                    <img src="${item.image}" class="w-full h-full object-cover block">
                 </div>
-                <div class="flex-1 min-w-0 text-sm sm:text-base">
-                    <span class="bg-[#f0f0f0] text-slate-600 px-1 py-0.2 text-[9px] font-bold inline-block">INSIDE⁺</span>
-                    <h4 class="font-bold text-slate-900 truncate">${item.name}</h4>
-                    <p class="text-slate-400 text-[11px]">${item.colorName || 'Đen'} - ${item.productId || 'SK001'} | ${item.size || 'S'}</p>
-                    <div class="flex items-center gap-2 pt-0.5">
-                        <span class="font-bold text-slate-900">${(item.price * item.quantity).toLocaleString('vi-VN')} đ</span>
-                        <span class="text-slate-400 line-through text-[11px]">${(itemOrigPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
-                        <span class="bg-slate-100 text-slate-600 px-1 text-[9px] font-bold">-${discountPercent}%</span>
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                    <div class="flex flex-col items-start">
+                        ${productTag ? `<span class="bg-[#f0f0f0] text-slate-600 px-1.5 py-[2px] text-[9px] font-semibold uppercase leading-none mb-1">${productTag}</span>` : ''}
+                        <h4 class="font-semibold text-sm sm:text-base text-slate-900 truncate w-full leading-none">${item.name}</h4>
+                        <p class="!text-[11px] !leading-none text-slate-400 mt-1.5">${item.colorName || 'Đen'} - ${item.productId || 'SK001'} | ${item.size || 'S'}</p>
+                    </div>
+                    <div class="flex items-center gap-2 whitespace-nowrap leading-none">
+                        <span class="font-medium text-sm sm:text-base text-slate-900 leading-none">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
+                        ${hasDiscount ? `
+                            <span class="text-slate-400 line-through text-[13px] leading-none">${(rawOrigPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
+                            <span class="bg-slate-100 text-slate-600 px-1 py-[1px] text-[11px] font-medium leading-none">-${discountPercent}%</span>
+                        ` : ''}
                     </div>
                 </div>
-                <span class="font-bold text-sm sm:text-base text-slate-800 shrink-0">x ${item.quantity}</span>
+                <span class="font-bold text-sm sm:text-base text-slate-800 shrink-0 self-center">x ${item.quantity}</span>
             </div>
         `;
     }).join('');
@@ -621,6 +598,26 @@ function renderCheckoutSummary() {
 
     if (subtotalEl) subtotalEl.innerText = originalSubtotal.toLocaleString('vi-VN') + ' đ';
     if (finalTotalEl) finalTotalEl.innerText = finalTotal.toLocaleString('vi-VN') + ' đ';
+}
+
+// Hàm viết hoa chữ cái đầu mỗi từ (hỗ trợ tiếng Việt)
+function capitalizeWords(str) {
+    if (!str) return '';
+    return str
+        .toLowerCase()
+        .replace(/(^|\s)\S/g, char => char.toUpperCase());
+}
+
+// Viết hoa ngay khi gõ mà vẫn giữ nguyên vị trí con trỏ & không lỗi bộ gõ Telex/VNI
+function formatFullnameInput(input) {
+    if (!input) return;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const formatted = capitalizeWords(input.value);
+    if (input.value !== formatted) {
+        input.value = formatted;
+        input.setSelectionRange(start, end);
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -90,22 +90,27 @@ function renderOrderItems(items) {
 
     const fallbackImg = 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300';
 
-    container.innerHTML = items.map(item => `
-        <div class="flex items-center gap-3.5 py-2.5 border-b border-slate-100 last:border-0">
-            <div class="w-14 h-14 bg-white rounded-lg border border-slate-200/80 p-1 shrink-0 overflow-hidden flex items-center justify-center">
-                <img src="${item.image || fallbackImg}" 
-                     onerror="this.onerror=null; this.src='${fallbackImg}';"
-                     alt="${item.name}" 
-                     class="w-full h-full object-cover rounded">
+    container.innerHTML = items.map(item => {
+        const rawTag = item.tag || item.badge || item.label || item.category || '';
+        const productTag = Array.isArray(rawTag) ? rawTag[0] : rawTag;
+
+        return `
+            <div class="flex items-center gap-3.5 py-2.5 border-b border-slate-100 last:border-0">
+                <div class="w-14 h-14 bg-white rounded-lg border border-slate-200/80 p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                    <img src="${item.image || fallbackImg}" 
+                         onerror="this.onerror=null; this.src='${fallbackImg}';"
+                         alt="${item.name}" 
+                         class="w-full h-full object-cover rounded">
+                </div>
+                <div class="flex-1 min-w-0">
+                    ${productTag ? `<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">${productTag}</span>` : ''}
+                    <h4 class="font-semibold text-sm sm:text-base text-slate-900 truncate">${item.name}</h4>
+                    <p class="text-[11px] text-slate-500 font-normal">Màu: ${item.color || 'Đen'} | Size: ${item.size || 'S'} | SL: x${item.quantity || 1}</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <span class="font-medium text-sm sm:text-base text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
+                </div>
             </div>
-            <div class="flex-1 min-w-0">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">INSIDE⁺</span>
-                <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">${item.name}</h4>
-                <p class="text-[11px] text-slate-500 font-normal">Màu: ${item.color || 'Đen'} | Size: ${item.size || 'S'} | SL: x${item.quantity || 1}</p>
-            </div>
-            <div class="text-right shrink-0">
-                <span class="font-bold text-sm sm:text-base text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }

@@ -301,27 +301,27 @@
                 <div class="flex items-center gap-6">
                     <div class="relative">
                         <button onclick="toggleSortDropdown('desktop')"
-                            class="px-4 py-2.5 border border-slate-200 text-base font-bold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
+                            class="px-4 py-2.5 border border-slate-200 text-base font-semibold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
                             <i data-lucide="list-sort-descending" class="w-4 h-4"></i> Sắp xếp
                         </button>
                         <div id="sort-dropdown-desktop"
                             class="absolute left-0 mt-2 w-56 bg-white border border-slate-200 shadow-xl hidden z-30 py-2">
                             <button onclick="setSortOption('newest')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Mới
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Mới
                                 nhất</button>
                             <button onclick="setSortOption('price-asc')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Giá:
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Giá:
                                 từ thấp đến cao</button>
                             <button onclick="setSortOption('price-desc')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Giá:
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Giá:
                                 từ cao đến thấp</button>
                         </div>
                     </div>
-                    <span class="catalog-count-text text-base font-bold text-slate-700">0 sản phẩm</span>
+                    <span class="catalog-count-text text-base font-semibold text-slate-700">0 sản phẩm</span>
                 </div>
                 <div>
                     <button onclick="openFilterDrawer()"
-                        class="px-4 py-2.5 border border-slate-200 text-base font-bold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
+                        class="px-4 py-2.5 border border-slate-200 text-base font-semibold uppercase text-slate-800 flex items-center gap-2.5 hover:border-slate-900 transition bg-white">
                         <i data-lucide="list-filter" class="w-4 h-4"></i> Lọc sản phẩm
                     </button>
                 </div>
@@ -330,30 +330,30 @@
             <div class="md:hidden flex flex-col items-center justify-center gap-4 border-b border-slate-200 pb-6 mb-8">
                 <div class="grid grid-cols-2 gap-3 w-full max-w-md">
                     <button onclick="openFilterDrawer()"
-                        class="w-full py-3 border border-slate-300 text-base font-bold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
+                        class="w-full py-2 border border-slate-300 text-base font-semibold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
                         <i data-lucide="list-filter" class="w-4 h-4"></i> Lọc sản phẩm
                     </button>
                     <div class="relative w-full">
                         <button onclick="toggleSortDropdown('mobile')"
-                            class="w-full py-3 border border-slate-300 text-base font-bold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
+                            class="w-full py-2 border border-slate-300 text-base font-semibold uppercase text-slate-900 flex items-center justify-center gap-2.5 bg-white">
                             <i data-lucide="list-sort-descending" class="w-4 h-4"></i> Sắp xếp
                         </button>
                         <div id="sort-dropdown-mobile"
                             class="absolute right-0 mt-2 w-full bg-white border border-slate-200 shadow-xl hidden z-30 py-2">
                             <button onclick="setSortOption('newest')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Mới
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Mới
                                 nhất</button>
                             <button onclick="setSortOption('price-asc')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Giá:
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Giá:
                                 thấp đến cao</button>
                             <button onclick="setSortOption('price-desc')"
-                                class="w-full text-left px-4 py-2.5 text-base text-slate-700 hover:bg-slate-50 transition">Giá:
+                                class="w-full text-left px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 transition">Giá:
                                 cao đến thấp</button>
                         </div>
                     </div>
                 </div>
                 <div class="text-center">
-                    <span class="catalog-count-text text-base font-bold text-slate-900">0 Sản phẩm</span>
+                    <span class="catalog-count-text text-base font-semibold text-slate-900">0 Sản phẩm</span>
                 </div>
             </div>
 
@@ -475,7 +475,7 @@
 
                     <!-- Khối Gợi ý từ khóa -->
                     <div id="search-suggestions-section" class="space-y-3">
-                        <h4 class="text-sm sm:text-lg font-semibold text-slate-900">Gợi ý</h4>
+                        <h4 class="text-sm sm:text-xl font-semibold text-slate-900">Gợi ý</h4>
                         <div class="flex flex-wrap gap-2 text-xl">
                             <button type="button" onclick="fillSearch('Boxer')" class="btn-search-tag">Boxer</button>
                             <button type="button" onclick="fillSearch('Brief')" class="btn-search-tag">Brief</button>
@@ -489,7 +489,7 @@
                     <div>
                         <div id="search-results-header"
                             class="hidden flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80">
-                            <h4 id="search-results-title" class="text-sm sm:text-lg font-semibold text-slate-900">
+                            <h4 id="search-results-title" class="text-sm sm:text-xl font-semibold text-slate-900">
                                 Kết quả tìm kiếm
                             </h4>
                         </div>
@@ -537,7 +537,7 @@
                         <i data-lucide="chevron-up" id="size-content-icon" class="w-4 h-4 text-slate-500"></i>
                     </div>
                     <!-- Làm rỗng để JS tự đổ danh sách -->
-                    <div id="size-content" class="flex flex-wrap gap-2 mt-3"></div>
+                    <div id="size-content" class="grid grid-cols-4 gap-2 mt-3"></div>
                 </div>
 
                 <!-- 3. MÀU SẮC (ĐỘNG) -->
@@ -672,7 +672,7 @@
             </div>
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white font-['Montserrat']">
                 <button onclick="closeVoucherDrawer()"
-                    class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-lg uppercase tracking-widest hover:bg-black transition cursor-pointer">
+                    class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-xl uppercase tracking-widest hover:bg-black transition cursor-pointer">
                     Áp dụng
                 </button>
             </div>
