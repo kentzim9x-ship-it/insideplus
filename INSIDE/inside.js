@@ -378,7 +378,7 @@ function renderDynamicFilterOptions() {
             const displayLabel = (matchedCat && matchedCat.styleValue) ? matchedCat.styleValue : style;
 
             return `
-            <label class="flex items-center text-sm sm:text-base font-semibold text-slate-700 cursor-pointer">
+            <label class="flex items-center text-sm sm:text-base font-medium text-slate-700 cursor-pointer">
                 <input type="checkbox" onchange="onFilterChange()" name="filter-style" value="${style}" class="mr-2">
                 ${displayLabel}
             </label>
@@ -400,7 +400,7 @@ function renderDynamicFilterOptions() {
     if (sortedSizes.length > 0) {
         sizeContainer.innerHTML = sortedSizes.map(size => `
             <button onclick="toggleSizeSelect(this)" data-val="${size}"
-                class="filter-size-btn border border-slate-300 py-2 text-center text-sm font-semibold hover:border-slate-900 transition">
+                class="filter-size-btn w-12 border border-slate-300 py-2 text-center text-sm font-medium hover:border-slate-900 transition">
                 ${size}
             </button>
         `).join('');
@@ -657,9 +657,9 @@ function selectVisualFilter(filterId) {
         const btnClear = document.getElementById('btn-clear-filter');
         if (btnApply && btnClear) {
             btnApply.disabled = true;
-            btnApply.className = "w-full bg-slate-300 text-white py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
+            btnApply.className = "w-full bg-slate-300 text-white py-3 text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
             btnClear.disabled = true;
-            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
+            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
         }
         currentFilteredProducts = [...originalProducts];
     } else {

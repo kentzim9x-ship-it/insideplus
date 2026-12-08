@@ -795,7 +795,7 @@ function renderCartModalContent() {
                     </svg>
                     <span class="absolute top-0 right-0 bg-[#222222] text-white text-base font-bold w-7 h-7 rounded-full flex items-center justify-center">0</span>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-1">Giỏ hàng trống</h3>
+                <h3 class="text-xl font-medium text-slate-900 mb-1">Giỏ hàng trống</h3>
                 <p class="text-sm sm:text-xl text-slate-400 font-medium">Không có sản phẩm nào trong giỏ hàng</p>
             </div>
         `;
@@ -805,10 +805,10 @@ function renderCartModalContent() {
 
         if (cartFooter) {
             cartFooter.innerHTML = `
-                <div class="p-4 sm:p-6 border-t border-slate-100 bg-white">
-                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-xl uppercase tracking-wider hover:bg-black transition cursor-pointer text-center block">
-                        Bắt đầu mua sắm
-                    </button>
+               <div class="p-4 sm:p-5 border-t border-slate-100 bg-white">
+                    <button onclick="closeCartModal()" class="w-full bg-[#222222] text-white py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest hover:bg-black transition cursor-pointer text-center block">
+                Bắt đầu mua sắm
+            </button>
                    <!-- <p class="text-center text-[11px] text-slate-500 font-medium mt-3">
                         Khi cần trợ giúp vui lòng gọi <a href="tel:18001100" class="font-bold text-slate-900 underline">1800 1100</a> (Miễn phí) 
                     </p> -->
@@ -1025,7 +1025,7 @@ function renderCartModalContent() {
                     <span class="text-base font-bold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
                 </div>
 
-                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-xl uppercase tracking-widest transition block mt-2 ${checkoutBtnClass}">
+                <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition block mt-2 ${checkoutBtnClass}">
                     Thanh toán
                 </button>
             </div>
@@ -1688,7 +1688,7 @@ function updateQuickAddModalDOM() {
 
     modal.querySelectorAll('button[onclick="submitQuickAddToCart()"]').forEach(btn => {
         btn.disabled = isBtnDisabled;
-        btn.className = `w-full ${btn.classList.contains('py-3.5') ? 'py-3.5' : 'py-3'} text-base sm:text-lg uppercase tracking-wider transition ${btnClass}`;
+        btn.className = `w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}`;
     });
 }
 
@@ -1864,8 +1864,8 @@ function renderQuickAddToCartModalContent() {
                         <div class="flex gap-2 flex-wrap">${sizesHtml}</div>
                     </div>
 
-                    <div class="pt-2 pb-1">
-                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3 text-base uppercase tracking-wider transition ${btnClass}">
+                   <div class="pt-6 mt-4">
+                        <button onclick="submitQuickAddToCart()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}">
                             Thêm vào giỏ hàng
                         </button>
                     </div>
@@ -2187,7 +2187,7 @@ function renderQuickEditDrawer() {
             </div>
 
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white shrink-0">
-                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-xl uppercase tracking-widest transition ${btnClass}">
+                <button onclick="saveQuickEdit()" ${isBtnDisabled ? 'disabled' : ''} class="w-full py-3.5 text-sm sm:text-base font-bold uppercase tracking-widest transition ${btnClass}">
                     Cập nhật giỏ hàng
                 </button>
             </div>
