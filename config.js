@@ -982,16 +982,16 @@ function renderCartModalContent() {
         }
 
         const voucherBadgesHtml = [
-            activeShippingVoucher ? `<span class="inline-block bg-blue-50 text-blue-600 border border-blue-200 font-bold text-[11px] px-2 py-0.5 font-mono mr-1.5">${activeShippingVoucher.code}</span>` : '',
-            activeOrderVoucher ? `<span class="inline-block bg-blue-50 text-blue-600 border border-blue-200 font-bold text-[11px] px-2 py-0.5 font-mono">${activeOrderVoucher.code}</span>` : ''
+            activeShippingVoucher ? `<span class="inline-block bg-blue-50 text-blue-600 border border-blue-200 font-semibold text-[12px] px-2 py-0.5 font-mono mr-1.5">${activeShippingVoucher.code}</span>` : '',
+            activeOrderVoucher ? `<span class="inline-block bg-blue-50 text-blue-600 border border-blue-200 font-semibold text-[12px] px-2 py-0.5 font-mono">${activeOrderVoucher.code}</span>` : ''
         ].filter(Boolean).join('');
 
         cartFooter.innerHTML = `
             <div class="p-4 sm:p-6 border-t border-slate-100 bg-white space-y-3">
                 <div>
-                    <div class="flex justify-between items-center text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 leading-none">
+                    <div class="flex justify-between items-center text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-900 leading-none">
                         <span>MÃ GIẢM GIÁ</span>
-                        <button onclick="openVoucherDrawer()" class="text-blue-600 hover:underline flex items-center gap-1 font-bold text-sm sm:text-base cursor-pointer shrink-0">
+                        <button onclick="openVoucherDrawer()" class="text-blue-600 hover:underline flex items-center gap-1 font-semibold text-sm sm:text-base cursor-pointer shrink-0">
                             <span>${hasAnyVoucher ? 'Đổi hoặc nhập mã' : 'Chọn hoặc nhập mã'}</span>
                             <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                         </button>
@@ -1001,12 +1001,12 @@ function renderCartModalContent() {
 
                 ${expandedHtml}
 
-                <div class="flex justify-between items-center text-sm sm:text-base font-bold text-slate-900 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
+                <div class="flex justify-between items-center text-sm sm:text-base font-semibold text-slate-900 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
                     <div class="flex items-center gap-1 uppercase tracking-wider">
                         <span>TẠM TÍNH</span>
                         <i data-lucide="${arrowLucideIcon}" class="w-4 h-4 text-slate-600"></i>
                     </div>
-                    <span class="text-base font-bold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
+                    <span class="text-base font-semibold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
                 </div>
 
                 <button onclick="handleCheckoutRedirect()" ${hasStockError ? 'disabled' : ''} class="w-full py-3.5 text-md sm:text-xl uppercase tracking-wider transition text-center block ${checkoutBtnClass}">
