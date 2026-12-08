@@ -407,7 +407,7 @@ function renderProductContent(p, colorIdx) {
             </div>
             
             <div class="space-y-2" id="size-selection-container">
-                <span class="text-base sm:text-lg font-medium text-slate-700">Màu: <span class="font-semibold">${(activeColor.name || '').toUpperCase()}</span></span>
+                <span class="text-base sm:text-lg font-medium text-slate-700">Màu: <span class="text-slate-900 font-semibold">${(activeColor.name || '').toUpperCase()}</span></span>
                 <div class="flex gap-2 items-center">${colorsHtml}</div>
             </div>
             
