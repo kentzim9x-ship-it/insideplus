@@ -103,12 +103,12 @@ function renderOrderItems(items) {
                          class="w-full h-full object-cover rounded">
                 </div>
                 <div class="flex-1 min-w-0">
-                    ${productTag ? `<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">${productTag}</span>` : ''}
+                    ${productTag ? `<span class="font-tech text-[10px] font-bold text-slate-400 uppercase tracking-wider block">${productTag}</span>` : ''}
                     <h4 class="font-semibold text-sm sm:text-base text-slate-900 truncate">${item.name}</h4>
                     <p class="text-[11px] text-slate-500 font-normal">Màu: ${item.color || 'Đen'} | Size: ${item.size || 'S'} | SL: x${item.quantity || 1}</p>
                 </div>
                 <div class="text-right shrink-0">
-                    <span class="font-medium text-sm sm:text-base text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
+                    <span class="price font-medium text-sm sm:text-base text-slate-900">${((item.price || 0) * (item.quantity || 1)).toLocaleString('vi-VN')} đ</span>
                 </div>
             </div>
         `;

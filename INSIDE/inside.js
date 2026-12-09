@@ -378,7 +378,7 @@ function renderDynamicFilterOptions() {
             const displayLabel = (matchedCat && matchedCat.styleValue) ? matchedCat.styleValue : style;
 
             return `
-            <label class="flex items-center text-sm sm:text-base font-medium text-slate-700 cursor-pointer">
+            <label class="flex items-center text-sm sm:text-base font-semibold text-slate-700 cursor-pointer">
                 <input type="checkbox" onchange="onFilterChange()" name="filter-style" value="${style}" class="mr-2">
                 ${displayLabel}
             </label>
@@ -400,7 +400,7 @@ function renderDynamicFilterOptions() {
     if (sortedSizes.length > 0) {
         sizeContainer.innerHTML = sortedSizes.map(size => `
             <button onclick="toggleSizeSelect(this)" data-val="${size}"
-                class="filter-size-btn w-12 border border-slate-300 py-2 text-center text-sm font-medium hover:border-slate-900 transition">
+                class="font-tech filter-size-btn border border-slate-300 py-2 text-center text-sm font-semibold hover:border-slate-900 transition">
                 ${size}
             </button>
         `).join('');
@@ -657,9 +657,9 @@ function selectVisualFilter(filterId) {
         const btnClear = document.getElementById('btn-clear-filter');
         if (btnApply && btnClear) {
             btnApply.disabled = true;
-            btnApply.className = "w-full bg-slate-300 text-white py-3 text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
+            btnApply.className = "w-full bg-slate-300 text-white py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
             btnClear.disabled = true;
-            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
+            btnClear.className = "w-full bg-white border border-slate-200 text-slate-400 py-3 font-bold text-sm sm:text-base uppercase tracking-widest transition cursor-not-allowed";
         }
         currentFilteredProducts = [...originalProducts];
     } else {
@@ -719,10 +719,10 @@ function renderProductCardHTML(p, cIdxActive = 0) {
 
         <!-- HIỂN THỊ GIÁ VÀ % NẰM CÙNG HÀNG THẲNG HÀNG -->
         <div class="flex items-center gap-2">
-            <span class="text-sm sm:text-lg text-slate-900 font-normal">${p.price.toLocaleString('vi-VN')}đ</span>
+            <span class="price text-sm sm:text-base text-slate-900 font-semibold">${p.price.toLocaleString('vi-VN')}đ</span>
             ${hasDiscount ? `
-                <span class="text-xs sm:text-base text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
-                <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-[11px] sm:text-[13px] px-1.5 py-0.5 rounded-xs">
+                <span class="price text-xs sm:text-sm text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
+                <span class="font-tech bg-[#f1f3f9] text-[#556b92] font-bold text-[11px] sm:text-xs px-1.5 py-0.5 rounded-xs">
                     -${discountPercent}%
                 </span>
             ` : ''}
@@ -1052,10 +1052,10 @@ async function handleSearchInput(query) {
             <div class="group cursor-pointer" onclick="navigateToProduct('${p.id}', '${cat}', 0)">
                 <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
                     <img src="${img}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${cat}</span>
+                    <span class="font-tech absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${cat}</span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-xs sm:text-sm uppercase mt-2 line-clamp-1">${p.name}</h4>
-                <p class="text-xs sm:text-sm font-bold text-slate-700">${Number(p.price || 0).toLocaleString('vi-VN')}đ</p>
+                <h4 class="font-medium text-slate-900 text-xs sm:text-sm mt-2 line-clamp-1">${p.name}</h4>
+                <p class="price text-xs sm:text-sm font-semibold text-slate-700">${Number(p.price || 0).toLocaleString('vi-VN')}đ</p>
             </div>
         `;
     }).join('');
@@ -1093,7 +1093,7 @@ function renderViewedProducts() {
         return `<div class="group cursor-pointer" onclick="window.location.href='${prefix}product.html?product=${encodeURIComponent(prodCode)}&color=${encodeURIComponent(colorCode)}'">
             <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
                 <img src="${img1}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                <span class="absolute top-2 left-2 bg-white/90 text-[9px] font-black uppercase text-slate-900 px-2 py-0.5">${p.category || ''}</span>
+                <span class="font-tech absolute top-2 left-2 bg-white/90 text-[9px] font-black uppercase text-slate-900 px-2 py-0.5">${p.category || ''}</span>
             </div>
         </div>`;
     }).join('');

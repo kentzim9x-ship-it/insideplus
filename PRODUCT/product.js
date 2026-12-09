@@ -234,16 +234,10 @@ function renderProductContent(p, colorIdx) {
 
         if (isOutOfStock || maxStock === 0) {
             stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Hết hàng</span>`;
-            isBtnDisabled = true;
-        } else if (quickAddToCartQty > maxStock) {
+        } else if (currentQuantity > maxStock) {
             stockBadgeHtml = `<span class="text-red-600 font-bold text-sm sm:text-base">Chỉ còn ${maxStock} sản phẩm trong kho</span>`;
-            isBtnDisabled = true;
         } else if (maxStock < 20) {
             stockBadgeHtml = `<span class="text-amber-600 font-bold text-sm sm:text-base">Sắp hết hàng</span>`;
-            isBtnDisabled = false;
-        } else {
-            stockBadgeHtml = `<span class="text-emerald-600 font-bold text-sm sm:text-base"></span>`;
-            isBtnDisabled = false;
         }
     }
 
@@ -393,13 +387,13 @@ function renderProductContent(p, colorIdx) {
         <div class="lg:col-span-8 flex flex-col">${imagesHtml}</div>
         <div class="lg:col-span-4 flex flex-col space-y-6 sticky top-28 h-fit">
             <div>
-                <span class="inline-block bg-[#f1f2f4] text-[#3e4756] text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 mb-2.5">${p.category || 'INSIDE+'}</span>
+                <span class="font-tech inline-block bg-[#f1f2f4] text-[#3e4756] text-[12px] font-bold uppercase tracking-widest px-3 py-1.5 mb-2.5">${p.category || 'INSIDE+'}</span>
                 <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">${p.name}</h2>
                 <div class="flex items-center gap-2.5 flex-wrap">
-                    <span class="text-xl font-medium text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
+                    <span class="price text-xl font-semibold text-slate-900">${p.price.toLocaleString('vi-VN')}đ</span>
                     ${hasDiscount ? `
-                        <span class="text-base sm:text-lg text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
-                        <span class="bg-[#f1f3f9] text-[#556b92] font-semibold text-base px-1.5 py-0.5 rounded-xs">
+                        <span class="price text-base sm:text-lg text-slate-400 line-through font-normal">${p.originalPrice.toLocaleString('vi-VN')}đ</span>
+                        <span class="font-tech bg-[#f1f3f9] text-[#556b92] font-bold text-base px-1.5 py-0.5 rounded-xs">
                             -${discountPercent}%
                         </span>
                     ` : ''}
@@ -1001,10 +995,10 @@ async function handleSearchInput(query) {
             <div class="group cursor-pointer" onclick="navigateToProduct('${p.id}', '${cat}', 0)">
                 <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
                     <img src="${img}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${cat}</span>
+                    <span class="font-tech absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[9px] font-black uppercase tracking-widest text-slate-900 px-2 py-0.5">${cat}</span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-xs sm:text-sm uppercase mt-2 line-clamp-1">${p.name}</h4>
-                <p class="text-xs sm:text-sm font-bold text-slate-700">${Number(p.price || 0).toLocaleString('vi-VN')}đ</p>
+                <h4 class="font-medium text-slate-900 text-xs sm:text-sm mt-2 line-clamp-1">${p.name}</h4>
+                <p class="price text-xs sm:text-sm font-semibold text-slate-700">${Number(p.price || 0).toLocaleString('vi-VN')}đ</p>
             </div>
         `;
     }).join('');
@@ -1042,7 +1036,7 @@ function renderViewedProducts() {
         return `<div class="group cursor-pointer" onclick="window.location.href='${prefix}product.html?product=${encodeURIComponent(prodCode)}&color=${encodeURIComponent(colorCode)}'">
             <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden border border-slate-100">
                 <img src="${img1}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                <span class="absolute top-2 left-2 bg-white/90 text-[9px] font-black uppercase text-slate-900 px-2 py-0.5">${p.category || ''}</span>
+                <span class="font-tech absolute top-2 left-2 bg-white/90 text-[9px] font-black uppercase text-slate-900 px-2 py-0.5">${p.category || ''}</span>
             </div>
         </div>`;
     }).join('');

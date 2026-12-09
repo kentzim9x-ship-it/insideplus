@@ -9,26 +9,25 @@
         href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Tối ưu tốc độ tải font -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Nhúng font Inter (bao gồm các trọng số từ mảnh đến đậm) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="../SOCK/sock.css">
     <link rel="stylesheet" href="product.css">
 </head>
 
 <body class="antialiased selection:bg-slate-900 selection:text-white bg-white">
 
     <!-- PROMO MARQUEE BAR (THANH ƯU ĐÃI CHẠY LIÊN TỤC) -->
-    <!-- <div id="promo-marquee-bar"
-        class="fixed top-0 left-0 w-full z-50 bg-[#1c1c1c] text-white h-8 overflow-hidden flex items-center hidden">
+    <div id="promo-marquee-bar"
+        class="font-tech fixed top-0 left-0 w-full z-50 bg-[#1c1c1c] text-white h-8 overflow-hidden flex items-center hidden">
         <div id="promo-marquee-track" class="marquee-track flex items-center whitespace-nowrap">
-           
+
         </div>
-    </div> -->
+    </div>
 
     <!-- HEADER -->
     <header id="main-header" class="fixed top-0 left-0 w-full z-[60] bg-white border-b border-slate-200 shadow-sm">
@@ -52,7 +51,7 @@
                 </div>
                 <div class="w-1/3 flex items-center justify-center text-center">
                     <a href="../index.html" id="header-logo-link" onclick="handleLogoClick(this)"
-                        class="inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
+                        class="inline-flex items-center font-black text-2xl md:text-3xl tracking-tighter uppercase group">
                         <span class="text-slate-900">INSIDE</span><span
                             class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
                     </a>
@@ -98,7 +97,7 @@
                 <!-- Header của Drawer: Đồng bộ chiều cao & vị trí nút X với Main Header -->
                 <div class="px-4 sm:px-8 h-20 flex items-center justify-between border-b border-slate-200/80">
                     <a href="../index.html" onclick="handleDrawerNavItemClick(this)"
-                        class="inline-flex items-center font-black text-2xl tracking-tighter uppercase text-slate-900">
+                        class="font-tech inline-flex items-center font-black text-2xl tracking-tighter uppercase text-slate-900">
                         <span>INSIDE</span>
                         <span class="text-blue-500 font-black relative -top-2 left-1">+</span>
                     </a>
@@ -193,13 +192,13 @@
                     </div>
 
                     <div class="space-y-3 pt-1">
-                        <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                        <p class="font-tech text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
                             Gian hàng chính hãng
                         </p>
                         <div
-                            class="flex flex-col space-y-2.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                            class="font-tech flex flex-col space-y-2.5 text-xs font-bold uppercase tracking-wider text-slate-700">
                             <a href="https://shopee.vn" target="_blank"
-                                class="flex items-center justify-between py-1 hover:text-slate-950">
+                                class="font-tech flex items-center justify-between py-1 hover:text-slate-950">
                                 <span class="flex items-center gap-2.5">
                                     <i data-lucide="handbag" class="w-4 h-4 text-slate-900 stroke-[1.75]"></i>
                                     Shopee Mall
@@ -207,7 +206,7 @@
                                 <i data-lucide="move-up-right" class="w-4 h-4 text-slate-700"></i>
                             </a>
                             <a href="https://tiktok.com" target="_blank"
-                                class="flex items-center justify-between py-1 hover:text-slate-950">
+                                class="font-tech flex items-center justify-between py-1 hover:text-slate-950">
                                 <span class="flex items-center gap-2.5">
                                     <i data-lucide="eighth-note" class="w-4 h-4 text-slate-900 stroke-[1.75]"></i>
                                     TikTok Shop
@@ -229,7 +228,7 @@
                     <i data-lucide="truck-electric" class="w-5 h-5 text-slate-900 shrink-0 stroke-[1.75]"></i>
                     <span>Giao hàng nhanh toàn quốc</span>
                 </div>
-                <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
+                <div class="font-tech text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
                     © 2026 INSIDE+ MINIMALIST APPAREL
                 </div>
             </div>
@@ -241,7 +240,7 @@
     <div class="pt-28 md:pt-36 pb-12 min-h-screen">
         <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-2 sm:pt-4 pb-4">
             <nav
-                class="hidden flex items-center gap-1.5 sm:gap-2 text-sm sm:text-lg font-bold uppercase tracking-wider text-slate-400 mb-6 w-full overflow-hidden">
+                class="hidden flex items-center gap-1.5 sm:gap-2 text-sm sm:text-xl font-bold uppercase tracking-wider text-slate-400 mb-6 w-full overflow-hidden">
                 <a href="../index.html" class="hover:text-slate-900 whitespace-nowrap shrink-0">Trang chủ</a>
                 <span class="shrink-0">/</span>
                 <a href="javascript:history.back()" id="breadcrumb-category"
@@ -279,47 +278,49 @@
             class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-100">
             <div class="space-y-4">
                 <a href="../index.html"
-                    class="inline-flex items-center font-black text-xl sm:text-2xl tracking-tighter uppercase"><span>INSIDE</span><span
+                    class="font-tech inline-flex items-center font-black text-xl sm:text-2xl tracking-tighter uppercase"><span>INSIDE</span><span
                         class="text-blue-500 font-black relative -top-2 left-1">+</span></a>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">Thời trang tối giản, vớ và phục
                     trang nam
                     giới phong cách Minimalist.</p>
             </div>
             <div>
-                <h4 class="text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Danh mục</h4>
+                <h4 class="font-tech text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Danh
+                    mục</h4>
                 <ul class="space-y-2 text-xs sm:text-sm font-bold text-slate-600">
-                    <li><a href="../INSIDE/inside.html" class="hover:text-slate-600">INSIDE (ĐỒ LÓT)</a></li>
-                    <li><a href="../SOCK/sock.html" class="hover:text-slate-600">SOCK (TẤT VỚ)</a></li>
-                    <li><a href="../TSHIRT/404.html" class="hover:text-slate-600">T-SHIRT (ÁO PHÔNG)</a></li>
+                    <li><a href="../INSIDE/inside.html" class="font-tech hover:text-slate-600">INSIDE (ĐỒ LÓT)</a></li>
+                    <li><a href="../SOCK/sock.html" class="font-tech hover:text-slate-600">SOCK (TẤT VỚ)</a></li>
+                    <li><a href="../TSHIRT/404.html" class="font-tech hover:text-slate-600">T-SHIRT (ÁO PHÔNG)</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Sàn thương mại
+                <h4 class="font-tech text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Sàn
+                    thương mại
                     điện tử</h4>
                 <ul class="space-y-2 text-xs sm:text-sm font-bold text-slate-600">
                     <li><a href="https://shopee.vn" target="_blank"
-                            class="hover:text-slate-950 flex items-center gap-2 transition"><i data-lucide="handbag"
-                                class="w-4 h-4 text-orange-500"></i> SHOPEE MALL</a></li>
+                            class="font-tech hover:text-slate-950 flex items-center gap-2 transition"><i
+                                data-lucide="handbag" class="w-4 h-4 text-orange-500"></i> SHOPEE MALL</a></li>
                     <li><a href="https://tiktok.com" target="_blank"
-                            class="hover:text-slate-950 flex items-center gap-2 transition"><i data-lucide="eighth-note"
-                                class="w-4 h-4 text-slate-900"></i> TIKTOK SHOP</a></li>
+                            class="font-tech hover:text-slate-950 flex items-center gap-2 transition"><i
+                                data-lucide="eighth-note" class="w-4 h-4 text-slate-900"></i> TIKTOK SHOP</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Hỗ trợ khách hàng
+                <h4 class="font-tech text-xs sm:text-sm font-black uppercase text-slate-900 tracking-wider mb-4">Hỗ trợ
+                    khách hàng
                 </h4>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium mb-3">Giao hàng cực nhanh và
+                <p class="font-tech text-xs sm:text-sm text-slate-600 leading-relaxed font-medium mb-3">Giao hàng cực
+                    nhanh và
                     chính sách đổi
                     trả uy tín qua TPD.</p>
-                <p class="text-xs sm:text-sm font-black text-slate-900 uppercase">HOTLINE: 0988.XXX.XXX</p>
+                <p class="font-tech text-xs sm:text-sm font-black text-slate-900 uppercase">HOTLINE: 0988.XXX.XXX</p>
             </div>
         </div>
         <div
-            class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-8 text-center text-xs sm:text-sm text-slate-400 font-bold uppercase">
-            ©
-            2026 INSIDE+. Minimalist Concept Layout.</div>
+            class="font-tech w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-8 text-center text-xs sm:text-sm text-slate-400 font-bold uppercase">
+            © 2026 INSIDE+. Minimalist Concept Layout.</div>
     </footer>
-
 
     <!-- CÁC MODALS & DRAWERS XEM CHI TIẾT SẢN PHẨM -->
 
@@ -445,7 +446,7 @@
 
                     <!-- Khối Gợi ý từ khóa -->
                     <div id="search-suggestions-section" class="space-y-3">
-                        <h4 class="text-sm sm:text-lg font-semibold text-slate-900">Gợi ý</h4>
+                        <h4 class="text-sm sm:text-xl font-semibold text-slate-900">Gợi ý</h4>
                         <div class="flex flex-wrap gap-2 text-xl">
                             <button type="button" onclick="fillSearch('Boxer')" class="btn-search-tag">Boxer</button>
                             <button type="button" onclick="fillSearch('Brief')" class="btn-search-tag">Brief</button>
@@ -459,7 +460,7 @@
                     <div>
                         <div id="search-results-header"
                             class="hidden flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80">
-                            <h4 id="search-results-title" class="text-sm sm:text-lg font-semibold text-slate-900">
+                            <h4 id="search-results-title" class="text-sm sm:text-xl font-semibold text-slate-900">
                                 Kết quả tìm kiếm
                             </h4>
                         </div>
@@ -504,24 +505,33 @@
                             id="selected-voucher-label">Chọn hoặc nhập mã</span> <i data-lucide="chevron-right"
                             class="w-4 h-4"></i></button>
                 </div>
+
                 <div id="subtotal-details-box"
                     class="hidden space-y-2 border-t border-slate-100 pt-3 text-base font-bold text-slate-700">
-                    <div class="flex justify-between"><span>Giá trị đơn hàng</span><span id="summary-subtotal"
-                            class="font-normal text-slate-900">0 đ</span></div>
-                    <div id="discount-row" class="flex justify-between text-red-600 hidden"><span>Giảm giá trực
-                            tiếp</span><span id="summary-discount" class="font-bold">-0 đ</span></div>
-                    <div id="voucher-discount-row" class="flex justify-between text-red-600 hidden"><span
-                            id="voucher-discount-title">Mã giảm giá</span><span id="summary-voucher-discount"
-                            class="font-bold">-0 đ</span></div>
+                    <div class="flex justify-between">
+                        <span>Giá trị đơn hàng</span>
+                        <span id="summary-subtotal" class="font-normal text-slate-900">0 đ</span>
+                    </div>
+                    <div id="discount-row" class="flex justify-between text-red-600 hidden">
+                        <span>Giảm giá trực tiếp</span>
+                        <span id="summary-discount" class="price font-bold">-0 đ</span>
+                    </div>
+                    <div id="voucher-discount-row" class="flex justify-between text-red-600 hidden">
+                        <span id="voucher-discount-title">Mã giảm giá</span>
+                        <span id="summary-voucher-discount" class="price font-bold">-0 đ</span>
+                    </div>
                 </div>
+
                 <div class="flex justify-between items-center text-sm font-bold border-t border-slate-100 pt-3">
-                    <span class="text-slate-500 flex items-center gap-1 cursor-pointer select-none"
-                        onclick="toggleSubtotalDetails()">TẠM TÍNH <i id="subtotal-chevron-icon"
-                            data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i></span>
+                    <span class="font-tech text-slate-500 flex items-center gap-1 cursor-pointer select-none"
+                        onclick="toggleSubtotalDetails()">
+                        TẠM TÍNH <i id="subtotal-chevron-icon" data-lucide="chevron-down"
+                            class="w-4 h-4 transition-transform"></i>
+                    </span>
                     <span id="cart-total-price" class="text-slate-900 text-lg font-black">0đ</span>
                 </div>
                 <button onclick="handleCheckoutRedirect()" id="btn-proceed-checkout"
-                    class="w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Thanh
+                    class="font-tech w-full bg-slate-950 text-white py-4 font-bold text-base uppercase tracking-widest hover:bg-slate-800 transition">Thanh
                     toán</button>
             </div>
         </div>
@@ -546,7 +556,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="manual-voucher-input" oninput="handleManualVoucherInput()"
                         placeholder="NHẬP MÃ ƯU ĐÃI"
-                        class="flex-1 border border-slate-300 px-4 py-3 text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-900">
+                        class="font-tech flex-1 border border-slate-300 px-4 py-3 text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-900">
                     <button id="btn-apply-manual-voucher" onclick="applyManualVoucher()" disabled
                         class="px-6 py-3.5 bg-slate-200 text-slate-400 font-black text-sm sm:text-base uppercase tracking-widest cursor-not-allowed transition">ÁP
                         DỤNG</button>
@@ -556,7 +566,7 @@
             </div>
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white font-['Montserrat']">
                 <button onclick="closeVoucherDrawer()"
-                    class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-lg uppercase tracking-widest hover:bg-black transition cursor-pointer">
+                    class="w-full bg-[#222222] text-white py-3.5 font-bold text-md sm:text-xl uppercase tracking-widest hover:bg-black transition cursor-pointer">
                     Áp dụng
                 </button>
             </div>
@@ -607,6 +617,23 @@
             class="hidden md:flex floating-widget bg-white border border-slate-200 text-slate-900 items-center justify-center shadow-md">
             <i data-lucide="chevron-up" class="w-5 h-5"></i>
         </button>
+    </div>
+
+    <!-- QUICK ADD TO CART MODAL (THÊM NHANH VÀO GIỎ) -->
+    <div id="quick-add-cart-modal" class="fixed inset-0 z-[160] hidden">
+        <div id="quick-add-overlay" onclick="closeQuickAddToCartModal()"
+            class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="quick-add-panel"
+            class="absolute bottom-0 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:bottom-auto w-full md:max-w-lg bg-white shadow-2xl translate-y-full md:translate-y-[-45%] md:opacity-0 transition-all duration-300 ease-out flex flex-col max-h-[85dvh]">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-tech text-base sm:text-lg font-black uppercase text-slate-900 tracking-tight">Chọn phân
+                    loại</h3>
+                <button onclick="closeQuickAddToCartModal()" class="p-1 text-slate-400 hover:text-slate-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="quick-add-body" class="flex-1 overflow-y-auto p-6 space-y-5 custom-scroll"></div>
+        </div>
     </div>
 
     <!-- SCRIPT CHÍNH -->

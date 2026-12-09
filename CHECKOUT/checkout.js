@@ -496,10 +496,10 @@ function renderCheckoutSummary() {
     if (voucherTagEl) {
         const tagHtmls = [];
         if (shipV) {
-            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-mono tracking-wider border border-blue-200 mr-1.5">${shipV.code}</span>`);
+            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-tech tracking-wider border border-blue-200 mr-1.5">${shipV.code}</span>`);
         }
         if (orderV) {
-            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-mono tracking-wider border border-blue-200">${orderV.code}</span>`);
+            tagHtmls.push(`<span class="inline-block bg-blue-50 text-blue-600 font-bold text-[11px] px-2.5 py-1 uppercase font-tech tracking-wider border border-blue-200">${orderV.code}</span>`);
         }
 
         if (tagHtmls.length > 0) {

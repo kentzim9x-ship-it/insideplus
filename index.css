@@ -1,5 +1,6 @@
 :root {
     --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 *,
@@ -11,52 +12,63 @@
 html,
 body {
     font-family: var(--font-primary);
-    /* Mở khóa các tính năng hiển thị sắc nét đặc trưng của Inter */
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-/* 1. Tiêu đề lớn (Ví dụ: "Tất cả sản phẩm ONOFF") */
+/* 1. Logo, Thanh điều hướng (Menu), Nút thao tác & Nhãn viết hoa -> Dùng Space Grotesk */
+#main-header nav a,
+#main-header button,
+#header-logo-link,
+#mobile-nav-drawer nav span,
+#mobile-nav-drawer button,
+.nav-link,
+.btn-uppercase,
+.uppercase-label,
+.font-tech,
+#cart-modal h3,
+#cart-modal button,
+#quick-edit-drawer h3,
+#quick-edit-drawer button,
+#voucher-drawer h3,
+#voucher-drawer button {
+    font-family: var(--font-display) !important;
+}
+
+/* 2. Tiêu đề trang danh mục ("TẤT / VỚ") */
 h1,
 h2,
 .heading-title {
-    font-weight: 600;
-    /* SemiBold */
-    letter-spacing: -0.025em;
-    /* Thu hẹp khoảng cách chữ một chút để tạo khối chắc chắn */
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.2;
 }
 
-/* 2. Thanh điều hướng (Menu), Nút bấm, Nhãn viết hoa (Ví dụ: "TÌM KIẾM", "GIỎ HÀNG") */
-.nav-link,
-.btn-uppercase,
-.uppercase-label {
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 500;
-    /* Medium */
-    letter-spacing: 0.06em;
-    /* Giãn chữ vừa phải, không quá thưa */
-}
-
-/* 3. Văn bản nội dung, tên sản phẩm dưới ảnh (Ví dụ: "Tất cả", "Nam", "Nữ") */
+/* 3. Văn bản nội dung, tên sản phẩm, tab ảnh nhỏ -> Giữ Inter */
 p,
 .body-text,
-.product-title {
-    font-weight: 400;
-    /* Regular */
-    font-size: 14px;
+.product-title,
+.visual-card-title {
+    font-family: var(--font-primary);
+    font-weight: 500;
     line-height: 1.5;
     letter-spacing: -0.005em;
 }
 
-/* 4. Giá tiền & Số lượng (Ví dụ: "118 Sản phẩm") */
+/* 4. Giá tiền, % giảm giá, Bộ đếm ảnh & Số lượng -> Dùng Space Grotesk + căn thẳng số */
 .price,
-.number-tabular {
+.number-tabular,
+.catalog-count-text,
+#cart-total-price,
+#summary-subtotal,
+#gallery-counter,
+#qty-input-val {
+    font-family: var(--font-display) !important;
     font-variant-numeric: tabular-nums;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 /* --- PROMO MARQUEE BAR --- */

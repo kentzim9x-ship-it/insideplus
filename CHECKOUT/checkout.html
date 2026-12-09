@@ -11,12 +11,12 @@
         href="https://res.cloudinary.com/puyb3jyd/image/upload/v1790447212/insideplus_logo_icon.png">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Tối ưu tốc độ tải font -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Nhúng font Inter (bao gồm các trọng số từ mảnh đến đậm) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="checkout.css">
@@ -42,7 +42,7 @@
                 <!-- Giữa (1/3): Logo INSIDE+ giống hệt 100% trang 404.html -->
                 <div class="w-1/3 flex items-center justify-center text-center">
                     <a href="../index.html"
-                        class="inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
+                        class="font-tech inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
                         <span class="text-slate-900">INSIDE</span>
                         <span
                             class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
@@ -153,11 +153,13 @@
                     <div>
                         <!-- HÀNG CĂN NGANG CHUẨN THẲNG MẮT -->
                         <div class="flex justify-between items-center leading-none">
-                            <h2 class="text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-700 leading-none">MÃ GIẢM
+                            <h2
+                                class="text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-700 leading-none">
+                                MÃ GIẢM
                                 GIÁ</h2>
 
                             <button type="button" onclick="openVoucherModal()"
-                                class="text-blue-600 text-sm sm:text-base font-semibold flex items-center gap-1 hover:underline shrink-0 tracking-wider cursor-pointer">
+                                class="font-tech text-blue-600 text-sm sm:text-base font-semibold flex items-center gap-1 hover:underline shrink-0 tracking-wider cursor-pointer">
                                 <span>Đổi hoặc nhập mã</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -165,7 +167,7 @@
                         <!-- HASHTAG VOUCHER BÊN DƯỚI -->
                         <div id="applied-voucher-tag" class="hidden pt-2">
                             <span
-                                class="inline-block bg-blue-50 text-blue-600 font-semibold text-[12px] px-2.5 py-1 rounded-none uppercase font-mono tracking-wider border border-blue-200">
+                                class="inline-block bg-blue-50 text-blue-600 font-semibold text-[12px] px-2.5 py-1 rounded-none uppercase font-tech tracking-wider border border-blue-200">
                                 <span id="applied-voucher-code-text"></span>
                             </span>
                         </div>
