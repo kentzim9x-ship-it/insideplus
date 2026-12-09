@@ -989,8 +989,8 @@ function renderCartModalContent() {
         cartFooter.innerHTML = `
             <div class="p-4 sm:p-6 border-t border-slate-100 bg-white space-y-3">
                 <div>
-                    <div class="flex justify-between items-center text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-900 leading-none">
-                        <span>MÃ GIẢM GIÁ</span>
+                    <div class="flex justify-between items-center text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-700 leading-none">
+                        <span>Mã Giảm Giá</span>
                         <button onclick="openVoucherDrawer()" class="text-blue-600 hover:underline flex items-center gap-1 font-semibold text-sm sm:text-base cursor-pointer shrink-0">
                             <span>${hasAnyVoucher ? 'Đổi hoặc nhập mã' : 'Chọn hoặc nhập mã'}</span>
                             <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
@@ -1001,9 +1001,9 @@ function renderCartModalContent() {
 
                 ${expandedHtml}
 
-                <div class="flex justify-between items-center text-sm sm:text-base font-semibold text-slate-900 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
-                    <div class="flex items-center gap-1 uppercase tracking-wider">
-                        <span>TẠM TÍNH</span>
+                <div class="flex justify-between items-center text-sm sm:text-base font-semibold uppercase text-slate-700 cursor-pointer pt-1" onclick="toggleSubtotalDetails()">
+                    <div class="flex items-center gap-1 tracking-wider">
+                        <span>Tạm Tính</span>
                         <i data-lucide="${arrowLucideIcon}" class="w-4 h-4 text-slate-600"></i>
                     </div>
                     <span class="text-base font-semibold text-slate-900">${finalTotal.toLocaleString('vi-VN')} đ</span>
