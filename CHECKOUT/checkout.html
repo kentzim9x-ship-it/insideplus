@@ -33,7 +33,7 @@
                 <!-- Bên trái (1/3): Nút quay lại -->
                 <div class="w-1/3 flex items-center justify-start">
                     <a href="javascript:history.back()"
-                        class="flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-lg uppercase tracking-wider">
+                        class="font-tech flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-lg uppercase tracking-wider">
                         <i data-lucide="move-left" class="w-6 h-6"></i>
                         <span class="hidden sm:inline">Quay lại giỏ hàng</span>
                     </a>
@@ -41,18 +41,27 @@
 
                 <!-- Giữa (1/3): Logo INSIDE+ giống hệt 100% trang 404.html -->
                 <div class="w-1/3 flex items-center justify-center text-center">
-                    <a href="../index.html"
-                        class="font-tech inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
-                        <span class="text-slate-900">INSIDE</span>
-                        <span
-                            class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
+                    <a href="../index.html" onclick="handleLogoClick(this)" id="btn-logo-main" aria-label="INSIDE+"
+                        class="inline-flex items-center justify-center group transition-all">
+                        <svg viewBox="0 0 40 40"
+                            class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 md:group-hover:scale-110"
+                            fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cánh trên: bo góc dưới-phải & góc trên-trái -->
+                            <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
+                            <!-- Cánh dưới: bo góc trên-trái & góc dưới-phải -->
+                            <path d="M21 22H24V32C24 34.8 21.8 37 19 37H16V27C16 24.2 18.2 22 21 22Z" />
+                            <!-- Cánh trái: bo góc trên-phải & góc dưới-trái -->
+                            <path d="M3 16H13C15.8 16 18 18.2 18 21V24H8C5.2 24 3 21.8 3 19V16Z" />
+                            <!-- Cánh phải: bo góc dưới-trái & góc trên-phải -->
+                            <path d="M22 16H32C34.8 16 37 18.2 37 21V24H27C24.2 24 22 21.8 22 19V16Z" />
+                        </svg>
                     </a>
                 </div>
 
                 <!-- Bên phải (1/3): Thanh toán an toàn -->
                 <div class="w-1/3 flex items-center justify-end">
                     <div
-                        class="flex items-center gap-1.5 text-xs sm:text-lg font-semibold uppercase tracking-wider text-slate-500">
+                        class="font-tech flex items-center gap-1.5 text-xs sm:text-lg font-semibold uppercase tracking-wider text-slate-500">
                         <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
                         <span class="hidden sm:inline">Thanh toán an toàn</span>
                     </div>
@@ -154,7 +163,7 @@
                         <!-- HÀNG CĂN NGANG CHUẨN THẲNG MẮT -->
                         <div class="flex justify-between items-center leading-none">
                             <h2
-                                class="text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-700 leading-none">
+                                class="font-tech text-sm sm:text-base font-semibold uppercase tracking-wider text-slate-700 leading-none">
                                 MÃ GIẢM
                                 GIÁ</h2>
 
@@ -176,7 +185,7 @@
                     <div class="flex gap-2 sm:gap-3 pt-2">
                         <input type="text" id="voucher-input" oninput="handleVoucherInput()"
                             placeholder="Nhập mã ưu đãi"
-                            class="flex-1 min-w-0 px-3.5 sm:px-4 py-3 border border-slate-200 text-sm sm:text-base font-bold focus:outline-none focus:border-slate-800 uppercase placeholder:text-slate-300 placeholder:font-normal">
+                            class="font-tech flex-1 min-w-0 px-3.5 sm:px-4 py-3 border border-slate-200 text-sm sm:text-base font-bold focus:outline-none focus:border-slate-800 uppercase placeholder:text-slate-300 placeholder:font-normal">
                         <button type="button" onclick="applyManualVoucherCheckout()" id="btn-apply-voucher"
                             class="px-4 sm:px-7 py-3 bg-[#b0b0b0] text-white font-bold text-sm sm:text-base uppercase tracking-wider sm:tracking-widest whitespace-nowrap shrink-0 transition-colors cursor-not-allowed">
                             Sử dụng
@@ -241,9 +250,9 @@
             <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-none shadow-xs sticky top-20 space-y-5">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-4">
                     <h2 class="font-bold text-base sm:text-lg text-slate-900 tracking-wide uppercase"><span
-                            id="summary-total-count">1</span> sản phẩm</h2>
+                            id="summary-total-count" class="price">1</span> sản phẩm</h2>
                     <button type="button" onclick="toggleProductDetails()" id="btn-toggle-details"
-                        class="text-blue-600 text-sm sm:text-base font-bold uppercase tracking-wider hover:underline">
+                        class="font-tech text-blue-600 text-sm sm:text-base font-bold uppercase tracking-wider hover:underline">
                         Thu gọn
                     </button>
                 </div>
@@ -255,34 +264,36 @@
                 <div class="space-y-3 text-xs sm:text-base">
                     <div class="flex justify-between text-slate-600 font-normal">
                         <span>Giá trị đơn hàng</span>
-                        <span id="summary-subtotal" class="font-bold text-slate-800">0 đ</span>
+                        <span id="summary-subtotal" class="price font-bold text-slate-800">0 đ</span>
                     </div>
 
                     <div id="discount-breakdown-list" class="space-y-2">
                         <div class="flex justify-between text-slate-600 items-start gap-2">
                             <span>Giảm giá trực tiếp</span>
-                            <span id="summary-discount" class="font-bold text-red-600 shrink-0">0 đ</span>
+                            <span id="summary-discount" class="price font-bold text-red-600 shrink-0">0 đ</span>
                         </div>
                     </div>
 
                     <div class="flex justify-between text-slate-600 items-center">
                         <span>Phí vận chuyển</span>
-                        <span id="summary-shipping-fee" class="font-bold text-slate-900 shrink-0">0 đ</span>
+                        <span id="summary-shipping-fee" class="price font-bold text-slate-900 shrink-0">0 đ</span>
                     </div>
 
                     <div class="border-t border-slate-200 pt-4 flex justify-between items-baseline">
                         <div>
-                            <span class="font-bold text-base sm:text-xl uppercase text-slate-900 tracking-wider">TỔNG
+                            <span
+                                class="font-tech font-bold text-base sm:text-xl uppercase text-slate-900 tracking-wider">TỔNG
                                 TIỀN</span>
                             <span class="block text-[12px] text-slate-400 font-normal">(Đã bao gồm thuế VAT)</span>
                         </div>
-                        <span id="summary-final-total" class="font-bold text-lg sm:text-xl text-slate-900">0 đ</span>
+                        <span id="summary-final-total" class="price font-bold text-lg sm:text-xl text-slate-900">0
+                            đ</span>
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit" id="btn-submit-order" disabled
-                        class="w-full py-4 bg-[#b0b0b0] text-white font-bold text-md sm:text-xl tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
+                        class="font-tech w-full py-4 bg-[#b0b0b0] text-white font-bold text-md sm:text-xl tracking-widest uppercase transition cursor-not-allowed text-center block rounded-none">
                         Thanh toán
                     </button>
                 </div>
@@ -291,44 +302,47 @@
         </form>
     </main>
 
-    <!-- FORM VOUCHER MODAL -->
-    <div id="voucher-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4 sm:p-6">
-        <div onclick="closeVoucherModal()" class="fixed inset-0 bg-black/50 transition-opacity"></div>
+    <!-- FORM VOUCHER MODAL (ĐỒNG BỘ 100% VỚI INDEX & INSIDE) -->
+    <div id="voucher-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-0 sm:p-6">
+        <div onclick="closeVoucherModal()" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm transition-opacity">
+        </div>
 
         <div id="voucher-panel"
-            class="fixed inset-y-0 right-0 w-full sm:relative sm:inset-auto sm:max-w-2xl sm:max-h-[940px] bg-white shadow-2xl flex flex-col justify-between transition-transform duration-300 transform translate-x-full sm:translate-x-0 z-10 rounded-none overflow-hidden">
+            class="fixed inset-0 w-full h-[100dvh] sm:relative sm:inset-auto sm:h-auto sm:max-w-2xl sm:max-h-[90vh] bg-white shadow-2xl flex flex-col justify-between transition-transform duration-300 transform translate-x-full sm:translate-x-0 z-10 rounded-none overflow-hidden">
 
-            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white shrink-0">
+            <!-- Header Modal -->
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="closeVoucherModal()"
-                        class="text-slate-800 hover:text-black sm:hidden">
-                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    <button type="button" onclick="closeVoucherModal()" class="text-slate-800 hover:text-black">
+                        <i data-lucide="arrow-left" class="w-6 h-6"></i>
                     </button>
-                    <h3 class="font-bold text-sm sm:text-base uppercase tracking-wider text-slate-900">MÃ ƯU ĐÃI</h3>
+                    <h3 class="font-tech text-lg font-black uppercase text-slate-900">MÃ ƯU ĐÃI</h3>
                 </div>
-                <button type="button" onclick="closeVoucherModal()" class="text-slate-400 hover:text-black">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button type="button" onclick="closeVoucherModal()" class="text-slate-400 hover:text-slate-900">
+                    <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
 
-            <div class="p-4 sm:p-5 border-b border-slate-100 bg-white shrink-0">
+            <!-- Khung nhập mã ưu đãi thủ công -->
+            <div class="p-5 bg-white border-b border-slate-100 shrink-0">
                 <div class="flex gap-2">
                     <input type="text" id="voucher-modal-input" placeholder="NHẬP MÃ ƯU ĐÃI"
-                        class="flex-1 px-3.5 py-2.5 border border-slate-200 text-xs sm:text-base font-bold uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-800 placeholder:text-slate-300 placeholder:font-normal">
+                        class="font-tech flex-1 border border-slate-300 px-4 py-3 text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 focus:outline-none focus:border-slate-900 placeholder:text-slate-300 placeholder:font-normal">
                     <button type="button" onclick="applyModalInputVoucher()"
-                        class="px-5 py-2.5 bg-[#dbe3f0] text-[#64748b] font-bold text-xs sm:text-base uppercase tracking-wider hover:bg-slate-900 hover:text-white transition cursor-pointer">
+                        class="font-tech px-6 py-3.5 bg-slate-200 text-slate-500 font-black text-sm sm:text-base uppercase tracking-widest hover:bg-slate-900 hover:text-white transition cursor-pointer">
                         ÁP DỤNG
                     </button>
                 </div>
             </div>
 
-            <div id="voucher-list-container"
-                class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#f8f9fa] custom-scroll">
+            <!-- Danh sách Voucher -->
+            <div id="voucher-list-container" class="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50 custom-scroll">
             </div>
 
+            <!-- Footer Modal -->
             <div class="p-4 sm:p-5 border-t border-slate-100 bg-white shrink-0">
                 <button type="button" onclick="closeVoucherModal()"
-                    class="w-full py-4 bg-[#030712] text-white font-bold text-md sm:text-xl uppercase tracking-widest hover:bg-black transition cursor-pointer">
+                    class="font-tech w-full bg-[#222222] text-white py-3.5 font-bold text-base sm:text-xl uppercase tracking-widest hover:bg-black transition cursor-pointer">
                     ÁP DỤNG
                 </button>
             </div>
@@ -338,7 +352,7 @@
 
     <!-- FOOTER -->
     <footer
-        class="bg-white border-t border-slate-200 py-6 text-center text-xs sm:text-base text-slate-400 font-bold uppercase tracking-wider mt-12">
+        class="font-tech bg-white border-t border-slate-200 py-6 text-center text-xs sm:text-base text-slate-400 font-bold uppercase tracking-wider mt-12">
         <p>© 2026 INSIDE⁺. Minimalist Concept Layout.</p>
     </footer>
 

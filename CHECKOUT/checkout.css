@@ -33,8 +33,19 @@ body {
 #quick-edit-drawer h3,
 #quick-edit-drawer button,
 #voucher-drawer h3,
-#voucher-drawer button {
+#voucher-drawer button,
+#voucher-modal h3,
+#voucher-modal button,
+#voucher-modal input {
     font-family: var(--font-display) !important;
+}
+
+#voucher-input::placeholder,
+#voucher-modal-input::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1 !important;
+    /* Điều chỉnh từ 0.4 đến 0.6 tùy độ mờ bạn muốn */
+    font-weight: 400 !important;
 }
 
 /* 2. Tiêu đề trang danh mục ("TẤT / VỚ") */

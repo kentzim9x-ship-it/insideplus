@@ -54,7 +54,7 @@
                     <a href="../index.html" onclick="handleLogoClick(this)" id="btn-logo-main" aria-label="INSIDE+"
                         class="inline-flex items-center justify-center group transition-all">
                         <svg viewBox="0 0 40 40"
-                            class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 group-hover:rotate-90"
+                            class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 md:group-hover:scale-110"
                             fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <!-- Cánh trên: bo góc dưới-phải & góc trên-trái -->
                             <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
@@ -107,10 +107,22 @@
             <div>
                 <!-- Header của Drawer: Đồng bộ chiều cao & vị trí nút X với Main Header -->
                 <div class="px-4 sm:px-8 h-20 flex items-center justify-between border-b border-slate-200/80">
-                    <a href="../index.html" onclick="handleDrawerNavItemClick(this)"
-                        class="font-tech inline-flex items-center font-black text-2xl tracking-tighter uppercase text-slate-900">
-                        <span>INSIDE</span>
-                        <span class="text-blue-500 font-black relative -top-2 left-1">+</span>
+                    <a href="../index.html" onclick="handleDrawerNavItemClick(this)" aria-label="INSIDE+"
+                        class="inline-flex items-center group">
+                        <svg viewBox="0 0 118 32" class="h-6 sm:h-7 w-auto" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Chữ INSIDE -->
+                            <text x="0" y="26" fill="#0F172A" font-family="'Space Grotesk', sans-serif"
+                                font-weight="700" font-size="28" letter-spacing="0.5">INSIDE</text>
+                            <!-- Dấu + cách điệu đồng bộ với Footer -->
+                            <g transform="translate(96, 2) scale(0.45)" fill="#0F172A"
+                                class="transition-colors duration-300 group-hover:fill-blue-600">
+                                <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
+                                <path d="M21 22H24V32C24 34.8 21.8 37 19 37H16V27C16 24.2 18.2 22 21 22Z" />
+                                <path d="M3 16H13C15.8 16 18 18.2 18 21V24H8C5.2 24 3 21.8 3 19V16Z" />
+                                <path d="M22 16H32C34.8 16 37 18.2 37 21V24H27C24.2 24 22 21.8 22 19V16Z" />
+                            </g>
+                        </svg>
                     </a>
                     <button onclick="handleCloseDrawerBtnClick(this)"
                         class="p-1 -mr-1 text-slate-900 hover:opacity-60 transition focus:outline-none">

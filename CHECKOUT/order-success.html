@@ -33,16 +33,25 @@
             <div class="flex items-center justify-between h-20 md:h-24">
 
                 <!-- Bên trái: Logo INSIDE+ đồng bộ font & kích thước với 404.html -->
-                <a href="../index.html"
-                    class="inline-flex items-center font-black text-xl md:text-2xl tracking-tighter uppercase group">
-                    <span class="text-slate-900">INSIDE</span>
-                    <span
-                        class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
+                <a href="../index.html" onclick="handleLogoClick(this)" id="btn-logo-main" aria-label="INSIDE+"
+                    class="inline-flex items-center justify-center group transition-all">
+                    <svg viewBox="0 0 40 40"
+                        class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 md:group-hover:scale-110"
+                        fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cánh trên: bo góc dưới-phải & góc trên-trái -->
+                        <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
+                        <!-- Cánh dưới: bo góc trên-trái & góc dưới-phải -->
+                        <path d="M21 22H24V32C24 34.8 21.8 37 19 37H16V27C16 24.2 18.2 22 21 22Z" />
+                        <!-- Cánh trái: bo góc trên-phải & góc dưới-trái -->
+                        <path d="M3 16H13C15.8 16 18 18.2 18 21V24H8C5.2 24 3 21.8 3 19V16Z" />
+                        <!-- Cánh phải: bo góc dưới-trái & góc trên-phải -->
+                        <path d="M22 16H32C34.8 16 37 18.2 37 21V24H27C24.2 24 22 21.8 22 19V16Z" />
+                    </svg>
                 </a>
 
                 <!-- Bên phải: Trạng thái đặt hàng thành công -->
                 <div
-                    class="flex items-center gap-1.5 text-xs sm:text-lg font-semibold uppercase tracking-wider text-emerald-600">
+                    class="font-tech flex items-center gap-1.5 text-xs sm:text-lg font-semibold uppercase tracking-wider text-emerald-600">
                     <i data-lucide="circle-check-big" class="w-6 h-6 text-emerald-600 shrink-0"></i>
                     <span class="hidden sm:inline">Đã đặt hàng thành công</span>
                 </div>
@@ -109,7 +118,7 @@
 
                     <div class="border-t border-slate-200/80 pt-2.5 flex justify-between items-center">
                         <span class="font-bold text-slate-900 text-sm sm:text-base">Tổng thanh toán</span>
-                        <span id="display-total-amount" class="font-bold text-base text-slate-900">...</span>
+                        <span id="display-total-amount" class="price font-bold text-base text-slate-900">...</span>
                     </div>
                 </div>
             </div>
@@ -123,13 +132,13 @@
 
                 <!-- Cột trái: Văn bản thông điệp theo kiểu mẫu -->
                 <div class="flex-1 text-left pr-2 sm:pr-4 space-y-1">
-                    <p class="font-extrabold text-sm sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
+                    <p class="font-tech font-extrabold text-sm sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
                         QUÉT MÃ QR
                     </p>
-                    <p class="font-medium text-[11px] sm:text-base text-slate-500 uppercase tracking-wider">
+                    <p class="font-tech font-medium text-[11px] sm:text-base text-slate-500 uppercase tracking-wider">
                         ĐỂ XEM VÀ TRA CỨU
                     </p>
-                    <p class="font-extrabold text-xs sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
+                    <p class="font-tech font-extrabold text-xs sm:text-base text-slate-800 uppercase tracking-wider leading-snug">
                         CHI TIẾT ĐƠN HÀNG
                     </p>
                 </div>
@@ -147,7 +156,7 @@
             <!-- NÚT HÀNH ĐỘNG (Đã thu nhỏ font-size ở bản Mobile: text-[11px] sm:text-sm) -->
             <div class="space-y-3 pt-1">
                 <a href="../index.html"
-                    class="w-full py-3.5 sm:py-4 px-3 bg-[#18181b] hover:bg-black text-white font-bold text-sm sm:text-base uppercase tracking-wider sm:tracking-widest rounded-full transition duration-200 shadow-md inline-block text-center">
+                    class="font-tech w-full py-3.5 sm:py-4 px-3 bg-[#18181b] hover:bg-black text-white font-bold text-sm sm:text-base uppercase tracking-wider sm:tracking-widest rounded-full transition duration-200 shadow-md inline-block text-center">
                     TIẾP TỤC MUA SẮM
                 </a>
 
@@ -166,7 +175,7 @@
 
     <!-- FOOTER -->
     <footer
-        class="bg-white border-t border-slate-200 py-6 text-center text-xs sm:text-base text-slate-400 font-bold uppercase tracking-wider mt-8">
+        class="font-tech border-t border-slate-200 py-6 text-center text-xs sm:text-base text-slate-400 font-bold uppercase tracking-wider mt-8">
         <p>© 2026 INSIDE⁺. Minimalist Concept Layout.</p>
     </footer>
 
