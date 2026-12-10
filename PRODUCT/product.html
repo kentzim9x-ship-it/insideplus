@@ -49,11 +49,22 @@
                         class="md:hidden text-slate-900 p-1 focus:outline-none"><i
                             data-lucide="text-align-justify-start" class="w-6 h-6"></i></button>
                 </div>
+                <!-- Logo biểu tượng dấu + cách điệu (tự động đổi Trắng <-> Đen theo Header) -->
                 <div class="w-1/3 flex items-center justify-center text-center">
-                    <a href="../index.html" id="header-logo-link" onclick="handleLogoClick(this)"
-                        class="inline-flex items-center font-black text-2xl md:text-3xl tracking-tighter uppercase group">
-                        <span class="text-slate-900">INSIDE</span><span
-                            class="text-blue-500 font-black relative -top-2 md:-top-2.5 left-1 md:left-1.5 group-hover:rotate-90 transition transform inline-block">+</span>
+                    <a href="../index.html" onclick="handleLogoClick(this)" id="btn-logo-main" aria-label="INSIDE+"
+                        class="inline-flex items-center justify-center group transition-all">
+                        <svg viewBox="0 0 40 40"
+                            class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 group-hover:rotate-90"
+                            fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cánh trên: bo góc dưới-phải & góc trên-trái -->
+                            <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
+                            <!-- Cánh dưới: bo góc trên-trái & góc dưới-phải -->
+                            <path d="M21 22H24V32C24 34.8 21.8 37 19 37H16V27C16 24.2 18.2 22 21 22Z" />
+                            <!-- Cánh trái: bo góc trên-phải & góc dưới-trái -->
+                            <path d="M3 16H13C15.8 16 18 18.2 18 21V24H8C5.2 24 3 21.8 3 19V16Z" />
+                            <!-- Cánh phải: bo góc dưới-trái & góc trên-phải -->
+                            <path d="M22 16H32C34.8 16 37 18.2 37 21V24H27C24.2 24 22 21.8 22 19V16Z" />
+                        </svg>
                     </a>
                 </div>
                 <div class="w-1/3 flex items-center justify-end gap-6">
@@ -277,9 +288,21 @@
         <div
             class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-100">
             <div class="space-y-4">
-                <a href="../index.html"
-                    class="font-tech inline-flex items-center font-black text-xl sm:text-2xl tracking-tighter uppercase"><span>INSIDE</span><span
-                        class="text-blue-500 font-black relative -top-2 left-1">+</span></a>
+                <a href="../index.html" aria-label="INSIDE+" class="inline-flex items-center group">
+                    <svg viewBox="0 0 118 32" class="h-6 sm:h-7 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Chữ INSIDE -->
+                        <text x="0" y="26" fill="#0F172A" font-family="'Space Grotesk', sans-serif" font-weight="700"
+                            font-size="28" letter-spacing="0.5">INSIDE</text>
+                        <!-- Dấu + cách điệu nằm sát chữ E và đứng cao hơn một chút (x=96, y=2) -->
+                        <g transform="translate(96, 2) scale(0.45)" fill="#0F172A"
+                            class="transition-colors duration-300 group-hover:fill-blue-600">
+                            <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
+                            <path d="M21 22H24V32C24 34.8 21.8 37 19 37H16V27C16 24.2 18.2 22 21 22Z" />
+                            <path d="M3 16H13C15.8 16 18 18.2 18 21V24H8C5.2 24 3 21.8 3 19V16Z" />
+                            <path d="M22 16H32C34.8 16 37 18.2 37 21V24H27C24.2 24 22 21.8 22 19V16Z" />
+                        </g>
+                    </svg>
+                </a>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">Thời trang tối giản, vớ và phục
                     trang nam
                     giới phong cách Minimalist.</p>

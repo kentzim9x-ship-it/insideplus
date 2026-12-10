@@ -71,6 +71,21 @@ p,
     font-weight: 600;
 }
 
+/* Trạng thái mặc định trên đầu trang: SVG màu trắng */
+#main-header .logo-main svg,
+#main-header a svg {
+    color: #ffffff !important;
+    transition: color 0.3s ease !important;
+}
+
+/* Trạng thái hover hoặc cuộn trang: SVG chuyển sang màu đen */
+#main-header:hover .logo-main svg,
+#main-header:hover a svg,
+#main-header.scrolled .logo-main svg,
+#main-header.scrolled a svg {
+    color: #0f172a !important;
+}
+
 /* --- PROMO MARQUEE BAR --- */
 #promo-marquee-bar {
     height: 32px;

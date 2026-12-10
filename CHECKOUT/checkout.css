@@ -71,6 +71,14 @@ p,
     font-weight: 600;
 }
 
+/* Trạng thái hover hoặc cuộn trang: SVG chuyển sang màu đen */
+#main-header:hover .logo-main svg,
+#main-header:hover a svg,
+#main-header.scrolled .logo-main svg,
+#main-header.scrolled a svg {
+    color: #0f172a !important;
+}
+
 #main-header {
     height: 4.5rem !important;
     display: flex !important;
