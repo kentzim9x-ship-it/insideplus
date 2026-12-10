@@ -58,17 +58,15 @@
                     </nav>
                     <!-- Nút mở Menu Mobile (Bên trái) -->
                     <button onclick="handleMenuBtnClick(this)" id="btn-mobile-menu"
-                        class="md:hidden text-slate-900 p-1 focus:outline-none">
-                        <i data-lucide="text-align-justify-start" class="w-6 h-6"></i>
-                    </button>
+                        class="md:hidden text-slate-900 p-1 focus:outline-none"><i data-lucide="text-align-start"
+                            class="w-6 h-6"></i></button>
                 </div>
-
                 <!-- Logo biểu tượng dấu + cách điệu (tự động đổi Trắng <-> Đen theo Header) -->
                 <div class="w-1/3 flex items-center justify-center text-center">
                     <a href="../index.html" onclick="handleLogoClick(this)" id="btn-logo-main" aria-label="INSIDE+"
                         class="inline-flex items-center justify-center group transition-all">
                         <svg viewBox="0 0 40 40"
-                            class="w-8 h-8 md:w-10 md:h-10 logo-main transition-transform duration-300 md:group-hover:scale-110"
+                            class="w-10 h-10 md:w-12 md:h-12 logo-main transition-transform duration-300 md:group-hover:scale-110"
                             fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <!-- Cánh trên: bo góc dưới-phải & góc trên-trái -->
                             <path d="M21 3H24V13C24 15.8 21.8 18 19 18H16V8C16 5.2 18.2 3 21 3Z" />
@@ -231,9 +229,13 @@
                             <span>Tìm kiếm</span>
                         </button>
                         <button type="button" onclick="toggleMobileNavDrawer(); openCartModal();"
-                            class="flex items-center justify-center gap-2 py-3 px-3 border border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-900 active:bg-slate-100 transition">
-                            <i data-lucide="handbag" class="w-4 h-4 stroke-[2]"></i>
-                            <span>Giỏ hàng</span>
+                            class="flex items-center justify-center gap-1.5 py-3 px-3 border border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-900 active:bg-slate-100 transition">
+                            <i data-lucide="handbag" class="w-4 h-4 stroke-[2] shrink-0"></i>
+                            <span class="inline-flex items-start">
+                                <span>Giỏ hàng</span>
+                                <span
+                                    class="mobile-drawer-cart-badge price -mt-1.5 ml-0.5 bg-[#b91c1c] text-white text-[10px] font-bold w-4 h-4 px-1 rounded-full inline-flex items-center justify-center leading-none shrink-0 hidden">0</span>
+                            </span>
                         </button>
                     </div>
 

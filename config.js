@@ -598,9 +598,10 @@ function updateCartBadge() {
     const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     const desktopBadges = document.querySelectorAll('#cart-badge-desktop');
     const mobileBadges = document.querySelectorAll('#cart-badge-mobile');
+    const drawerBadges = document.querySelectorAll('.mobile-drawer-cart-badge');
     const modalBadges = document.querySelectorAll('#cart-modal-title-badge');
 
-    [...desktopBadges, ...mobileBadges, ...modalBadges].forEach(badge => {
+    [...desktopBadges, ...mobileBadges, ...drawerBadges, ...modalBadges].forEach(badge => {
         if (!badge) return;
         if (totalCount > 0) {
             badge.innerText = totalCount;
@@ -860,10 +861,10 @@ function renderCartModalContent() {
                             </button>
                             <div id="item-menu-${idx}" class="absolute right-0 top-7 w-48 bg-white border border-slate-200 shadow-xl hidden z-20 py-1 text-sm sm:text-base">
                                 <button onclick="openQuickEdit(${idx})" class="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Sửa màu sắc, size
+                                    <i data-lucide="diagram-sankey" class="w-3.5 h-3.5"></i> Sửa màu sắc, size
                                 </button>
                                 <button onclick="removeCartItem(${idx})" class="w-full text-left px-3 py-2 text-red-600 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa sản phẩm
+                                    <i data-lucide="mop-sparkles" class="w-3.5 h-3.5"></i> Xóa sản phẩm
                                 </button>
                             </div>
                         </div>
