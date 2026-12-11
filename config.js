@@ -577,8 +577,27 @@ function showCartToast(message) {
 
     const toast = document.createElement('div');
     toast.id = 'cart-toast-msg';
-    toast.className = `fixed left-0 right-0 w-full sm:left-auto sm:right-0 sm:w-auto sm:max-w-md ${zIndexClass} bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-sm sm:text-base animate-slide-in-right rounded-none sm:rounded-l-sm sm:rounded-r-none`;
+    // Bỏ sm:w-auto và sm:max-w-md để gán chiều rộng đồng bộ với #cart-panel trên PC
+    toast.className = `fixed left-0 right-0 w-full sm:left-auto sm:right-0 ${zIndexClass} bg-[#1d3b8a] text-white px-4 py-3 shadow-2xl flex items-center gap-3 text-sm sm:text-base animate-slide-in-right rounded-none`;
     toast.style.top = `${topOffset}px`;
+
+    // Đồng bộ độ rộng trên giao diện PC (>= 640px) bằng với form giỏ hàng (#cart-panel)
+    if (window.innerWidth >= 640) {
+        const cartPanel = document.getElementById('cart-panel');
+        let desktopCartWidth = 560; // Giá trị mặc định dự phòng (khớp unifyVoucherFormUI)
+
+        if (cartPanel) {
+            const rectWidth = cartPanel.getBoundingClientRect().width;
+            if (rectWidth > 0) {
+                desktopCartWidth = Math.round(rectWidth);
+            } else if (cartPanel.style.width) {
+                desktopCartWidth = parseInt(cartPanel.style.width, 10) || 560;
+            }
+        }
+
+        toast.style.width = `${desktopCartWidth}px`;
+        toast.style.maxWidth = '100vw';
+    }
 
     toast.innerHTML = `
         <i data-lucide="info" class="w-4 h-4 shrink-0 text-blue-200"></i>
@@ -833,16 +852,43 @@ function renderCartModalContent() {
         );
 
         const stockCheck = checkProductStock(item.productId, item.colorName, item.size, item.quantity);
+        const isItemOutOfStock = stockCheck.isOutOfStock || stockCheck.maxStock === 0;
         let stockWarningHtml = '';
+        let imageStockOverlayHtml = '';
 
-        if (!stockCheck.valid || item.quantity > stockCheck.maxStock) {
+        // 1. Dải thông báo mờ trên ảnh (Architectural Floating Strip)
+        if (isItemOutOfStock) {
+            imageStockOverlayHtml = `
+                <div class="font-tech absolute bottom-1.5 inset-x-1.5 bg-white/90 backdrop-blur-md border border-red-200/80 py-1 px-2 flex items-center justify-center gap-1.5 pointer-events-none select-none">
+                    <span class="w-1.5 h-1.5 bg-red-600 shrink-0"></span>
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-red-600 leading-none">Hết hàng</span>
+                </div>
+            `;
+        } else if (stockCheck.maxStock < 20) {
+            imageStockOverlayHtml = `
+                <div class="font-tech absolute bottom-1.5 inset-x-1.5 bg-white/85 backdrop-blur-md border border-slate-200/80 py-1 px-2 flex items-center justify-center gap-1.5 pointer-events-none select-none">
+                    <span class="w-1.5 h-1.5 bg-amber-500 animate-pulse shrink-0"></span>
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-slate-900 leading-none">Sắp hết hàng</span>
+                </div>
+            `;
+        }
+
+        // 2. Bật cờ hasStockError để tự động disable nút Thanh toán nếu HẾT HÀNG hoặc VƯỢT TỒN KHO
+        if (isItemOutOfStock) {
             hasStockError = true;
-            stockWarningHtml = `<p class="text-red-600 font-bold text-sm sm:text-base pt-1.5">* Vượt quá số lượng tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
+            stockWarningHtml = `<p class="text-red-600 font-bold text-xs sm:text-sm pt-1.5">* Sản phẩm hiện đã hết hàng, vui lòng xóa hoặc đổi size khác</p>`;
+        } else if (!stockCheck.valid || item.quantity > stockCheck.maxStock) {
+            hasStockError = true;
+            stockWarningHtml = `<p class="text-red-600 font-bold text-xs sm:text-sm pt-1.5">* Vượt quá số lượng tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
         }
 
         return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-stretch relative group w-full">
-            <!-- Ảnh sản phẩm -->
-            <img src="${item.image}" class="w-32 h-32 sm:w-40 sm:h-40 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
+            <!-- Khung ảnh sản phẩm + dải cảnh báo mờ ở mép dưới -->
+            <div class="relative w-32 h-32 sm:w-40 sm:h-40 bg-slate-100 shrink-0 overflow-hidden cursor-pointer"
+                 onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
+                <img src="${item.image}" class="w-full h-full object-cover ${stockCheck.isOutOfStock || stockCheck.maxStock === 0 ? 'opacity-60' : ''}">
+                ${imageStockOverlayHtml}
+            </div>
             
             <!-- Cột nội dung bên phải: dùng flex-col justify-between để tự động căn đáy ngang bằng ảnh -->
             <div class="flex-1 min-w-0 flex flex-col justify-between">
@@ -1083,6 +1129,12 @@ function handleCheckoutRedirect() {
 
     for (let item of cartItems) {
         const stockCheck = checkProductStock(item.productId, item.colorName, item.size, item.quantity);
+        if (stockCheck.isOutOfStock || stockCheck.maxStock === 0) {
+            if (typeof showCartToast === 'function') {
+                showCartToast(`Sản phẩm "${item.name}" (${item.colorName} - Size ${item.size}) đã hết hàng. Vui lòng xóa hoặc chọn phân loại khác!`);
+            }
+            return;
+        }
         if (!stockCheck.valid) {
             if (typeof showCartToast === 'function') {
                 showCartToast(`Sản phẩm "${item.name}" (${item.colorName} - Size ${item.size}) vượt quá tồn kho (Còn lại: ${stockCheck.maxStock}). Vui lòng điều chỉnh lại!`);

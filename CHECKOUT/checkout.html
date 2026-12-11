@@ -32,7 +32,8 @@
 
                 <!-- Bên trái (1/3): Nút quay lại -->
                 <div class="w-1/3 flex items-center justify-start">
-                    <a href="javascript:history.back()"
+                    <a href="../index.html"
+                        onclick="event.preventDefault(); sessionStorage.setItem('auto_open_cart', 'true'); if (window.history.length > 1) { history.back(); } else { window.location.href = '../index.html'; }"
                         class="font-tech flex items-center gap-2 text-slate-600 hover:text-black font-semibold text-xs sm:text-lg uppercase tracking-wider">
                         <i data-lucide="move-left" class="w-6 h-6"></i>
                         <span class="hidden sm:inline">Quay lại giỏ hàng</span>

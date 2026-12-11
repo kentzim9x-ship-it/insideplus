@@ -76,6 +76,28 @@ function buildOrderPayload() {
 async function handlePlaceOrder(e) {
     if (e) e.preventDefault();
 
+    // Kiểm tra lại tồn kho trước khi gửi đơn hàng
+    if (typeof ensureAllProductsLoaded === 'function') {
+        await ensureAllProductsLoaded();
+    }
+    const currentCart = JSON.parse(localStorage.getItem('inside_cart') || '[]');
+    for (let item of currentCart) {
+        const stockCheck = typeof checkProductStock === 'function'
+            ? checkProductStock(item.productId, item.colorName, item.size, item.quantity)
+            : { valid: true, maxStock: 999, isOutOfStock: false };
+
+        if (stockCheck.isOutOfStock || stockCheck.maxStock === 0) {
+            renderCheckoutSummary();
+            showCartToast(`Sản phẩm "${item.name}" (${item.colorName} - Size ${item.size}) đã hết hàng. Vui lòng quay lại giỏ hàng để điều chỉnh!`);
+            return;
+        }
+        if (!stockCheck.valid) {
+            renderCheckoutSummary();
+            showCartToast(`Sản phẩm "${item.name}" (${item.colorName} - Size ${item.size}) vượt quá tồn kho (Còn lại: ${stockCheck.maxStock})!`);
+            return;
+        }
+    }
+
     const submitBtn = document.getElementById('btn-submit-order');
     const originalBtnText = submitBtn ? submitBtn.innerText : 'Thanh toán';
 
@@ -198,6 +220,9 @@ function attachSessionInputListeners() {
 }
 
 // 6. CHECK DỮ LIỆU BẮT BUỘC
+let hasCheckoutStockError = false;
+
+// 6. CHECK DỮ LIỆU BẮT BUỘC + TÌNH TRẠNG TỒN KHO
 function validateShippingForm() {
     const fullname = document.getElementById('fullname')?.value.trim() || '';
     const phone = document.getElementById('phone')?.value.trim() || '';
@@ -210,28 +235,31 @@ function validateShippingForm() {
     // Email không bắt buộc: để trống vẫn hợp lệ, chỉ báo sai nếu khách gõ sai định dạng
     const isEmailValid = email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const isValid = fullname.length >= 2 && isPhoneValid && isEmailValid && province !== '' && ward !== '' && address.length >= 3;
+    const isFormValid = fullname.length >= 2 && isPhoneValid && isEmailValid && province !== '' && ward !== '' && address.length >= 3;
+    const canSubmit = isFormValid && !hasCheckoutStockError;
 
     const paymentBlock = document.getElementById('payment-methods-block');
     const submitBtn = document.getElementById('btn-submit-order');
 
-    if (isValid) {
+    if (isFormValid) {
         if (paymentBlock) paymentBlock.classList.remove('hidden');
-        if (submitBtn) {
+    } else {
+        if (paymentBlock) paymentBlock.classList.add('hidden');
+    }
+
+    if (submitBtn) {
+        if (canSubmit) {
             submitBtn.disabled = false;
             submitBtn.classList.remove('bg-[#b0b0b0]', 'cursor-not-allowed');
             submitBtn.classList.add('bg-slate-950', 'hover:bg-black', 'cursor-pointer');
-        }
-    } else {
-        if (paymentBlock) paymentBlock.classList.add('hidden');
-        if (submitBtn) {
+        } else {
             submitBtn.disabled = true;
             submitBtn.classList.add('bg-[#b0b0b0]', 'cursor-not-allowed');
             submitBtn.classList.remove('bg-slate-950', 'hover:bg-black', 'cursor-pointer');
         }
     }
 
-    return isValid;
+    return canSubmit;
 }
 
 let isDetailsExpanded = true;
@@ -420,6 +448,7 @@ function renderCheckoutSummary() {
 
     let originalSubtotal = 0;
     let directDiscount = 0;
+    hasCheckoutStockError = false;
 
     detailsDiv.innerHTML = cartItems.map(item => {
         const actualPrice = Number(item.price) || 0;
@@ -431,7 +460,6 @@ function renderCheckoutSummary() {
         originalSubtotal += itemOrigPrice * item.quantity;
         directDiscount += (itemOrigPrice - actualPrice) * item.quantity;
 
-        // Tìm sản phẩm gốc trong các biến dữ liệu toàn cục (nếu có)
         const allProductSources = [
             ...(typeof PRODUCTS !== 'undefined' ? PRODUCTS : []),
             ...(typeof ALL_PRODUCTS !== 'undefined' ? ALL_PRODUCTS : []),
@@ -448,11 +476,43 @@ function renderCheckoutSummary() {
             matchedProd?.tag || matchedProd?.badge || matchedProd?.label || matchedProd?.category || '';
         const productTag = Array.isArray(rawTag) ? rawTag[0] : rawTag;
 
+        // --- KIỂM TRA TỒN KHO & TẠO NHÃN MỜ TRÊN ẢNH ---
+        const stockCheck = typeof checkProductStock === 'function'
+            ? checkProductStock(item.productId, item.colorName, item.size, item.quantity)
+            : { valid: true, maxStock: 999, isOutOfStock: false };
+
+        const isItemOutOfStock = stockCheck.isOutOfStock || stockCheck.maxStock === 0;
+        let imageStockOverlayHtml = '';
+        let stockWarningHtml = '';
+
+        if (isItemOutOfStock) {
+            imageStockOverlayHtml = `
+                <div class="font-tech absolute bottom-1 inset-x-1 bg-white/90 backdrop-blur-md border border-red-200/80 py-0.5 px-1 flex items-center justify-center gap-1 pointer-events-none select-none">
+                    <span class="w-1 h-1 bg-red-600 shrink-0"></span>
+                    <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-red-600 leading-none truncate">Hết hàng</span>
+                </div>
+            `;
+            hasCheckoutStockError = true;
+            stockWarningHtml = `<p class="text-red-600 font-bold text-[11px] pt-1 leading-tight">* Sản phẩm đã hết hàng, vui lòng quay lại giỏ hàng để điều chỉnh</p>`;
+        } else if (stockCheck.maxStock < 20) {
+            imageStockOverlayHtml = `
+                <div class="font-tech absolute bottom-1 inset-x-1 bg-white/85 backdrop-blur-md border border-slate-200/80 py-0.5 px-1 flex items-center justify-center gap-1 pointer-events-none select-none">
+                    <span class="w-1 h-1 bg-amber-500 animate-pulse shrink-0"></span>
+                    <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-slate-900 leading-none truncate">Sắp hết hàng</span>
+                </div>
+            `;
+        }
+
+        if (!isItemOutOfStock && (!stockCheck.valid || item.quantity > stockCheck.maxStock)) {
+            hasCheckoutStockError = true;
+            stockWarningHtml = `<p class="text-red-600 font-bold text-[11px] pt-1 leading-tight">* Vượt quá tồn kho (Còn lại: ${stockCheck.maxStock})</p>`;
+        }
 
         return `
             <div class="flex gap-3.5 items-stretch py-2.5 border-b border-slate-50 last:border-0">
-                <div class="w-20 sm:w-24 h-20 sm:h-24 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0">
-                    <img src="${item.image}" class="w-full h-full object-cover block">
+                <div class="relative w-20 sm:w-24 h-20 sm:h-24 bg-[#f8f8f8] rounded-none overflow-hidden shrink-0">
+                    <img src="${item.image}" class="w-full h-full object-cover block ${isItemOutOfStock ? 'opacity-60' : ''}">
+                    ${imageStockOverlayHtml}
                 </div>
                 <div class="flex-1 min-w-0 flex flex-col justify-between">
                     <div class="flex flex-col items-start">
@@ -460,12 +520,15 @@ function renderCheckoutSummary() {
                         <h4 class="font-semibold text-sm sm:text-base text-slate-900 truncate w-full leading-none">${item.name}</h4>
                         <p class="!text-[11px] !leading-none text-slate-400 mt-1.5">${item.colorName || 'Đen'} - ${item.productId || 'SK001'} | ${item.size || 'S'}</p>
                     </div>
-                    <div class="flex items-center gap-2 whitespace-nowrap leading-none">
-                        <span class="font-medium text-sm sm:text-base text-slate-900 leading-none">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
-                        ${hasDiscount ? `
-                            <span class="text-slate-400 line-through text-[13px] leading-none">${(rawOrigPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
-                            <span class="bg-slate-100 text-slate-600 px-1 py-[1px] text-[11px] font-medium leading-none">-${discountPercent}%</span>
-                        ` : ''}
+                    <div class="pt-1.5">
+                        <div class="flex items-center gap-2 whitespace-nowrap leading-none">
+                            <span class="font-medium text-sm sm:text-base text-slate-900 leading-none">${(actualPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
+                            ${hasDiscount ? `
+                                <span class="text-slate-400 line-through text-[13px] leading-none">${(rawOrigPrice * item.quantity).toLocaleString('vi-VN')} đ</span>
+                                <span class="bg-slate-100 text-slate-600 px-1 py-[1px] text-[11px] font-medium leading-none">-${discountPercent}%</span>
+                            ` : ''}
+                        </div>
+                        ${stockWarningHtml}
                     </div>
                 </div>
                 <span class="font-bold text-sm sm:text-base text-slate-800 shrink-0 self-center">x ${item.quantity}</span>
@@ -598,6 +661,9 @@ function renderCheckoutSummary() {
 
     if (subtotalEl) subtotalEl.innerText = originalSubtotal.toLocaleString('vi-VN') + ' đ';
     if (finalTotalEl) finalTotalEl.innerText = finalTotal.toLocaleString('vi-VN') + ' đ';
+
+    // Cập nhật trạng thái nút Thanh toán ngay khi kiểm tra xong tồn kho
+    validateShippingForm();
 }
 
 // Hàm viết hoa chữ cái đầu mỗi từ (hỗ trợ tiếng Việt)
@@ -625,6 +691,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCheckoutSummary();
     attachSessionInputListeners();
     if (window.lucide) lucide.createIcons();
+
+    // Nạp dữ liệu kho mới nhất từ JSON rồi cập nhật lại giao diện & trạng thái nút Thanh toán
+    if (typeof ensureAllProductsLoaded === 'function') {
+        ensureAllProductsLoaded().then(() => {
+            renderCheckoutSummary();
+        });
+    }
 
     const checkoutForm = document.querySelector('form');
     if (checkoutForm) {
