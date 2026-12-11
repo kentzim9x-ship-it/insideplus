@@ -842,7 +842,7 @@ function renderCartModalContent() {
 
         return `<div class="flex gap-4 py-5 px-4 border-b border-slate-100 bg-white items-stretch relative group w-full">
             <!-- Ảnh sản phẩm -->
-            <img src="${item.image}" class="w-28 h-28 sm:w-40 sm:h-40 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
+            <img src="${item.image}" class="w-32 h-32 sm:w-40 sm:h-40 object-cover bg-slate-100 cursor-pointer shrink-0" onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
             
             <!-- Cột nội dung bên phải: dùng flex-col justify-between để tự động căn đáy ngang bằng ảnh -->
             <div class="flex-1 min-w-0 flex flex-col justify-between">
