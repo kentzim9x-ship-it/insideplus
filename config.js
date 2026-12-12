@@ -866,7 +866,7 @@ function renderCartModalContent() {
             `;
         } else if (stockCheck.maxStock < 20) {
             imageStockOverlayHtml = `
-                <div class="font-tech absolute bottom-1.5 inset-x-1.5 bg-white/85 backdrop-blur-md border border-slate-200/80 py-1 px-2 flex items-center justify-center gap-1.5 pointer-events-none select-none">
+                <div class="font-tech absolute bottom-0.5 sm:bottom-1.5 inset-x-1.5 bg-white/85 backdrop-blur-md border border-slate-200/80 py-1 px-2 flex items-center justify-center gap-1.5 pointer-events-none select-none">
                     <span class="w-1.5 h-1.5 bg-amber-500 animate-pulse shrink-0"></span>
                     <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-slate-900 leading-none">Sắp hết hàng</span>
                 </div>
@@ -1670,7 +1670,11 @@ function updateQuickAddModalDOM() {
     let isBtnDisabled = false;
 
     if (!quickAddToCartSize) {
-        stockBadgeHtml = `<span class="bg-[#222222] text-white text-[13px] px-2 py-0.5 font-medium rounded-xs">Chọn kích cỡ</span>`;
+        stockBadgeHtml = `
+            <span class="inline-block bg-[#f8f9fa] text-slate-800 border-l-2 border-slate-900 text-[11px] uppercase tracking-[0.1em] px-2.5 py-0.5 font-semibold">
+                Chọn kích cỡ
+            </span>
+        `;
         isBtnDisabled = true;
     } else if (selectedSizeObj) {
         const isOutOfStock = selectedSizeObj.outOfStock || Number(selectedSizeObj.stock) === 0;
@@ -1797,7 +1801,11 @@ function renderQuickAddToCartModalContent() {
     let maxStock = 999;
 
     if (!quickAddToCartSize) {
-        stockBadgeHtml = `<span class="bg-[#222222] text-white text-[13px] px-2 py-0.5 font-medium rounded-xs">Chọn kích cỡ</span>`;
+        stockBadgeHtml = `
+            <span class="inline-block bg-[#f8f9fa] text-slate-800 border-l-2 border-slate-900 text-[11px] uppercase tracking-[0.1em] px-2.5 py-0.5 font-semibold">
+                Chọn kích cỡ
+            </span>
+        `;
         isBtnDisabled = true;
     } else if (selectedSizeObj) {
         const isOutOfStock = selectedSizeObj.outOfStock || Number(selectedSizeObj.stock) === 0;
