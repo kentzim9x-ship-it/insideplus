@@ -1,3 +1,33 @@
+function resolveAssetUrl(rawUrl, fallbackUrl = '') {
+    let url = String(rawUrl || '').trim();
+    if (!url) return fallbackUrl;
+
+    // Nếu trên Sheet nhập dạng mảng JSON ["assets/..."] thì parse ra lấy phần tử đầu
+    if (url.startsWith('[') && url.endsWith(']')) {
+        try {
+            const parsed = JSON.parse(url);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                url = String(parsed[0] || '').trim();
+            }
+        } catch (e) {
+            url = url.replace(/^\[|\]$/g, '').trim();
+        }
+    }
+
+    url = url.replace(/^["']|["']$/g, '').trim();
+    if (!url) return fallbackUrl;
+
+    // Giữ nguyên nếu là link http/https bên ngoài hoặc data URI
+    if (/^(https?:\/\/|data:)/i.test(url)) return url;
+
+    // Kiểm tra xem trang hiện tại có đang nằm trong thư mục con không
+    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
+    const prefix = isSubFolder ? '../' : './';
+
+    // Xóa các dấu /, ./ hoặc ../ thừa ở đầu rồi ghép prefix chuẩn
+    return prefix + url.replace(/^(\.\/|\.\.\/|\/)+/, '');
+}
+
 // --- 1. CẤU HÌNH KHO CỐ ĐỊNH & PHÍ VẬN CHUYỂN ---
 const WAREHOUSE_CONFIG = {
     name: "Kho Tổng INSIDE+",
@@ -108,11 +138,7 @@ function processRawVouchersData(data) {
         const isShipping = String(isShippingRaw).trim().toUpperCase() === 'TRUE' || isShippingRaw === true;
 
         let rawUrlImg = item.url_img || item.URL_IMG || item.urlImg || item.image || '';
-        if (typeof cleanImageUrl === 'function') {
-            rawUrlImg = cleanImageUrl(rawUrlImg);
-        } else {
-            rawUrlImg = rawUrlImg.toString().replace(/^\[|\]$/g, '').trim();
-        }
+        const resolvedUrlImg = resolveAssetUrl(rawUrlImg, '');
 
         return {
             code: String(item.code || '').trim().toUpperCase(),
@@ -123,7 +149,7 @@ function processRawVouchersData(data) {
             discountValue: Number(String(item.discountValue || 0).replace(/[^0-9]/g, '')) || 0,
             isBadge: hasBadge,
             isShipping: isShipping,
-            urlImg: rawUrlImg
+            urlImg: resolvedUrlImg
         };
     });
 
@@ -136,7 +162,7 @@ function processRawVouchersData(data) {
     }
     saveActiveVouchersToStorage();
 
-    // Lọc badge voucher và lưu cache
+    // Lọc badge voucher và luôn cập nhật cache mới nhất
     const firstBadge = availableVouchers.find(v => v.isBadge === true);
     if (firstBadge) {
         localStorage.setItem('inside_cached_badge_voucher', JSON.stringify(firstBadge));
@@ -144,6 +170,8 @@ function processRawVouchersData(data) {
             const imgPreload = new Image();
             imgPreload.src = firstBadge.urlImg;
         }
+    } else {
+        localStorage.removeItem('inside_cached_badge_voucher');
     }
 
     if (typeof renderVoucherList === 'function') renderVoucherList();
@@ -279,26 +307,9 @@ async function ensureAllProductsLoaded() {
     return cachedAllProductsMap;
 }
 
-function resolveAssetUrl(rawUrl, fallbackUrl = '') {
-    let url = String(rawUrl || '').replace(/^\[|\]$/g, '').replace(/^["']|["']$/g, '').trim();
-    if (!url) return fallbackUrl;
-
-    // Giữ nguyên nếu là link http/https bên ngoài hoặc data URI
-    if (/^(https?:\/\/|data:)/i.test(url)) return url;
-
-    // Kiểm tra xem trang hiện tại có đang nằm trong thư mục con không
-    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
-    const prefix = isSubFolder ? '../' : './';
-
-    // Xóa các dấu /, ./ hoặc ../ thừa ở đầu rồi ghép prefix chuẩn
-    return prefix + url.replace(/^(\.\/|\.\.\/|\/)+/, '');
-}
-
 function renderAndShowBadgeModalContent(badgeVoucher) {
-    const bgImage = resolveAssetUrl(
-        badgeVoucher.urlImg,
-        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000'
-    );
+    const fallbackBanner = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000';
+    const bgImage = resolveAssetUrl(badgeVoucher.urlImg, fallbackBanner);
 
     let modal = document.getElementById('voucher-badge-modal');
     if (!modal) {
