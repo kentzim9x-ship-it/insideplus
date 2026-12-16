@@ -47,12 +47,15 @@ function loadVisualFilterCategories() {
                     if (rawImg.startsWith('[') && rawImg.endsWith(']')) {
                         rawImg = rawImg.slice(1, -1).trim();
                     }
+                    const resolvedImg = typeof resolveAssetUrl === 'function'
+                        ? resolveAssetUrl(rawImg)
+                        : (rawImg && !/^https?:\/\//i.test(rawImg) ? '../' + rawImg.replace(/^(\.\/|\.\.\/)+/, '') : rawImg);
 
                     return {
-                        id: rawId,                  // VD: 'BRIEF', 'CONGAN', 'OVERSIZE'
-                        typeLabel: rawTypeLabel,    // VD: 'Quần lót Brief', 'Tất Cổ Ngắn' (dùng cho thanh ảnh ngang)
-                        styleValue: rawStyleValue,  // VD: 'Brief', 'Cổ Ngắn' (dùng cho bảng Lọc sản phẩm)
-                        image: rawImg
+                        id: rawId,
+                        typeLabel: rawTypeLabel,
+                        styleValue: rawStyleValue,
+                        image: resolvedImg
                     };
                 });
 
@@ -81,12 +84,15 @@ function loadVisualFilterCategories() {
                             if (rawImg.startsWith('[') && rawImg.endsWith(']')) {
                                 rawImg = rawImg.slice(1, -1).trim();
                             }
+                            const resolvedImg = typeof resolveAssetUrl === 'function'
+                                ? resolveAssetUrl(rawImg)
+                                : (rawImg && !/^https?:\/\//i.test(rawImg) ? '../' + rawImg.replace(/^(\.\/|\.\.\/)+/, '') : rawImg);
 
                             return {
-                                id: rawId,                  // VD: 'BRIEF', 'CONGAN', 'OVERSIZE'
-                                typeLabel: rawTypeLabel,    // VD: 'Quần lót Brief', 'Tất Cổ Ngắn' (dùng cho thanh ảnh ngang)
-                                styleValue: rawStyleValue,  // VD: 'Brief', 'Cổ Ngắn' (dùng cho bảng Lọc sản phẩm)
-                                image: rawImg
+                                id: rawId,
+                                typeLabel: rawTypeLabel,
+                                styleValue: rawStyleValue,
+                                image: resolvedImg
                             };
                         });
 
