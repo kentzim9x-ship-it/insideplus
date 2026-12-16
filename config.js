@@ -916,7 +916,7 @@ function renderCartModalContent() {
             <!-- Khung ảnh sản phẩm + dải cảnh báo mờ ở mép dưới -->
             <div class="relative w-32 h-32 sm:w-40 sm:h-40 bg-slate-100 shrink-0 overflow-hidden cursor-pointer"
                  onclick="openProductDrawerFromCart('${item.productId}', '${item.colorName}', '${item.category}')">
-                <img src="${item.image}" class="w-full h-full object-cover ${stockCheck.isOutOfStock || stockCheck.maxStock === 0 ? 'opacity-60' : ''}">
+                <img src="${resolveAssetUrl(item.image)}" class="w-full h-full object-cover ${stockCheck.isOutOfStock || stockCheck.maxStock === 0 ? 'opacity-60' : ''}">
                 ${imageStockOverlayHtml}
             </div>
             
@@ -2210,7 +2210,7 @@ function renderQuickEditDrawer() {
               <div class="p-5 space-y-5">
                   <div class="flex gap-4 items-start">
                       <div class="w-40 sm:w-72 aspect-[3/4] bg-[#f8f8f8] rounded-sm overflow-hidden shrink-0 flex items-center justify-center p-0">
-                          <img src="${activeColor.images[0]}" class="w-full h-full object-cover">
+                          <img src="${resolveAssetUrl(activeColor.images[0])}" class="w-full h-full object-cover">
                       </div>
 
                       <div class="space-y-1 flex-1 min-w-0">
