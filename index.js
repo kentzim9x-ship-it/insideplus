@@ -1,3 +1,17 @@
+function resolveAssetUrl(rawUrl, fallbackUrl = '') {
+    let url = String(rawUrl || '').replace(/^\[|\]$/g, '').replace(/^["']|["']$/g, '').trim();
+    if (!url) return fallbackUrl;
+
+    // Giữ nguyên nếu là URL ảnh bên ngoài (Cloudinary, Unsplash, data URI...)
+    if (/^(https?:\/\/|data:)/i.test(url)) return url;
+
+    // Trang chủ (index.html) nằm ở thư mục gốc nên prefix là './', nếu ở thư mục con thì là '../'
+    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
+    const prefix = isSubFolder ? '../' : './';
+
+    return prefix + url.replace(/^(\.\/|\.\.\/)+/, '');
+}
+
 function getCategoryPageUrl(category) {
     const cat = (category || 'inside').toLowerCase();
     if (cat === 'sock') return 'SOCK/sock.html';
@@ -217,7 +231,8 @@ async function handleSearchInput(query) {
     }
 
     container.innerHTML = matches.map(p => {
-        const img = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || '';
+        const rawImg = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || '';
+        const img = resolveAssetUrl(rawImg);
         const cat = p.category || 'inside';
         return `
             <div class="group cursor-pointer" onclick="navigateToProduct('${p.id}', '${cat}', 0)">
@@ -272,7 +287,8 @@ function renderViewedProducts() {
         const cIdx = p.currentColorIdx || 0;
         const prodCode = formatProductCode(p.id, p.category);
         const colorCode = formatColorCode(cIdx, p.category);
-        const img1 = (p.images && p.images[0]) || '';
+        const rawImg1 = (p.images && p.images[0]) || '';
+        const img1 = resolveAssetUrl(rawImg1);
 
         // Xác định prefix để gọi đúng product.html từ bất kỳ cấp thư mục nào
         const isInSubFolder = window.location.pathname.includes('/PRODUCT/') || window.location.pathname.includes('/product/');
