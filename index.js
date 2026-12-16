@@ -217,7 +217,8 @@ async function handleSearchInput(query) {
     }
 
     container.innerHTML = matches.map(p => {
-        const img = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || '';
+        const rawImg = (p.colors && p.colors[0] && p.colors[0].images && p.colors[0].images[0]) || '';
+        const img = typeof resolveAssetUrl === 'function' ? resolveAssetUrl(rawImg) : rawImg;
         const cat = p.category || 'inside';
         return `
             <div class="group cursor-pointer" onclick="navigateToProduct('${p.id}', '${cat}', 0)">
@@ -272,7 +273,8 @@ function renderViewedProducts() {
         const cIdx = p.currentColorIdx || 0;
         const prodCode = formatProductCode(p.id, p.category);
         const colorCode = formatColorCode(cIdx, p.category);
-        const img1 = (p.images && p.images[0]) || '';
+        const rawImg1 = (p.images && p.images[0]) || '';
+        const img1 = typeof resolveAssetUrl === 'function' ? resolveAssetUrl(rawImg1) : rawImg1;
 
         // Xác định prefix để gọi đúng product.html từ bất kỳ cấp thư mục nào
         const isInSubFolder = window.location.pathname.includes('/PRODUCT/') || window.location.pathname.includes('/product/');

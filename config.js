@@ -67,7 +67,8 @@ const VOUCHERS_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxECsm
 })();
 
 function loadVouchersData() {
-    const vouchersJsonUrl = '../data/vouchers.json';
+    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
+    const vouchersJsonUrl = isSubFolder ? '../data/vouchers.json' : 'data/vouchers.json';
 
     return fetch(vouchersJsonUrl)
         .then(response => {
@@ -259,7 +260,7 @@ async function ensureAllProductsLoaded() {
                     id: cId,
                     name: mapped.name || c.name || 'Màu sắc',
                     hex: mapped.hex || c.hex || '#cccccc',
-                    images: (c.images || []).map(img => String(img).replace(/^["']|["']$/g, '').trim())
+                    images: (c.images || []).map(img => resolveAssetUrl(String(img).replace(/^["']|["']$/g, '').trim()))
                 };
             });
 
@@ -279,18 +280,18 @@ async function ensureAllProductsLoaded() {
 }
 
 function resolveAssetUrl(rawUrl, fallbackUrl = '') {
-    let url = String(rawUrl || '').trim();
+    let url = String(rawUrl || '').replace(/^\[|\]$/g, '').replace(/^["']|["']$/g, '').trim();
     if (!url) return fallbackUrl;
 
-    // Nếu là link http/https bên ngoài thì giữ nguyên
-    if (/^https?:\/\//i.test(url)) return url;
+    // Giữ nguyên nếu là link http/https bên ngoài hoặc data URI
+    if (/^(https?:\/\/|data:)/i.test(url)) return url;
 
     // Kiểm tra xem trang hiện tại có đang nằm trong thư mục con không
     const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
     const prefix = isSubFolder ? '../' : './';
 
-    // Xóa các dấu ./ hoặc ../ thừa ở đầu rồi ghép prefix chuẩn
-    return prefix + url.replace(/^(\.\/|\.\.\/)+/, '');
+    // Xóa các dấu /, ./ hoặc ../ thừa ở đầu rồi ghép prefix chuẩn
+    return prefix + url.replace(/^(\.\/|\.\.\/|\/)+/, '');
 }
 
 function renderAndShowBadgeModalContent(badgeVoucher) {
