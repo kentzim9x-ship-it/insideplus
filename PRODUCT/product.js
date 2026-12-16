@@ -327,9 +327,10 @@ function renderProductContent(p, colorIdx) {
         : 'Đơn hàng tối thiểu 300.000đ';
 
     // Lấy URL ảnh từ voucher đính kèm trong GG Sheet / JSON, nếu không có mới dùng ảnh mặc định
-    const fashionImg = (highlightVoucherObj && highlightVoucherObj.urlImg)
-        ? highlightVoucherObj.urlImg
-        : 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600';
+    const rawFashionImg = (highlightVoucherObj && highlightVoucherObj.urlImg) ? highlightVoucherObj.urlImg : '';
+    const fashionImg = typeof resolveAssetUrl === 'function'
+        ? resolveAssetUrl(rawFashionImg, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600')
+        : rawFashionImg;
 
     const highlightBannerHtml = highlightVoucherObj ? `
     <div class="w-full my-6 select-none pointer-events-none font-['Montserrat'] shadow-md overflow-hidden border border-slate-200/80">

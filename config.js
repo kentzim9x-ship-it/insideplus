@@ -278,8 +278,26 @@ async function ensureAllProductsLoaded() {
     return cachedAllProductsMap;
 }
 
+function resolveAssetUrl(rawUrl, fallbackUrl = '') {
+    let url = String(rawUrl || '').trim();
+    if (!url) return fallbackUrl;
+
+    // Nếu là link http/https bên ngoài thì giữ nguyên
+    if (/^https?:\/\//i.test(url)) return url;
+
+    // Kiểm tra xem trang hiện tại có đang nằm trong thư mục con không
+    const isSubFolder = /\/(INSIDE|SOCK|TSHIRT|PRODUCT|CHECKOUT)\//i.test(window.location.pathname);
+    const prefix = isSubFolder ? '../' : './';
+
+    // Xóa các dấu ./ hoặc ../ thừa ở đầu rồi ghép prefix chuẩn
+    return prefix + url.replace(/^(\.\/|\.\.\/)+/, '');
+}
+
 function renderAndShowBadgeModalContent(badgeVoucher) {
-    const bgImage = badgeVoucher.urlImg || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000';
+    const bgImage = resolveAssetUrl(
+        badgeVoucher.urlImg,
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000'
+    );
 
     let modal = document.getElementById('voucher-badge-modal');
     if (!modal) {
